@@ -80,7 +80,7 @@ def cmd_post():
         print("  ℹ️ 원격 저장소(origin) 미연결 — 로컬 저장만 완료")
         return
     print("\n[3단계] 최신 검증 결과를 GitHub 클라우드에 자동 업로드 중...")
-    run_git(["add", "results/"])
+    run_git(["add", "results/", "data/youtube_videos.json"])
     diff = run_git(["diff", "--staged", "--quiet"])
     if diff.returncode == 0:
         print("  ✅ 변경 사항 없음 (이미 최신 상태)")

@@ -1456,7 +1456,16 @@ def run_verification(theme_filter: int = None):
             print(f"⚠️  Part {theme_filter}을(를) 찾을 수 없습니다.")
             return
 
-    # 모든 기준일 수집 (Part baseline + 개별 claim_date)
+    # 유튜브 채널(@kpunch) 최신 영상 동기화 및 업로드 날짜 Baseline 포함
+    try:
+        import youtube_tracker
+        yt_videos = youtube_tracker.sync_youtube_videos()
+    except Exception as e:
+        print(f"  ⚠️ 유튜브 모듈 로드/동기화 생략: {e}")
+        youtube_tracker = None
+        yt_videos = []
+
+    # 모든 기준일 수집 (Part baseline + 개별 claim_date + 유튜브 영상 업로드일)
     baseline_dates = set()
     for t in themes:
         if t.get("baseline_date"):
@@ -1464,6 +1473,9 @@ def run_verification(theme_filter: int = None):
         for c in t.get("key_claims", []):
             if c.get("claim_date"):
                 baseline_dates.add(c["claim_date"])
+    for yv in yt_videos:
+        if yv.get("published_date"):
+            baseline_dates.add(yv["published_date"])
     sorted_baselines = sorted(baseline_dates)
 
     snapshot = get_market_snapshot(sorted_baselines)
@@ -1508,6 +1520,14 @@ def run_verification(theme_filter: int = None):
 
     outlook = build_outlook_2027_2028(snapshot)
     allocation_proposal = build_allocation_proposal(snapshot)
+    youtube_claims = youtube_tracker.evaluate_youtube_videos(snapshot) if youtube_tracker else []
+
+    if youtube_claims:
+        print("\n" + "=" * 64)
+        print(f"  📺 유튜브(@kpunch) 영상 검증 결과 ({len(youtube_claims)}개)")
+        print("=" * 64)
+        for yc in youtube_claims[:6]:
+            print(f"  [{yc['verdict']}] ({yc['published_date']}) {yc['title'][:45]} -> {yc['score']}점")
 
     print("\n" + "=" * 64)
     print("  🧭 2027~2028년 중기 방향성 · 선행지표 분석")
@@ -1536,6 +1556,7 @@ def run_verification(theme_filter: int = None):
         "market_snapshot": snapshot,
         "outlook_2027_2028": outlook,
         "allocation_proposal": allocation_proposal,
+        "youtube_claims": youtube_claims,
         "results": all_results,
     }
 

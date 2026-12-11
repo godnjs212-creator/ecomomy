@@ -1,0 +1,272 @@
+[
+  {
+    "video_id": "6VNVFXXpGe8",
+    "title": "반토막 난 주식, 지금 사면 부자될까? (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=6VNVFXXpGe8",
+    "published_date": "2026-12-05",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "왜냐하면 주가라는 게 폭락을 했다가 반등을 하면 희망을 갖습니다.",
+      "그래서 이번에 2027년에 연준이 금리를 올리는 건 마일드한 불안까지가 목표인데 문제는 2번 또는 3번처럼 예를 들어서 신용 사고가 난다든가 아니면 물가가 버티는 경우가 있을 수 있다는 거죠.",
+      "저는 2027년에 많은 사람들이 AI 회의론에 빠질 거라고 봅니다."
+    ],
+    "topic": "AI · 반도체 · 미국주식",
+    "primary_key": "QQQ",
+    "secondary_key": "SOXX",
+    "direction": "caution",
+    "hypothesis": "단기 변동성·조정 경계(바닥 확인 후 분할 대응)",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "TUmMu6NK7tg",
+    "title": "데드캣 바운스였나? 주가 급락의 진짜 이유 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=TUmMu6NK7tg",
+    "published_date": "2026-12-03",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "그게 5,594까지 내려갔을 때 저는 주가가 아무 이유 없이 반등할 수 있다라고 말씀드렸고 그때 반등 폭은 7,000에서 7,700까지 갈 수 있다라고 했는데 정확하게 7,100까지 갔어요.",
+      "하지만 방향성이 중요하기 때문에 만약에 연준이 10년물 국채 금리를 끌어내리는 데 성공한다",
+      "지금 연준은 기준 금리를 끌어올려서 물가에 대한 기대 심리를 잡고 이걸 통해서 10년물 국채 금리를 낮추려고 하고 있습니다."
+    ],
+    "topic": "한국 증시 · 코스피",
+    "primary_key": "KOSPI",
+    "secondary_key": "SOXX",
+    "direction": "bearish",
+    "hypothesis": "코스피 변동성·데드캣 바운스 경계(추세 전환 확인 필요)",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "wGrJtQzNjOo",
+    "title": "20조로 증시 떠받치면 대출 금리 오르는 이유 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=wGrJtQzNjOo",
+    "published_date": "2026-11-30",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "그런 상황에서 과연 지금 증안펀드에 우리 은행 자본이 돈을 출자하는 게 맞는 건지 아니면 이게 대출로 나가서 대출 금리가 내려가는 게 맞는 건지 거시경제학적으로 이걸 따져 봐야지 당장에 주가 부양만 하겠다고 생각하면 이건 나중에 어떤 후폭풍을 가져올지 모릅니다.",
+      "우리나라 주가가 지금 9,100에서 5,594까지 떨어졌다가 반등의 하단인 7,100까지 반등한 다음에 다시 우리나라 코스피가 떨어졌죠.",
+      "앞으로 2027년에는 이렇게 주가가 대폭락했다가 다시 반등하고 대폭락했다가 반등하고 이런 일이 자주 일어날 거예요."
+    ],
+    "topic": "한국 증시 · 코스피",
+    "primary_key": "KOSPI",
+    "secondary_key": "SOXX",
+    "direction": "bearish",
+    "hypothesis": "코스피 변동성·데드캣 바운스 경계(추세 전환 확인 필요)",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "jSM8ynU4sw0",
+    "title": "연준의 도박, 금리 올려 금리 잡겠다고? (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=jSM8ynU4sw0",
+    "published_date": "2026-11-28",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "자 그러니까 연준 의장이 되기 전까지만해도 AI가 물가를 내릴 거기 때문에 연준은 금리를 낮춰야 된다라고 주장하다가 AI로 인한 생산성 도약은 아직 멀었다.",
+      "물론 대폭락을 해서 시장이 박살 나는 거 이것까지 원하지 않지만 가끔은 물가를 잡기 위해서 그리고 미국의 금리를 잡기 위해서 이렇게 주가를 일부 내리는 거 연준이 기획하거나 의도한 적이 있다는 거죠.",
+      "자 근데 혹시라도 연준의 도박이 성공을 해서 기준 금리를 왕창 올렸더니 기업들이 투자를 덜 하고 그리고 물가도 낮아져서 10년물 국채 금리가 내려왔다고 칩시다."
+    ],
+    "topic": "금리 · 연준 · 물가",
+    "primary_key": "US10Y",
+    "secondary_key": "TLT",
+    "direction": "low_rate",
+    "hypothesis": "금리 하향 안정 기대",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "Q0bSxAG_pTI",
+    "title": "다들 바닥이라더니 주가는 왜 또 폭락했나? (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=Q0bSxAG_pTI",
+    "published_date": "2026-11-21",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "그래서 아마존 같은 경우에 1997년 처음으로 상장했을 때 시가총액이 4억 달러밖에 되지 않았습니다.",
+      "그래서 옛날에는 이런 공모주를 사는 게 입구에서 아주 싸게 주식을 사서 기업 성장과 함께 주가가 올라가는 기회였는데 지금은 오히려 출구 쪽에 가깝습니다.",
+      "물론 모든 상장이 주가 폭락으로 이어진 건 아닙니다."
+    ],
+    "topic": "거시경제 종합",
+    "primary_key": "SPY",
+    "secondary_key": "US10Y",
+    "direction": "caution",
+    "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "BiF09T7Lq9g",
+    "title": "젠슨황 스캔들, 단기 호재, 장기 악재 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=BiF09T7Lq9g",
+    "published_date": "2026-11-13",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "다시 말해서 엔비디아만 하락했을 뿐 미국의 반도체 지수나 아니면 한국의 코스피나 다같이 올랐거든요.",
+      "엔비디아한테서 GPU를 사 가는 오픈 AI라든가 아니면 수많은 네오 클라우드 업체들한테 보증을 서줬습니다.",
+      "엔비디아가 코히브 같은 데 막 지분 투자하면서 돈을 대주고 엔비디아의 GPU를 비싸게 사게 하는 거 이게 문제라고 연준 부의장이 아예 대놓고 경고를 했거든요."
+    ],
+    "topic": "AI · 반도체 · 미국주식",
+    "primary_key": "NVDA",
+    "secondary_key": "SOXX",
+    "direction": "caution",
+    "hypothesis": "단기 변동성·조정 경계(바닥 확인 후 분할 대응)",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "vNeSr5ZRIc8",
+    "title": "코스피 45% 폭락, 이제 주가는 어떻게 되나 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=vNeSr5ZRIc8",
+    "published_date": "2026-11-07",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "다시이 인텔 주가가 대폭락을 해서 지금 55달러까지 떨어졌습니다.",
+      "주가가 원래 높은 데서 떨어지면 V자 반등하기가 어려워지고요.",
+      "그리고 2020년은 이미 2년 동안 주가가 하락한 다음에 그러면서 폭락하니까 이때 V자 반등을 하면서 7개월 만에 주가가 회복을 했던 겁니다."
+    ],
+    "topic": "한국 증시 · 코스피",
+    "primary_key": "KOSPI",
+    "secondary_key": "SOXX",
+    "direction": "bearish",
+    "hypothesis": "코스피 변동성·데드캣 바운스 경계(추세 전환 확인 필요)",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "QePWyuBAS9E",
+    "title": "최악의 폭락장에서도 내 돈을 지키는 방법 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=QePWyuBAS9E",
+    "published_date": "2026-10-31",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "가장 주가가 많이 오르는 날은 항상 폭락장에 한 가운데 일어납니다.",
+      "이때도 폭락장의 한복판에서 갑자기 주가가 올랐는데 그때 만약에 주식을 샀다",
+      "그 경우에는 그다음에 주가가 갑자기 이렇게 단기 차익을 얻은 사람이 전부 다"
+    ],
+    "topic": "거시경제 종합",
+    "primary_key": "SPY",
+    "secondary_key": "US10Y",
+    "direction": "caution",
+    "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "uiG6TJFKmvY",
+    "title": "빚더미에 중독된 나라, 결국 이렇게 무너진다 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=uiG6TJFKmvY",
+    "published_date": "2026-10-18",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "물론 금리를 결정한 요소는 정말 많은 요소가 있기 때문에 신용도만으로 절대로 금리를 평가할 수 없긴 하지만 그리스란 나라가 워낙 그동안은 신용도가 떨어졌기 때문에 금리가 당연히 프랑스보다",
+      "그리고 이게 금리가 작고 올라가니까 당연히이자 갚는 비용이 늘어나면서 프랑스에서는 이자를 갖기 위해서 더 많은 국채를 발행하는 그야말로 악순환의 고리에 빠진 겁니다.",
+      "그래서 여러분께 지금은 너무나도 엄중한 시국이라서 여러분들이 계속해서 금리뿐만 아니라 물가 이런 것들을 계속해서 지켜보는게 그 어느 때보다"
+    ],
+    "topic": "거시경제 종합",
+    "primary_key": "SPY",
+    "secondary_key": "US10Y",
+    "direction": "caution",
+    "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "R4K0qIgCK9Y",
+    "title": "부동산 불패의 비밀, 값싼 돈이 끝났다 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=R4K0qIgCK9Y",
+    "published_date": "2026-10-17",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "최근 들어서 한국은행이 금리를 올리긴 했지만 여전히 미국의 연준하고 비교하면 1% 포인트 금리 격차가 있습니다.",
+      "그래서 2027년은 상방으로 남은 연료 그리고 하방으로 금리이 두 가지 힘이 부딪힐 거예요.",
+      "그래서 2027년 이후에 부동산 가격은 결국 금리가 많은 것들을 좌우할 텐데요."
+    ],
+    "topic": "거시경제 종합",
+    "primary_key": "SPY",
+    "secondary_key": "US10Y",
+    "direction": "caution",
+    "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "idn71TczNok",
+    "title": "AI 큰손들의 경고, 이제는 반도체보다 돈이 문제다 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=idn71TczNok",
+    "published_date": "2026-10-14",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "그래서 한 번은 반등할 수 있는 기회가 있긴 한데 그런데 그 반등을 위해선 결국 매수 주체가 필요합니다.",
+      "그래서 미국의 10년물 국채 금리가 5% 넘은 상태로 앞으로 3에서 4개월 동안 더 지속되면 AI 업체들이 실제로 돈을 빌리기가 굉장히 어려워지거든요.",
+      "국채 금리는 내려가는데 AI 기업들의 신용이 떨어지면서 AI 기업들의 회사체 금리만 올라갈 수도 있거든요."
+    ],
+    "topic": "AI · 반도체 · 미국주식",
+    "primary_key": "QQQ",
+    "secondary_key": "SOXX",
+    "direction": "caution",
+    "hypothesis": "밸류에이션·사이클 조정 경계",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "hTRG4ehA6NU",
+    "title": "한국 증시 또 급락, 언제 반등할까? (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=hTRG4ehA6NU",
+    "published_date": "2026-10-12",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "자, 그런데 금리가 내려가면서 주가가 올라가는 경우이 경우는 진짜 찐 반등이거든요.",
+      "그래서 여러분 금리가 내려가면서 주가가 올라가는 건 괜찮은 거지만 문제는 금리가 내려가면서 주가가 내려갈 때 이게 가장 안 좋은 신호예요.",
+      "금리가 내려간 다음에 주가가 올라가면 이건 진짜 좋은 거지만 금리가 내려간 다음에 그런데 주가가 떨어져요."
+    ],
+    "topic": "한국 증시 · 코스피",
+    "primary_key": "KOSPI",
+    "secondary_key": "SOXX",
+    "direction": "bullish",
+    "hypothesis": "한국 증시 반등 및 저점 통과 모색",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "6M3_5AFWPXk",
+    "title": "금락한 금값, 연준이 항복할 때 오른다 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=6M3_5AFWPXk",
+    "published_date": "2026-10-10",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "연준에서 어떻게든 지금 달러 가치를 지키기 위해 정말 최선을 다해서 노력하고 있고 그렇게 달러 가치를 지키는 동안 배센트는 어떻게든 10년물 국채 금리를 끌어내리는 이런 역할을 하고 있는데 문제가 뭐예요?",
+      "그래서 연준이이 블러핑이 들히던가 아니면 결국 연방정부가이 이자를 감당할 수 없는게 맞다라고 항복선을 하던가이 두 가지 중에 한 개만 일어나면 금값에 하락이 끝나고 그리고 달러 패권은 조금 더 흔들리는 쪽으로 갈 겁니다.",
+      "지금 연준에서는 단기적으로 AI가 혁명을 만들어서 GDP를 진짜 폭발적으로 늘린다는 진짜 신락 같은 희망을 기대면서 지금 그때까지 어떻게든 미국 국채금리 안정시키고 달러 패권도 짓기 위해서 정말 마지막 노력을 하고 있는 거거든요."
+    ],
+    "topic": "금리 · 연준 · 물가",
+    "primary_key": "US10Y",
+    "secondary_key": "TLT",
+    "direction": "high_rate",
+    "hypothesis": "고금리·장기금리 상승 압력 지속(장기채 주의)",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "HguDflS-lkE",
+    "title": "사상 최고 찍은 미국 증시, 한국은 왜 먼저 꺾였나? (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=HguDflS-lkE",
+    "published_date": "2026-10-09",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "미국은 그런데도 불구하고 주가가 계속 사상 최고치에서 머무이는데 우리나라 코스피만 조정을 크게 받았습니다.",
+      "그리고 2030년에는 1조 달러를 돌파하기 때문에 2027년부터 31년까지이 짧은 기간 동안 미국의 회사체 만기가 무려 4조 3,억 달러가 돌아오게 됩니다.이 돈이 얼마나 큰 거냐?",
+      "보니까 같은 고급리지만 한국은 그 고금리의 여파가 몇 달 안에 경제에 영향을 미치고 주가에도 영향을 미치지만 미국은 만기가 워낙 길기 때문에 조금 더 늦게 도착하게 됩니다."
+    ],
+    "topic": "한국 증시 · 코스피",
+    "primary_key": "KOSPI",
+    "secondary_key": "SOXX",
+    "direction": "bearish",
+    "hypothesis": "코스피 변동성·데드캣 바운스 경계(추세 전환 확인 필요)",
+    "synced_at": "2026-12-11 22:17"
+  },
+  {
+    "video_id": "YgMO4F-o37U",
+    "title": "돈은 당신을 두번 배신했다...뒤집힌 40년 부의 법칙 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=YgMO4F-o37U",
+    "published_date": "2026-10-08",
+    "transcript_extracted": true,
+    "summary_sentences": [
+      "물론이 41.6%에는 6%에는 은행이 주는 한 35% 금리와 정부의 장려금이 포함됐기 때문에 이렇게 놀라운 금리를 줄 수 있었던 건데 그런데이 금리가 얼마나 높은 거냐 월앤 버핏의 60년 평균 수익률이 19.9%입니다.",
+      "그런데 지금 31억 3천만 원 이걸 달러로 환산하면 지금 환율은 1,330원대니까 234만 달러가 됩니다.",
+      "근데 티르키에는 훨씬 더 극적으로 지난 13년 동안 돈 가치가 24토막이 났기 때문에 주가가 18.9배 오은 것처럼 보이지만 이게 달러를 기준으로 하면 사실은 22% 까인 거죠."
+    ],
+    "topic": "금 · 원자재 · 에너지",
+    "primary_key": "SILVER",
+    "secondary_key": "GOLD",
+    "direction": "bullish",
+    "hypothesis": "실물·원자재 구조적 가치 방어 및 수급 중요성",
+    "synced_at": "2026-12-11 22:17"
+  }
+]
