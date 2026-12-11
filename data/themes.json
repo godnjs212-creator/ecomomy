@@ -1,0 +1,519 @@
+{
+  "last_updated": "2026-12-11",
+  "themes": [
+    {
+      "id": "theme_1",
+      "title": "화폐의 미래와 달러 패권",
+      "part": "Part 1",
+      "icon": "💵",
+      "baseline_date": "2026-01-09",
+      "lecture_period": "2026-01-09 ~ 2026-01-30",
+      "description": "역사 속 화폐 몰락 패턴, 고물가 뉴노멀, 패권 전쟁과 달러의 미래",
+      "lectures": [
+        "Part 1 - 2강 (2026-01-09): 역사 속 돈의 몰락",
+        "Part 1 - 3강 (2026-01-16): 고물가가 뉴노멀이 된 시대",
+        "Part 1 - 4강 (2026-01-23): 패권전쟁과 돈의 미래",
+        "Part 1 - 5강 (2026-01-30): 돈의 미래, 누가 왕관을 차지할 것인가"
+      ],
+      "key_claims": [
+        {
+          "id": "c1_1",
+          "claim": "고물가는 일시적이 아닌 구조적 현상(뉴노멀)으로 고착화된다",
+          "category": "물가",
+          "claim_date": "2026-01-16",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "상승지속",
+          "verification_metrics": ["미국 CPI YoY", "5년 기대인플레(T5YIFR)"],
+          "data_sources": ["FRED CPIAUCSL", "FRED T5YIFR"],
+          "threshold_bullish": "CPI YoY > 3.0% 또는 기대인플레 > 2.5%",
+          "threshold_bearish": "CPI YoY < 2.0% 안착"
+        },
+        {
+          "id": "c1_2",
+          "claim": "달러 패권이 흔들리고 대안 통화(금, 위안, CBDC)가 부상한다",
+          "category": "달러/패권",
+          "claim_date": "2026-01-23",
+          "horizon": "장기(2026~2028+)",
+          "predicted_direction": "달러약세",
+          "verification_metrics": ["DXY 달러인덱스", "금 가격(USD)", "강의일 대비 변화"],
+          "data_sources": ["Yahoo Finance DXY", "GC=F"],
+          "threshold_bullish": "DXY < 100 (달러 약세 확인)",
+          "threshold_bearish": "DXY > 108 (달러 독주 재확인)"
+        },
+        {
+          "id": "c1_3",
+          "claim": "금은 달러 패권 약화 시대의 최후 화폐로 가치가 올라간다",
+          "category": "금",
+          "claim_date": "2026-01-30",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "상승",
+          "verification_metrics": ["금 현물/선물 가격(USD/oz)", "강의일 대비 누적 수익률"],
+          "data_sources": ["GC=F"],
+          "threshold_bullish": "금 > $2,500/oz 및 강의일 대비 상승",
+          "threshold_bearish": "금 < $2,000/oz 또는 고점 대비 추세 붕괴"
+        },
+        {
+          "id": "c1_4",
+          "claim": "스테이블코인·디지털 자산이 기존 화폐 질서를 흔들며 성장한다",
+          "category": "디지털화폐",
+          "claim_date": "2026-01-30",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "성장",
+          "verification_metrics": ["BTC 가격", "강의일 대비 수익률", "200일선 추세"],
+          "data_sources": ["BTC-USD"],
+          "threshold_bullish": "BTC 강의일 대비 상승 및 200일선 상회",
+          "threshold_bearish": "강의일 대비 -20% 이상 하락"
+        }
+      ]
+    },
+    {
+      "id": "theme_2",
+      "title": "금리·달러·물가 메커니즘",
+      "part": "Part 2",
+      "icon": "📊",
+      "baseline_date": "2026-02-06",
+      "lecture_period": "2026-02-06 ~ 2026-02-27",
+      "description": "금리의 역할, 물가가 쉽게 잡히지 않는 이유, 달러 가치와 원화 대응",
+      "lectures": [
+        "Part 2 - 1강 (2026-02-06): 돈 가격을 알아야 돈 번다",
+        "Part 2 - 2강 (2026-02-13): 왜 물가가 쉽게 잡히지 않는가",
+        "Part 2 - 3강 (2026-02-20): 달러 가치의 미래",
+        "Part 2 - 4강 (2026-02-27): 원화가치 몰락에 따른 대응 방법"
+      ],
+      "key_claims": [
+        {
+          "id": "c2_1",
+          "claim": "연준의 금리 인하가 쉽게 이루어지지 않는다(끈적한 물가와 고금리 지속)",
+          "category": "금리/연준",
+          "claim_date": "2026-02-13",
+          "horizon": "단기~중기(2026~2027)",
+          "predicted_direction": "고금리지속",
+          "verification_metrics": ["미 기준금리(FEDFUNDS)", "미 10년 국채금리"],
+          "data_sources": ["FRED FEDFUNDS", "^TNX"],
+          "threshold_bullish": "기준금리 >= 4.0% 유지",
+          "threshold_bearish": "기준금리 < 3.0% 급격 인하"
+        },
+        {
+          "id": "c2_2",
+          "claim": "원화는 구조적으로 약세 흐름을 보인다(1,300원 이상 상시화)",
+          "category": "원화/환율",
+          "claim_date": "2026-02-27",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "원화약세",
+          "verification_metrics": ["USD/KRW 환율", "강의일(2026-02-27) 대비 변화"],
+          "data_sources": ["KRW=X"],
+          "threshold_bullish": "USD/KRW > 1,300원 (고환율 고착)",
+          "threshold_bearish": "USD/KRW < 1,220원 (원화 강세 복귀)"
+        },
+        {
+          "id": "c2_3",
+          "claim": "달러 자산(미국 주식)이 원화 자산보다 우월한 성과를 낸다",
+          "category": "투자전략",
+          "claim_date": "2026-02-27",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "달러자산우위",
+          "verification_metrics": ["SPY vs KOSPI 강의일 대비 수익률", "최근 3개월·1년 성과"],
+          "data_sources": ["SPY", "^KS11", "KRW=X"],
+          "threshold_bullish": "SPY 수익률 > KOSPI 수익률",
+          "threshold_bearish": "KOSPI 초과 수익 지속"
+        }
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "경제 사이클과 위기 독해",
+      "part": "Part 3",
+      "icon": "🌊",
+      "baseline_date": "2026-03-06",
+      "lecture_period": "2026-03-06 ~ 2026-04-10",
+      "description": "정보 홍수 속 진짜 신호 찾기, J커브 패턴, 위기를 보는 눈",
+      "lectures": [
+        "Part 3 - 1강 (2026-03-06): 정보 홍수 속에서 진짜 신호 찾기",
+        "Part 3 - 2강 (2026-03-13): 미래는 절대 직선으로 오지 않는다",
+        "Part 3 - 3강 (2026-03-20): 파멸의 J커브와 공포의 톱니바퀴",
+        "Part 3 - 4강 (2026-03-27): 고장난 나침반과 변형된 파도",
+        "Part 3 - 5강 (2026-04-03): 눈을 가리는 물보라를 닦아내라",
+        "Part 3 - 6강 (2026-04-10): 위기를 보는 눈"
+      ],
+      "key_claims": [
+        {
+          "id": "c3_1",
+          "claim": "장단기 금리 역전(역커브) 정상화 이후 시차를 두고 경기침체 리스크가 온다",
+          "category": "경기침체",
+          "claim_date": "2026-03-20",
+          "horizon": "중기(2026~2027)",
+          "predicted_direction": "침체경고",
+          "verification_metrics": ["10년-2년 금리 스프레드", "미국 실업률 추세"],
+          "data_sources": ["FRED T10Y2Y", "FRED UNRATE"],
+          "threshold_bullish": "금리차 정상화 후 실업률 상승(+0.5%p 이상)",
+          "threshold_bearish": "실업률 안정 + 확장 유지(연착륙)"
+        },
+        {
+          "id": "c3_2",
+          "claim": "경제 및 산업 사이클은 비선형(J커브)으로 굴곡을 그리며 변동한다",
+          "category": "경기사이클",
+          "claim_date": "2026-03-13",
+          "horizon": "중기(2026~2028)",
+          "predicted_direction": "비선형변동",
+          "verification_metrics": ["미국 산업재 ETF(XLI)", "강의일 대비 변화", "200일선 괴리"],
+          "data_sources": ["XLI", "SPY"],
+          "threshold_bullish": "XLI 200일선 상회 및 경기 확장 지속",
+          "threshold_bearish": "XLI 200일선 하회(실물 경기 둔화)"
+        },
+        {
+          "id": "c3_3",
+          "claim": "현 시점은 신용·변동성 측면에서 위기 전조 신호를 주시해야 하는 국면이다",
+          "category": "시장위험",
+          "claim_date": "2026-04-10",
+          "horizon": "단기~중기(2026~2027)",
+          "predicted_direction": "위험주시",
+          "verification_metrics": ["VIX 공포지수", "미국 하이일드 스프레드", "HYG 추이"],
+          "data_sources": ["^VIX", "FRED BAMLH0A0HYM2", "HYG"],
+          "threshold_bullish": "VIX > 25 또는 하이일드 스프레드 > 4.5%",
+          "threshold_bearish": "VIX < 16 및 스프레드 < 3.2% (안정)"
+        }
+      ]
+    },
+    {
+      "id": "theme_4",
+      "title": "글로벌 부채 위기와 금리 반란",
+      "part": "Part 4",
+      "icon": "💣",
+      "baseline_date": "2026-04-17",
+      "lecture_period": "2026-04-17 ~ 2026-05-22",
+      "description": "세계적 부채 팽창, 금리 반란의 시대, 달러의 마지막 도박, 생존 포트폴리오",
+      "lectures": [
+        "Part 4 - 1강 (2026-04-17): 부채의 J커브, 세계는 지금 '빚잔치' 중",
+        "Part 4 - 2강 (2026-04-24): 금리는 왜 우리를 배신하는가",
+        "Part 4 - 3강 (2026-05-01): 우리는 어떻게 당했는가",
+        "Part 4 - 4강 (2026-05-08): 금리 반란의 시대, 착각이 끝난 자리에 심판이 왔다",
+        "Part 4 - 5강 (2026-05-15): 달러의 마지막 도박",
+        "Part 4 - 6강 (2026-05-22): 닻과 돛 - 어느 방향이 와도 살아남는 구조"
+      ],
+      "key_claims": [
+        {
+          "id": "c4_1",
+          "claim": "미국 부채/GDP 비율이 위험 임계치(120%+)에 도달해 장기채 불안을 야기한다",
+          "category": "미국부채",
+          "claim_date": "2026-04-17",
+          "horizon": "장기(2026~2028+)",
+          "predicted_direction": "부채불안",
+          "verification_metrics": ["미국 연방부채/GDP(GFDEGDQ188S)", "장기채 ETF(TLT) 추이"],
+          "data_sources": ["FRED GFDEGDQ188S", "TLT"],
+          "threshold_bullish": "부채/GDP > 120% 및 TLT 약세(금리 상승)",
+          "threshold_bearish": "재정 안정화 및 장기채 강세 전환"
+        },
+        {
+          "id": "c4_2",
+          "claim": "장기 채권 금리가 추세적 상승 압력(금리 반란)을 보인다",
+          "category": "장기금리",
+          "claim_date": "2026-05-08",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "금리상승",
+          "verification_metrics": ["미 10년 국채 금리(^TNX)", "강의일(2026-05-08) 대비 변화"],
+          "data_sources": ["^TNX", "TLT"],
+          "threshold_bullish": "10년 금리 > 4.5% (5% 돌파 시 강력 확인)",
+          "threshold_bearish": "10년 금리 < 3.5% (하향 안정)"
+        },
+        {
+          "id": "c4_3",
+          "claim": "일본 엔화와 BOJ 정책 변화가 글로벌 금리·캐리 충격을 촉발한다",
+          "category": "일본/엔화",
+          "claim_date": "2026-05-15",
+          "horizon": "중기(2026~2027)",
+          "predicted_direction": "엔화변동성",
+          "verification_metrics": ["USD/JPY 환율", "강의일 대비 엔화 방향"],
+          "data_sources": ["JPY=X"],
+          "threshold_bullish": "USD/JPY < 140 (엔 강세/캐리 청산 가시화)",
+          "threshold_bearish": "USD/JPY > 155 (엔 약세 고착)"
+        }
+      ]
+    },
+    {
+      "id": "theme_5",
+      "title": "AI 혁명과 투자 전략",
+      "part": "Part 5",
+      "icon": "🤖",
+      "baseline_date": "2026-06-12",
+      "lecture_period": "2026-06-12 ~ 2026-08-28",
+      "description": "AI가 바꾸는 세상, 금광 vs 곡괭이 투자법, 미중 AI 패권, AI 수혜 계층 분석",
+      "lectures": [
+        "Part 5 - 1강 (2026-06-12): 한 번도 경험하지 못한 세상이 온다",
+        "Part 5 - 2강 (2026-06-19): 3,000배의 법칙",
+        "Part 5 - 3강 (2026-06-26): AI의 미래, 금광 vs 곡괭이",
+        "Part 5 - 4강 (2026-07-03): 폭락 후의 부의 지도",
+        "Part 5 - 5강 (2026-07-10): IT가 만든 시대를 AI가 끝낸다",
+        "Part 5 - 6강 (2026-07-17): AI 대전환의 승자, 한계비용이 결정한다",
+        "Part 5 - 7강 (2026-07-24): 미·중 AI 패권 전쟁 그리고 한국의 생존",
+        "Part 5 - 8강 (2026-07-31): 다섯 가지 승리공식",
+        "Part 5 - 9강 (2026-08-07): AI 독점은 층에서 갈린다",
+        "Part 5 - 10강 (2026-08-14): AI 이익은 누가 가져가는가",
+        "Part 5 - 11강 (2026-08-21): AI는 아래층부터 지웠다",
+        "Part 5 - 12강 (2026-08-28): AI는 성과를 올리고, 실력은 남기지 않는다"
+      ],
+      "key_claims": [
+        {
+          "id": "c5_1",
+          "claim": "AI 인프라(반도체, 데이터센터, 전력)가 AI 서비스보다 먼저 수혜를 받는다(곡괭이 전략)",
+          "category": "AI투자",
+          "claim_date": "2026-06-26",
+          "horizon": "중기(2026~2027)",
+          "predicted_direction": "인프라우위",
+          "verification_metrics": ["NVDA 및 반도체 ETF(SOXX) 강의일 대비 추이", "전력 XLU 추세"],
+          "data_sources": ["NVDA", "SOXX", "XLU"],
+          "threshold_bullish": "SOXX/NVDA 강의일 대비 상승 또는 200일선 상회",
+          "threshold_bearish": "NVDA·SOXX 동반 하락 및 추세 이탈"
+        },
+        {
+          "id": "c5_2",
+          "claim": "미국이 AI·반도체 패권을 유지하고 중국 테크는 규제 압박을 받는다",
+          "category": "미중AI패권",
+          "claim_date": "2026-07-24",
+          "horizon": "장기(2026~2028+)",
+          "predicted_direction": "미국우위",
+          "verification_metrics": ["미국 나스닥/반도체(QQQ, SOXX) vs 중국 테크(KWEB) 수익률 격차"],
+          "data_sources": ["QQQ", "SOXX", "KWEB"],
+          "threshold_bullish": "미국 테크(QQQ/SOXX) 수익률 > 중국 테크(KWEB)",
+          "threshold_bearish": "중국 테크(KWEB)의 급격한 초과 수익"
+        },
+        {
+          "id": "c5_3",
+          "claim": "AI 확산에 따라 고용 구조 재편 및 일자리 양극화가 심화된다",
+          "category": "고용/양극화",
+          "claim_date": "2026-08-21",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "양극화심화",
+          "verification_metrics": ["미국 실업률(UNRATE)", "1년 전 대비 실업률 변화"],
+          "data_sources": ["FRED UNRATE"],
+          "threshold_bullish": "실업률 상승세 전환(+0.5%p 이상) + 빅테크 고수익",
+          "threshold_bearish": "실업률 하락 및 광범위 고용 호황"
+        },
+        {
+          "id": "c5_4",
+          "claim": "AI 한계비용 하락으로 소수 빅테크 플랫폼의 시장 독점이 심화된다",
+          "category": "AI독점",
+          "claim_date": "2026-08-07",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "독점심화",
+          "verification_metrics": ["빅테크7 ETF(MAGS) vs 동일가중 S&P500(RSP) 상대 성과"],
+          "data_sources": ["MAGS", "RSP"],
+          "threshold_bullish": "MAGS 수익률 > RSP (초대형 기술주 쏠림 지속)",
+          "threshold_bearish": "RSP > MAGS (독점 완화·시장 확산)"
+        }
+      ]
+    },
+    {
+      "id": "theme_6",
+      "title": "에너지·원자재·귀금속",
+      "part": "Part 6",
+      "icon": "⚡",
+      "baseline_date": "2026-09-04",
+      "lecture_period": "2026-09-04 ~ 2026-10-16",
+      "description": "에너지 비용 구조 변화, 2차 전기화, 광물 무기화, 은·구리·우라늄·금 투자",
+      "lectures": [
+        "Part 6 - 1강 (2026-09-04): 에너지와 원자재, 청구서는 이미 도착했다",
+        "Part 6 - 2강 (2026-09-11): 비용의 바닥이 올라갔다",
+        "Part 6 - 3강 (2026-09-18): 2차 전기화, 길이 막혔다",
+        "Part 6 - 4강 (2026-09-25): 무기가 된 광물",
+        "Part 6 - 5강 (2026-10-02): 은·구리·우라늄",
+        "Part 6 - 6강 (2026-10-09): 이자 없는 금, 지금도 보유해야 할까",
+        "Part 6 - 7강 (2026-10-16): 투자의 원칙이 바뀌고 있다"
+      ],
+      "key_claims": [
+        {
+          "id": "c6_1",
+          "claim": "광물(리튬, 희토류)이 전략 무기가 되어 관련 자산과 공급망 긴장이 지속된다",
+          "category": "광물무기화",
+          "claim_date": "2026-09-25",
+          "horizon": "장기(2026~2028+)",
+          "predicted_direction": "공급불안",
+          "verification_metrics": ["희토류 ETF(REMX)", "리튬 ETF(LIT)", "강의일 대비 추세"],
+          "data_sources": ["REMX", "LIT"],
+          "threshold_bullish": "REMX·LIT 강의일 대비 상승 또는 200일선 상회",
+          "threshold_bearish": "공급 과잉으로 동반 하락"
+        },
+        {
+          "id": "c6_2",
+          "claim": "구리 수요가 AI·전기화로 급증해 공급 부족과 가격 강세가 지속된다",
+          "category": "구리",
+          "claim_date": "2026-10-02",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "상승",
+          "verification_metrics": ["구리 선물(HG=F) 톤당 환산 가격", "강의일 대비 수익률"],
+          "data_sources": ["HG=F"],
+          "threshold_bullish": "구리 > $10,000/t",
+          "threshold_bearish": "구리 < $8,000/t"
+        },
+        {
+          "id": "c6_3",
+          "claim": "우라늄과 원전 산업이 AI 전력 수요로 장기 상승 추세다",
+          "category": "우라늄",
+          "claim_date": "2026-10-02",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "상승",
+          "verification_metrics": ["우라늄 ETF(URA) 강의일 대비 및 최근 3M/1Y 추세"],
+          "data_sources": ["URA"],
+          "threshold_bullish": "URA 강의일 대비 상승 또는 200일선 상회",
+          "threshold_bearish": "URA 지속 하락 및 추세 이탈"
+        },
+        {
+          "id": "c6_4",
+          "claim": "은(Silver)이 금보다 높은 변동성을 가지며 산업·AI 수요로 강세를 보인다",
+          "category": "은",
+          "claim_date": "2026-10-02",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "상승",
+          "verification_metrics": ["은 선물 가격(SI=F)", "금은비(Gold/Silver)", "강의일 대비 변화"],
+          "data_sources": ["SI=F", "GC=F"],
+          "threshold_bullish": "은 > $35/oz 및 금은비 하락 추세",
+          "threshold_bearish": "은 < $22/oz"
+        },
+        {
+          "id": "c6_5",
+          "claim": "에너지 비용의 구조적 상승(비용의 바닥 상승)이 인플레 압력을 지지한다",
+          "category": "에너지비용",
+          "claim_date": "2026-09-11",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "상승",
+          "verification_metrics": ["WTI 원유(CL=F)", "천연가스(NG=F)", "전력 ETF(XLU)"],
+          "data_sources": ["CL=F", "NG=F", "XLU"],
+          "threshold_bullish": "WTI > $75 또는 천연가스/전력 상승",
+          "threshold_bearish": "WTI < $60 및 에너지 전반 디플레"
+        }
+      ]
+    },
+    {
+      "id": "theme_7",
+      "title": "2026 종합 전망 및 한국 경제",
+      "part": "Part 7",
+      "icon": "🇰🇷",
+      "baseline_date": "2026-10-30",
+      "lecture_period": "2026-10-30 ~ 2026-12-11",
+      "description": "AI 호황 지속성, 연준의 싸움, 달러 발행 역설, 한국 반도체 의존 경제, 부동산 재건축 청구서, 설비투자 vs 복리 기업",
+      "lectures": [
+        "Part 7 - 1강 (2026-10-30): AI 호황이 계속되는데 주가는 왜 흔들리나",
+        "Part 7 - 2강 (2026-11-06): 연준은 다섯 번 이겼다",
+        "Part 7 - 3강 (2026-11-13): 돈을 찍으면 돈이 반격한다",
+        "Part 7 - 4강 (2026-11-20): AI 호황이 쉬어간다면 미국은 어떻게 할까",
+        "Part 7 - 5강 (2026-11-27): 수출의 절반이 반도체가 된 나라",
+        "Part 7 - 6강 (2026-12-04): 집값은 오르는데 내 몫은 줄어든다",
+        "Part 7 - 7강 (2026-12-11): 사상 최대로 벌었는데 주가는 왜 내렸나"
+      ],
+      "key_claims": [
+        {
+          "id": "c7_1",
+          "claim": "한국 증시·경제는 반도체 쏠림과 구조적 취약성으로 미국 대비 상대 리스크가 크다",
+          "category": "한국경제",
+          "claim_date": "2026-11-27",
+          "horizon": "중기(2026~2028)",
+          "predicted_direction": "취약성",
+          "verification_metrics": ["KOSPI vs SPY 강의일(2026-10-30) 대비 및 1년 수익률 격차", "SOXX 동조성"],
+          "data_sources": ["^KS11", "SPY", "SOXX"],
+          "threshold_bullish": "KOSPI가 SPY 대비 부진 또는 반도체 조정 시 급락",
+          "threshold_bearish": "KOSPI가 SPY를 크게 상회"
+        },
+        {
+          "id": "c7_2",
+          "claim": "유동성 재확대(돈 풀기) 재개 시 달러 약세와 실물자산·인플레 반격이 나타난다",
+          "category": "연준/달러",
+          "claim_date": "2026-11-13",
+          "horizon": "중장기(2027~2028)",
+          "predicted_direction": "인플레재점화",
+          "verification_metrics": ["연준 자산(WALCL) 증감", "M2 YoY 증가율", "기대인플레(T5YIFR)"],
+          "data_sources": ["FRED WALCL", "FRED M2SL", "FRED T5YIFR"],
+          "threshold_bullish": "M2 YoY > 5% 또는 연준 자산 재확대 전환 + 기대인플레 > 2.5%",
+          "threshold_bearish": "QT(자산 축소) 지속 및 M2 증가 둔화"
+        },
+        {
+          "id": "c7_3",
+          "claim": "AI 주가가 밸류에이션 조정으로 흔들려도 AI 인프라 투자는 지속된다",
+          "category": "AI주가",
+          "claim_date": "2026-10-30",
+          "horizon": "중기(2026~2027)",
+          "predicted_direction": "조정후지속",
+          "verification_metrics": ["QQQ/SOXX 강의일 대비 추이", "VIX 변동성", "구리/전력 동반 유지"],
+          "data_sources": ["QQQ", "SOXX", "^VIX", "HG=F"],
+          "threshold_bullish": "주가 변동성 속에서도 SOXX·구리·전력 200일선 방어",
+          "threshold_bearish": "인프라·원자재·반도체 동반 200일선 붕괴"
+        },
+        {
+          "id": "c7_4",
+          "claim": "물가·공사비 상승으로 재건축 분담금이 폭등하며 2027년 하반기~2028년 부동산 구조 변화가 온다",
+          "category": "부동산/물가",
+          "claim_date": "2026-12-04",
+          "horizon": "중장기(2027~2028)",
+          "predicted_direction": "구조변화",
+          "verification_metrics": ["미국/한국 인플레 압력(CPI)", "구리/원자재·에너지 비용", "미 10년 금리 및 환율(공사비 변수)"],
+          "data_sources": ["FRED CPIAUCSL", "HG=F", "KRW=X", "^TNX"],
+          "threshold_bullish": "물가(CPI > 3%) + 원자재/금리 부담 지속 → 재건축·공사비 압박 현실화",
+          "threshold_bearish": "물가·금리·원자재 동반 급락으로 공사비 안정"
+        },
+        {
+          "id": "c7_5",
+          "claim": "설비투자(CAPEX) 중심 반도체 기업은 호실적에도 주가가 선행 하락하는 사이클을 타며, 복리 기업(미국 플랫폼)과 분리 대응해야 한다",
+          "category": "설비투자vs복리",
+          "claim_date": "2026-12-11",
+          "horizon": "중장기(2026~2028)",
+          "predicted_direction": "사이클분리",
+          "verification_metrics": ["KOSPI/SOXX(설비투자) vs MAGS/QQQ(복리 플랫폼) 3개월·200일선 상대 성과"],
+          "data_sources": ["^KS11", "SOXX", "MAGS", "QQQ"],
+          "threshold_bullish": "SOXX·KOSPI 200일선 하회 또는 MAGS/QQQ 대비 약세(사이클 선행 하락)",
+          "threshold_bearish": "SOXX·KOSPI가 복리 플랫폼을 압도하며 200일선 강세 유지"
+        }
+      ]
+    },
+    {
+      "id": "theme_8",
+      "title": "2027 실전 워밍업 · 12월 칼럼",
+      "part": "Part 8",
+      "icon": "🔥",
+      "baseline_date": "2026-12-02",
+      "lecture_period": "2026-12-02 ~ 2026-12-09",
+      "description": "증안펀드·코스피 데드캣 바운스 점검, AI 곡괭이 가격 하락과 이익 이동, 2027년 AI 매수 신호",
+      "lectures": [
+        "12월 1주차 정규 칼럼 (2026-12-02): 코스피 이틀 새 7.5% 반등, 증안펀드가 하락장 끝낼까?",
+        "12월 1주차 긴급 칼럼 (2026-12-04): 6거래일 오른 코스피에 매도사이드카, 반등은 여기까지?",
+        "박종훈 레터 7화 (2026-12-07): 곡괭이가 싸지면 AI의 돈은 어디로 가나? — 12/4 급락이 말해주는 흐름",
+        "12월 2주차 정규 칼럼 (2026-12-09): 버핏도 바닥은 몰랐다—금리가 알려 주는 2027년 AI의 '그날'"
+      ],
+      "key_claims": [
+        {
+          "id": "c8_1",
+          "claim": "코스피 반등(5,500~6,300선)은 증안펀드 기대의 단기 반등(데드캣 바운스)일 수 있어 6,800+ 안착·외국인 순매수 확인 전까지 경계해야 한다",
+          "category": "코스피반등",
+          "claim_date": "2026-12-04",
+          "horizon": "단기~중기(2026~2027)",
+          "predicted_direction": "변동성경계",
+          "verification_metrics": ["KOSPI 지수 레벨(4,698 저점 대비 회복폭)", "VIX 변동성", "200일선 이격도"],
+          "data_sources": ["^KS11", "^VIX"],
+          "threshold_bullish": "KOSPI 6,300 미만 박스권/재하락 또는 200일선 하회(데드캣 경계 유효)",
+          "threshold_bearish": "KOSPI 6,800+ 돌파 및 200일선 안착(추세 전환 확인)"
+        },
+        {
+          "id": "c8_2",
+          "claim": "AI 곡괭이(GPU·범용 메모리) 가격이 꺾이면 이익의 중심이 AI 플랫폼·희소성 기업(차세대 구글·아마존)으로 이동한다",
+          "category": "AI흐름이동",
+          "claim_date": "2026-12-07",
+          "horizon": "중장기(2027~2028)",
+          "predicted_direction": "플랫폼이동",
+          "verification_metrics": ["MAGS/QQQ(플랫폼) vs NVDA/SOXX(곡괭이) 3개월 및 강의일 대비 상대 성과"],
+          "data_sources": ["MAGS", "QQQ", "NVDA", "SOXX"],
+          "threshold_bullish": "MAGS/QQQ가 NVDA/SOXX 대비 초과 성과(이익 이동 현실화)",
+          "threshold_bearish": "NVDA/SOXX(곡괭이)의 압도적 재독주 지속"
+        },
+        {
+          "id": "c8_3",
+          "claim": "2027년 AI '환멸의 계곡' 진짜 매수 기회는 금리가 낮아지고 기업 이익이 확인될 때 찾아온다",
+          "category": "2027매수신호",
+          "claim_date": "2026-12-09",
+          "horizon": "중기(2027~2028)",
+          "predicted_direction": "금리하락대기",
+          "verification_metrics": ["미 10년 국채금리(^TNX)", "미 기준금리(FEDFUNDS)", "QQQ 200일선"],
+          "data_sources": ["^TNX", "FRED FEDFUNDS", "QQQ"],
+          "threshold_bullish": "고금리 지속(^TNX > 4.3%) → 아직 실탄(단기채) 지키며 기회 대기 구간",
+          "threshold_bearish": "금리 하락(^TNX < 4.0%) + QQQ 200일선 돌파 → '그날' 매수 신호 점등"
+        }
+      ]
+    }
+  ]
+}

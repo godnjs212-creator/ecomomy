@@ -1,0 +1,72 @@
+{
+  "theme_id": "theme_3",
+  "theme_title": "경제 사이클과 위기 독해",
+  "part": "Part 3",
+  "baseline_date": "2026-03-06",
+  "claims": [
+    {
+      "claim_id": "c3_1",
+      "claim_text": "장단기 금리 역전(역커브) 정상화 이후 시차를 두고 경기침체 리스크가 온다",
+      "category": "경기침체",
+      "claim_date": "2026-03-20",
+      "horizon": "중기(2026~2027)",
+      "baseline_change_pct": null,
+      "verdict": "🟡 부분확인",
+      "score": 58,
+      "evidence": [
+        "10년-2년 금리 스프레드 = +0.15% (2026-12-10)",
+        "미국 실업률 = 4.0% (1년 변화: -0.50%p)"
+      ],
+      "notes": [
+        "역커브 해소(정상화) 구간 진입 — 향후 12개월 고용 지표 주시 필요"
+      ],
+      "predicted_direction": "침체경고",
+      "threshold_bullish": "금리차 정상화 후 실업률 상승(+0.5%p 이상)",
+      "threshold_bearish": "실업률 안정 + 확장 유지(연착륙)",
+      "verified_at": "2026-12-11T21:44:22.223215"
+    },
+    {
+      "claim_id": "c3_2",
+      "claim_text": "경제 및 산업 사이클은 비선형(J커브)으로 굴곡을 그리며 변동한다",
+      "category": "경기사이클",
+      "claim_date": "2026-03-13",
+      "horizon": "중기(2026~2028)",
+      "baseline_change_pct": -0.54,
+      "verdict": "⚠️ 경고 진행중",
+      "score": 68,
+      "evidence": [
+        "XLI(미국 산업재) 현재 162.46 (강의일(2026-03-13) 대비 -0.5% · 최근 3개월 -4.1% · 200일선 대비 -5.7%)",
+        "SPY(S&P500) 현재 703.5 (강의일(2026-03-13) 대비 +7.0% · 최근 3개월 -7.3% · 200일선 대비 -4.0%)"
+      ],
+      "notes": [
+        "산업재 200일선 하회 — 경기 수축 구간 진입 경계"
+      ],
+      "predicted_direction": "비선형변동",
+      "threshold_bullish": "XLI 200일선 상회 및 경기 확장 지속",
+      "threshold_bearish": "XLI 200일선 하회(실물 경기 둔화)",
+      "verified_at": "2026-12-11T21:44:22.223215"
+    },
+    {
+      "claim_id": "c3_3",
+      "claim_text": "현 시점은 신용·변동성 측면에서 위기 전조 신호를 주시해야 하는 국면이다",
+      "category": "시장위험",
+      "claim_date": "2026-04-10",
+      "horizon": "단기~중기(2026~2027)",
+      "baseline_change_pct": null,
+      "verdict": "🟡 부분확인",
+      "score": 58,
+      "evidence": [
+        "VIX 공포지수 = 25.27 (200일선 대비 33.61%)",
+        "미국 하이일드 신용스프레드 = 3.65% (2026-12-09)",
+        "HYG(하이일드 ETF) 현재 75.95 (강의일(2026-04-10) 대비 -1.1% · 최근 3개월 -1.8% · 200일선 대비 -1.4%)"
+      ],
+      "notes": [
+        "경계 구간(VIX 19~28 / 하이일드 3.3~4.5%) — 신용 리스크 상시 추적"
+      ],
+      "predicted_direction": "위험주시",
+      "threshold_bullish": "VIX > 25 또는 하이일드 스프레드 > 4.5%",
+      "threshold_bearish": "VIX < 16 및 스프레드 < 3.2% (안정)",
+      "verified_at": "2026-12-11T21:44:22.223215"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "theme_id": "theme_1",
+  "theme_title": "화폐의 미래와 달러 패권",
+  "part": "Part 1",
+  "baseline_date": "2026-01-09",
+  "claims": [
+    {
+      "claim_id": "c1_1",
+      "claim_text": "고물가는 일시적이 아닌 구조적 현상(뉴노멀)으로 고착화된다",
+      "category": "물가",
+      "claim_date": "2026-01-16",
+      "horizon": "중장기(2026~2028)",
+      "baseline_change_pct": null,
+      "verdict": "✅ 확인됨",
+      "score": 85,
+      "evidence": [
+        "미국 CPI YoY = 3.73% (2026-11-01, FRED 실시간 CSV)",
+        "5년 뒤 5년 기대인플레(T5YIFR) = 2.12%"
+      ],
+      "notes": [
+        "물가 3%대 이상 고착 또는 장기 기대인플레 상승 상태"
+      ],
+      "predicted_direction": "상승지속",
+      "threshold_bullish": "CPI YoY > 3.0% 또는 기대인플레 > 2.5%",
+      "threshold_bearish": "CPI YoY < 2.0% 안착",
+      "verified_at": "2026-12-11T20:49:14.014405"
+    },
+    {
+      "claim_id": "c1_2",
+      "claim_text": "달러 패권이 흔들리고 대안 통화(금, 위안, CBDC)가 부상한다",
+      "category": "달러/패권",
+      "claim_date": "2026-01-23",
+      "horizon": "장기(2026~2028+)",
+      "baseline_change_pct": 7.73,
+      "verdict": "❌ 반증됨",
+      "score": 28,
+      "evidence": [
+        "DXY 달러인덱스 현재 105.14 (강의일(2026-01-23) 대비 +7.7% · 최근 3개월 +5.5% · 200일선 대비 +4.6%)",
+        "금 선물(GC=F) 현재 3,758.6 (강의일(2026-01-23) 대비 -24.5% · 최근 3개월 -13.2% · 200일선 대비 -13.6%)"
+      ],
+      "notes": [
+        "DXY 105 이상 강달러 지속(단기 반증)"
+      ],
+      "predicted_direction": "달러약세",
+      "threshold_bullish": "DXY < 100 (달러 약세 확인)",
+      "threshold_bearish": "DXY > 108 (달러 독주 재확인)",
+      "verified_at": "2026-12-11T20:49:14.015420"
+    },
+    {
+      "claim_id": "c1_3",
+      "claim_text": "금은 달러 패권 약화 시대의 최후 화폐로 가치가 올라간다",
+      "category": "금",
+      "claim_date": "2026-01-30",
+      "horizon": "중장기(2026~2028)",
+      "baseline_change_pct": -20.79,
+      "verdict": "✅ 확인됨",
+      "score": 78,
+      "evidence": [
+        "금 선물(GC=F) 현재 3,758.6 (강의일(2026-01-30) 대비 -20.8% · 최근 3개월 -13.2% · 200일선 대비 -13.6%)"
+      ],
+      "notes": [
+        "절대 가격 고공행진 중이나 강의일 대비 단기 조정 여부 점검"
+      ],
+      "predicted_direction": "상승",
+      "threshold_bullish": "금 > $2,500/oz 및 강의일 대비 상승",
+      "threshold_bearish": "금 < $2,000/oz 또는 고점 대비 추세 붕괴",
+      "verified_at": "2026-12-11T20:49:14.016420"
+    },
+    {
+      "claim_id": "c1_4",
+      "claim_text": "스테이블코인·디지털 자산이 기존 화폐 질서를 흔들며 성장한다",
+      "category": "디지털화폐",
+      "claim_date": "2026-01-30",
+      "horizon": "중장기(2026~2028)",
+      "baseline_change_pct": -44.32,
+      "verdict": "❌ 반증됨",
+      "score": 30,
+      "evidence": [
+        "비트코인(BTC-USD) 현재 46,845.76 (강의일(2026-01-30) 대비 -44.3% · 최근 3개월 -43.5% · 200일선 대비 -33.1%)"
+      ],
+      "notes": [],
+      "predicted_direction": "성장",
+      "threshold_bullish": "BTC 강의일 대비 상승 및 200일선 상회",
+      "threshold_bearish": "강의일 대비 -20% 이상 하락",
+      "verified_at": "2026-12-11T20:49:14.016420"
+    }
+  ]
+}

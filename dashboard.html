@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>박종훈 지식한방 · 강의 검증 & 27~28 방향성 모니터링 대시보드</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --red: #f85149;
+    --orange: #f0883e;
+    --purple: #bc8cff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* 헤더 */
+  .header {
+    background: linear-gradient(135deg, #1a1f35 0%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-left h1 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .header-left p { font-size: 13px; color: var(--text2); margin-top: 4px; }
+  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .last-run {
+    font-size: 12px;
+    color: var(--text2);
+    background: var(--bg3);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #0d1117; }
+  .btn-primary:hover { background: #79c0ff; transform: translateY(-1px); }
+  .btn-secondary { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--border); }
+
+  /* 요약 카드 */
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 18px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .stat-value { font-size: 30px; font-weight: 800; line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--text2); margin-top: 6px; }
+  .stat-confirmed .stat-value { color: var(--green); }
+  .stat-partial .stat-value { color: var(--yellow); }
+  .stat-refuted .stat-value { color: var(--red); }
+  .stat-warning .stat-value { color: var(--orange); }
+  .stat-avg .stat-value { color: var(--accent); }
+  .stat-total .stat-value { color: var(--purple); }
+
+  /* 메인 레이아웃 */
+  .main { display: grid; grid-template-columns: 270px 1fr; min-height: calc(100vh - 190px); }
+
+  /* 사이드바 */
+  .sidebar {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    height: fit-content;
+  }
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text2);
+    padding: 0 20px 10px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    color: var(--text2);
+    font-size: 13.5px;
+  }
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+  .nav-item.active {
+    background: rgba(88, 166, 255, 0.1);
+    border-left-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-icon { font-size: 17px; }
+  .nav-badge {
+    margin-left: auto;
+    background: var(--bg3);
+    border-radius: 10px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    color: var(--text2);
+  }
+
+  /* 콘텐츠 */
+  .content { padding: 26px 32px; }
+  .content-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .content-desc { font-size: 13px; color: var(--text2); margin-bottom: 22px; }
+
+  /* 주장 카드 */
+  .claims-grid { display: grid; gap: 16px; }
+  .claim-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s;
+  }
+  .claim-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-color: #444c56; }
+  .claim-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .claim-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .claim-category {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--bg3);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  .meta-pill {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 16px;
+    background: rgba(139, 148, 158, 0.12);
+    color: var(--text2);
+    border: 1px solid rgba(48, 54, 61, 0.8);
+  }
+  .meta-pill-pos { background: rgba(63, 185, 80, 0.12); color: var(--green); border-color: rgba(63, 185, 80, 0.3); }
+  .meta-pill-neg { background: rgba(248, 81, 73, 0.12); color: var(--red); border-color: rgba(248, 81, 73, 0.3); }
+
+  .claim-verdict {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .verdict-confirmed { background: rgba(63,185,80,0.15); color: var(--green); }
+  .verdict-partial { background: rgba(210,153,34,0.15); color: var(--yellow); }
+  .verdict-refuted { background: rgba(248,81,73,0.15); color: var(--red); }
+  .verdict-warning { background: rgba(240,136,62,0.15); color: var(--orange); }
+  .verdict-pending { background: rgba(139,148,158,0.15); color: var(--text2); }
+
+  .claim-text { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text); margin-bottom: 14px; }
+
+  .score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .score-label { font-size: 12px; color: var(--text2); width: 52px; flex-shrink: 0; }
+  .score-bar-track { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+  .score-value { font-size: 13px; font-weight: 700; width: 44px; text-align: right; }
+
+  .evidence-list { margin-top: 8px; }
+  .evidence-item {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text2);
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(48, 54, 61, 0.45);
+    line-height: 1.45;
+  }
+  .evidence-item:last-child { border-bottom: none; }
+  .evidence-icon { flex-shrink: 0; }
+  .notes-list { margin-top: 8px; }
+  .note-item { font-size: 12px; color: var(--yellow); padding: 3px 0; display: flex; gap: 6px; }
+
+  .thresholds { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .threshold-tag { font-size: 11px; padding: 3px 10px; border-radius: 6px; }
+  .threshold-bull { background: rgba(63,185,80,0.1); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+  .threshold-bear { background: rgba(248,81,73,0.1); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+
+  /* 27~28 방향성 패널 */
+  .outlook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 18px;
+  }
+  .outlook-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .outlook-card:hover { border-color: var(--accent); }
+  .outlook-title { font-size: 15px; font-weight: 700; color: var(--text); }
+  .outlook-status {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--bg3);
+    width: fit-content;
+  }
+  .outlook-dir {
+    font-size: 13.5px;
+    color: var(--accent);
+    background: rgba(88, 166, 255, 0.08);
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .outlook-checkpoint {
+    font-size: 12px;
+    color: var(--yellow);
+    background: rgba(210, 153, 34, 0.08);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: auto;
+  }
+
+  /* 시장 스냅샷 */
+  .market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .market-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .market-card:hover { border-color: var(--accent); }
+  .market-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .market-ticker { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .market-sub { font-size: 10.5px; color: var(--text2); margin-top: 3px; }
+  .market-right { text-align: right; }
+  .market-price { font-size: 15px; font-weight: 700; }
+  .market-change { font-size: 11.5px; font-weight: 600; margin-top: 2px; }
+  .positive { color: var(--green); }
+  .negative { color: var(--red); }
+  .neutral { color: var(--text2); }
+
+  /* 히스토리 차트 & 테이블 */
+  .chart-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .chart-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+  .history-table-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { background: var(--bg3); color: var(--text2); font-size: 11.5px; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* 로딩 / 빈 상태 */
+  .loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 60px; color: var(--text2); }
+  .spinner { width: 20px; height: 20px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .empty-state { text-align: center; padding: 50px 20px; color: var(--text2); }
+  .empty-state h3 { font-size: 18px; margin-bottom: 10px; color: var(--text); }
+  .empty-state code {
+    background: var(--bg3);
+    padding: 10px 16px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+
+  /* 자산배분 종합 제안 창 */
+  .alloc-controls {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .profile-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .profile-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text2);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .profile-btn:hover { color: var(--text); border-color: var(--accent); }
+  .profile-btn.active { background: rgba(88,166,255,0.16); color: var(--accent); border-color: var(--accent); }
+  .amount-box { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text2); }
+  .amount-input {
+    width: 120px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+  }
+  .alloc-hero {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .donut-card, .signal-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .donut-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .bar-stack {
+    display: flex;
+    height: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 12px 0;
+    border: 1px solid var(--border);
+  }
+  .alloc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .alloc-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .alloc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .alloc-pct { font-size: 24px; font-weight: 800; line-height: 1; }
+  .alloc-amt { font-size: 12.5px; color: var(--text2); margin-top: 4px; text-align: right; }
+  .rules-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  /* 계좌별 입력창 & 리밸런싱 비교 */
+  .acct-panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .acct-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .acct-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .acct-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .acct-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .acct-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .acct-sub { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .acct-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    color: var(--text2);
+  }
+  .acct-row:last-child { margin-bottom: 0; }
+  .acct-input-wrap { display: flex; align-items: center; gap: 4px; }
+  .acct-input {
+    width: 92px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+  }
+  .acct-input:focus { outline: none; border-color: var(--accent); }
+  .gap-pos { color: var(--yellow); font-weight: 700; }
+  .gap-neg { color: var(--red); font-weight: 700; }
+  .gap-ok { color: var(--green); font-weight: 700; }
+  .dual-bar { display: flex; flex-direction: column; gap: 4px; width: 140px; }
+  .dual-track { height: 7px; background: var(--bg3); border-radius: 4px; overflow: hidden; }
+  .dual-fill { height: 100%; border-radius: 4px; }
+
+  /* 박종훈 소장 시각 피드백 카드 */
+  .critique-card {
+    background: linear-gradient(145deg, rgba(26, 31, 53, 0.92), rgba(22, 27, 34, 0.98));
+    border: 1px solid rgba(88, 166, 255, 0.4);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .critique-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .critique-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .critique-subscores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .subscore-box {
+    background: rgba(13, 17, 23, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .critique-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .critique-col {
+    background: rgba(13, 17, 23, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .critique-col-title { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+
+  /* 보유 티커/종목 테이블 */
+  .holdings-panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .holding-add-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--bg);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .h-input, .h-select {
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 13px;
+  }
+  .h-input:focus, .h-select:focus { outline: none; border-color: var(--accent); }
+  .align-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .align-match { background: rgba(63,185,80,0.15); color: var(--green); }
+  .align-caution { background: rgba(210,153,34,0.15); color: var(--yellow); }
+  .align-diverge { background: rgba(248,81,73,0.15); color: var(--red); }
+
+  .disclaimer {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text2);
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { position: static; display: flex; overflow-x: auto; padding: 10px; gap: 4px; border-right: none; border-bottom: 1px solid var(--border); }
+    .nav-item { flex-shrink: 0; border-left: none; border-bottom: 3px solid transparent; border-radius: 8px; }
+    .nav-item.active { border-left: none; border-bottom-color: var(--accent); }
+    .summary-bar, .content, .header { padding: 16px; }
+    .outlook-grid, .alloc-hero, .alloc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>📚 박종훈 지식한방 · 강의 검증 & 27~28 방향성 대시보드</h1>
+    <p id="lastRunText">데이터 로드 중...</p>
+  </div>
+  <div class="header-right">
+    <span class="last-run" id="lastRunBadge">🕐 --</span>
+    <button class="btn btn-secondary" onclick="loadLatestResults()">🔄 새로고침</button>
+    <button class="btn btn-primary" onclick="showRunInstructions()">▶ 재검증 방법</button>
+  </div>
+</div>
+
+<div class="summary-bar" id="summaryBar">
+  <div class="stat-card stat-total"><div class="stat-value" id="totalCount">--</div><div class="stat-label">총 검증 항목</div></div>
+  <div class="stat-card stat-confirmed"><div class="stat-value" id="confirmedCount">--</div><div class="stat-label">✅ 확인됨</div></div>
+  <div class="stat-card stat-partial"><div class="stat-value" id="partialCount">--</div><div class="stat-label">🟡 부분확인</div></div>
+  <div class="stat-card stat-warning"><div class="stat-value" id="warningCount">--</div><div class="stat-label">⚠️ 경고 진행중</div></div>
+  <div class="stat-card stat-refuted"><div class="stat-value" id="refutedCount">--</div><div class="stat-label">❌ 반증됨</div></div>
+  <div class="stat-card stat-avg"><div class="stat-value" id="avgScore">--</div><div class="stat-label">📊 평균 신뢰도</div></div>
+</div>
+
+<div class="main">
+  <nav class="sidebar">
+    <div class="sidebar-title">중기 전망 & 분석</div>
+    <div class="nav-item" onclick="showAllocation(this)">
+      <span class="nav-icon">💼</span>
+      <span>자산배분 종합제안</span>
+      <span class="nav-badge">닻·돛</span>
+    </div>
+    <div class="nav-item" onclick="showOutlook(this)">
+      <span class="nav-icon">🧭</span>
+      <span>27~28년 방향성</span>
+      <span class="nav-badge">선행</span>
+    </div>
+    <div class="nav-item" onclick="showHistory(this)">
+      <span class="nav-icon">📅</span>
+      <span>검증 히스토리</span>
+      <span class="nav-badge" id="historyCountBadge">-</span>
+    </div>
+    <div class="nav-item" onclick="showMarket(this)">
+      <span class="nav-icon">📈</span>
+      <span>시장 스냅샷</span>
+    </div>
+
+    <div class="sidebar-title" style="margin-top:18px;">강의 대주제별 (작성일 기준)</div>
+    <div class="nav-item active" onclick="showTheme('all', this)">
+      <span class="nav-icon">🏠</span>
+      <span>전체 주장 보기</span>
+      <span class="nav-badge">30</span>
+    </div>
+    <div class="nav-item" onclick="showTheme('theme_1', this)">
+      <span class="nav-icon">💵</span>
+      <span>화폐·달러 패권</span>
+      <span class="nav-badge">1월</span>
+    </div>
+    <div class="nav-item" onclick="showTheme('theme_2', this)">
+      <span class="nav-icon">📊</span>
+      <span>금리·달러·물가</span>
+      <span class="nav-badge">2월</span>
+    </div>
+    <div class="nav-item" onclick="showTheme('theme_3', this)">
+      <span class="nav-icon">🌊</span>
+      <span>경제 사이클·위기</span>
+      <span class="nav-badge">3~4월</span>
+    </div>
+    <div class="nav-item" onclick="showTheme('theme_4', this)">
+      <span class="nav-icon">💣</span>
+      <span>부채·금리 반란</span>
+      <span class="nav-badge">4~5월</span>
+    </div>
+    <div class="nav-item" onclick="showTheme('theme_5', this)">
+      <span class="nav-icon">🤖</span>
+      <span>AI 혁명·투자</span>
+      <span class="nav-badge">6~8월</span>
+    </div>
+    <div class="nav-item" onclick="showTheme('theme_6', this)">
+      <span class="nav-icon">⚡</span>
+      <span>에너지·원자재</span>
+      <span class="nav-badge">9~10월</span>
+    </div>
+    <div class="nav-item" onclick="showTheme('theme_7', this)">
+      <span class="nav-icon">🇰🇷</span>
+      <span>종합·한국·부동산</span>
+      <span class="nav-badge">10~12월</span>
+    </div>
+    <div class="nav-item" onclick="showTheme('theme_8', this)">
+      <span class="nav-icon">🔥</span>
+      <span>27 실전 워밍업</span>
+      <span class="nav-badge">12월</span>
+    </div>
+  </nav>
+
+  <div class="content" id="mainContent">
+    <div class="loading"><div class="spinner"></div><span>데이터 로드 중...</span></div>
+  </div>
+</div>
+
+<script src="results/latest_data.js" onerror="window.__LATEST_DATA__=null;"></script>
+<script src="results/history_data.js" onerror="window.__HISTORY_DATA__=[];"></script>
+<script>
+let globalData = null;
+let historyData = [];
+let currentView = 'all';
+
+function loadScriptFile(id, src, getter) {
+  return new Promise((resolve) => {
+    const old = document.getElementById(id);
+    if (old) old.remove();
+    const s = document.createElement('script');
+    s.id = id;
+    s.src = src + '?' + Date.now();
+    s.onload = () => resolve(getter());
+    s.onerror = () => resolve(getter());
+    document.body.appendChild(s);
+  });
+}
+
+async function loadLatestResults() {
+  try {
+    const resp = await fetch('results/latest.json?' + Date.now());
+    if (!resp.ok) throw new Error('no file');
+    globalData = await resp.json();
+  } catch (e) {
+    globalData = await loadScriptFile('latestDataScript', 'results/latest_data.js', () => window.__LATEST_DATA__ || null);
+  }
+
+  try {
+    const hresp = await fetch('results/history_index.json?' + Date.now());
+    if (!hresp.ok) throw new Error('no history');
+    historyData = await hresp.json();
+  } catch (e) {
+    historyData = await loadScriptFile('historyDataScript', 'results/history_data.js', () => window.__HISTORY_DATA__ || []);
+  }
+
+  document.getElementById('historyCountBadge').textContent = historyData.length || 0;
+
+  if (globalData) {
+    renderSummary(globalData);
+    document.getElementById('lastRunText').textContent = `마지막 검증: ${globalData.run_date} · 강의 작성일 Baseline + 200일선 추세 반영`;
+    document.getElementById('lastRunBadge').textContent = `🕐 ${globalData.run_date}`;
+
+    if (currentView === 'allocation') showAllocation();
+    else if (currentView === 'outlook') showOutlook();
+    else if (currentView === 'history') showHistory();
+    else if (currentView === 'market') showMarket();
+    else showTheme(currentView);
+  } else {
+    document.getElementById('lastRunText').textContent = '아직 검증을 실행하지 않았습니다. 강의검증_및_대시보드_실행.bat 을 실행하세요.';
+    showWelcomeScreen();
+  }
+}
+
+function renderSummary(data) {
+  document.getElementById('totalCount').textContent = data.total_claims ?? '--';
+  document.getElementById('confirmedCount').textContent = data.confirmed ?? 0;
+  document.getElementById('partialCount').textContent = data.partial ?? 0;
+  document.getElementById('warningCount').textContent = data.warning ?? 0;
+  document.getElementById('refutedCount').textContent = data.refuted ?? 0;
+  document.getElementById('avgScore').textContent = data.average_score != null ? data.average_score + '점' : '--';
+}
+
+function setActiveNav(navEl) {
+  if (!navEl) return;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  navEl.classList.add('active');
+}
+
+// ═══════════════════════════════════════════
+// 1. 주제별 뷰
+// ═══════════════════════════════════════════
+function showTheme(themeId, navEl) {
+  currentView = themeId;
+  setActiveNav(navEl);
+  if (!globalData) { showWelcomeScreen(); return; }
+
+  let results = globalData.results || [];
+  let title = '전체 검증 결과';
+  let desc = 'Part 1~8 (2026년 1월~12월 작성 기준일 대비 현재 성과 및 최근 추세)';
+  let icon = '🏠';
+
+  const themeMap = {
+    'theme_1': { prefix: 'c1_', title: '화폐의 미래와 달러 패권', desc: '강의기간: 2026-01-09 ~ 01-30 · 역사 속 화폐 몰락, 고물가 뉴노멀, 금과 달러', icon: '💵' },
+    'theme_2': { prefix: 'c2_', title: '금리·달러·물가 메커니즘', desc: '강의기간: 2026-02-06 ~ 02-27 · 금리의 역할, 달러 가치, 원화 대응', icon: '📊' },
+    'theme_3': { prefix: 'c3_', title: '경제 사이클과 위기 독해', desc: '강의기간: 2026-03-06 ~ 04-10 · 진짜 신호 찾기, J커브, 위기를 보는 눈', icon: '🌊' },
+    'theme_4': { prefix: 'c4_', title: '글로벌 부채 위기와 금리 반란', desc: '강의기간: 2026-04-17 ~ 05-22 · 부채 팽창, 금리 반란, 엔화 충격', icon: '💣' },
+    'theme_5': { prefix: 'c5_', title: 'AI 혁명과 투자 전략', desc: '강의기간: 2026-06-12 ~ 08-28 · AI 인프라 곡괭이, 미중 패권, 빅테크 독점', icon: '🤖' },
+    'theme_6': { prefix: 'c6_', title: '에너지·원자재·귀금속', desc: '강의기간: 2026-09-04 ~ 10-16 · 광물 무기화, 구리·우라늄·은·에너지 비용', icon: '⚡' },
+    'theme_7': { prefix: 'c7_', title: '2026 종합 전망 · 한국 · 부동산', desc: '강의기간: 2026-10-30 ~ 12-11 · 반도체 설비투자 사이클 vs 복리 기업, 연준 유동성, 부동산 재건축 청구서', icon: '🇰🇷' },
+    'theme_8': { prefix: 'c8_', title: '2027 실전 워밍업 · 12월 칼럼', desc: '작성기간: 2026-12-02 ~ 12-09 · 증안펀드·코스피 데드캣 점검, AI 곡괭이→플랫폼 이동, 2027 매수 신호', icon: '🔥' },
+  };
+
+  if (themeId !== 'all' && themeMap[themeId]) {
+    const cfg = themeMap[themeId];
+    results = results.filter(r => r.claim_id && r.claim_id.startsWith(cfg.prefix));
+    title = cfg.title; desc = cfg.desc; icon = cfg.icon;
+  }
+
+  const content = document.getElementById('mainContent');
+  let html = `<div class="content-title">${icon} ${title}</div><div class="content-desc">${desc} · 총 ${results.length}개 항목</div>`;
+  if (!results.length) {
+    html += `<div class="empty-state"><h3>검증 결과 없음</h3><p>이 주제의 검증 데이터가 아직 없습니다.</p></div>`;
+  } else {
+    html += `<div class="claims-grid">${results.map(renderClaimCard).join('')}</div>`;
+  }
+  content.innerHTML = html;
+}
+
+function renderClaimCard(r) {
+  const score = r.score || 0;
+  const verdictClass = getVerdictClass(r.verdict);
+  const scoreColor = score >= 75 ? '#3fb950' : score >= 50 ? '#d29922' : '#f85149';
+
+  let basePill = '';
+  if (r.baseline_change_pct != null) {
+    const cls = r.baseline_change_pct >= 0 ? 'meta-pill-pos' : 'meta-pill-neg';
+    const sign = r.baseline_change_pct >= 0 ? '+' : '';
+    basePill = `<span class="meta-pill ${cls}">강의일 대비 ${sign}${r.baseline_change_pct}%</span>`;
+  }
+
+  const evidence = (r.evidence || []).map(e =>
+    `<div class="evidence-item"><span class="evidence-icon">📌</span><span>${escHtml(e)}</span></div>`
+  ).join('');
+  const notes = (r.notes || []).map(n =>
+    `<div class="note-item"><span>💡</span><span>${escHtml(n)}</span></div>`
+  ).join('');
+
+  return `
+    <div class="claim-card">
+      <div class="claim-header">
+        <div class="claim-meta">
+          <span class="claim-category">${escHtml(r.category || '')}</span>
+          ${r.claim_date ? `<span class="meta-pill">📅 강의일 ${escHtml(r.claim_date)}</span>` : ''}
+          ${r.horizon ? `<span class="meta-pill">⏳ ${escHtml(r.horizon)}</span>` : ''}
+          ${basePill}
+        </div>
+        <span class="claim-verdict ${verdictClass}">${r.verdict || '--'}</span>
+      </div>
+      <div class="claim-text">${escHtml(r.claim_text || '')}</div>
+      <div class="score-row">
+        <span class="score-label">신뢰도</span>
+        <div class="score-bar-track"><div class="score-bar-fill" style="width:${score}%;background:${scoreColor}"></div></div>
+        <span class="score-value" style="color:${scoreColor}">${score}점</span>
+      </div>
+      <div class="evidence-list">${evidence}</div>
+      ${notes ? `<div class="notes-list">${notes}</div>` : ''}
+      <div class="thresholds">
+        ${r.threshold_bullish ? `<span class="threshold-tag threshold-bull">▲ ${escHtml(r.threshold_bullish)}</span>` : ''}
+        ${r.threshold_bearish ? `<span class="threshold-tag threshold-bear">▼ ${escHtml(r.threshold_bearish)}</span>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function getVerdictClass(verdict) {
+  if (!verdict) return 'verdict-pending';
+  if (verdict.includes('✅')) return 'verdict-confirmed';
+  if (verdict.includes('❌')) return 'verdict-refuted';
+  if (verdict.includes('⚠️')) return 'verdict-warning';
+  if (verdict.includes('🟡')) return 'verdict-partial';
+  return 'verdict-pending';
+}
+
+// ═══════════════════════════════════════════
+// 2. 자산배분 종합 제안 (계좌별 입력 연동 + 닻과 돛)
+// ═══════════════════════════════════════════
+let selectedProfile = (() => {
+  try { return localStorage.getItem('pjh_selected_profile_v1') || 'balanced'; } catch (e) { return 'balanced'; }
+})();
+let investAmountManwon = 10000;
+
+const ACCOUNT_STORAGE_KEY = 'pjh_user_accounts_v1';
+const HOLDINGS_STORAGE_KEY = 'pjh_user_holdings_v1';
+
+const DEFAULT_ACCOUNTS = {
+  stock_us: 0,
+  stock_kr: 0,
+  stock_usd_bond: 0,
+  stock_gold: 0,
+  cma_krw: 0,
+  cma_usd: 0,
+  isa_us: 0,
+  isa_kr: 0,
+  isa_gold: 0,
+  isa_cash: 0,
+  pension_us: 0,
+  pension_kr: 0,
+  pension_gold: 0,
+  pension_safe: 0,
+};
+
+const SAMPLE_ACCOUNTS = {
+  stock_us: 0,
+  stock_kr: 0,
+  stock_usd_bond: 1500,
+  stock_gold: 600,
+  cma_krw: 1500,
+  cma_usd: 500,
+  isa_us: 0,
+  isa_kr: 0,
+  isa_gold: 0,
+  isa_cash: 200,
+  pension_us: 0,
+  pension_kr: 0,
+  pension_gold: 0,
+  pension_safe: 2500,
+};
+
+const SAMPLE_HOLDINGS = [
+  { id: 'h1', account: 'stock', ticker: 'NVDA', style: 'us_ai_tech', amount: 1200 },
+  { id: 'h2', account: 'stock', ticker: 'TLT', style: 'us_long_bond', amount: 800 },
+  { id: 'h3', account: 'stock', ticker: '삼성전자 (005930)', style: 'kr_semi', amount: 700 },
+  { id: 'h4', account: 'isa', ticker: 'TIGER 미국S&P500 (360750)', style: 'kr_us_etf', amount: 1000 },
+  { id: 'h5', account: 'isa', ticker: 'KWEB', style: 'china_em', amount: 400 },
+];
+
+const ASSET_STYLES = {
+  us_ai_tech:     { label: '🇺🇸 미국 AI·빅테크·반도체 (돛)', bucket: 'us_stocks', align: 'match', badge: '✅ 강의 부합', comment: 'Part 5: AI 인프라·빅테크 핵심 돛 전략에 부합' },
+  us_infra:       { label: '⚡ 미국·글로벌 전력·원자재 (돛)', bucket: 'us_stocks', align: 'match', badge: '✅ 강의 부합', comment: 'Part 4-6·6강: AI 전력·구리·원자재 물리 인프라 돛' },
+  us_broad:       { label: '📈 미국 시장지수·배당 ETF', bucket: 'us_stocks', align: 'match', badge: '✅ 부합(지수)', comment: '달러 자산 분산에 유효(단, 고배당주 편중 시 AI·인프라 대비 탄력 점검)' },
+  us_short_bond:  { label: '💵 미국 단기채 (SGOV/BIL 등 닻)', bucket: 'usd_cash', align: 'match', badge: '✅ 강의 부합', comment: 'Part 4-6·6-7강: 최고의 방패이자 기회의 실탄(드라이파우더)' },
+  gold_silver:    { label: '🥇 금·은 현물/ETF (실물 닻)', bucket: 'gold_silver', align: 'match', badge: '✅ 강의 부합', comment: 'Part 6-7강: 화폐가치 하락 헷지(일반계좌 금ETF보다 KRX금 유리)' },
+  kr_us_etf:      { label: '🇺🇸 국내상장 미국 지수·AI ETF', bucket: 'us_stocks', align: 'match', badge: '✅ 강의 부합', comment: 'ISA·연금 등 원화 계좌에서 달러 성장자산 효과를 내는 최적 수단' },
+  kr_power_infra: { label: '⚡ 한국 전력·원전·인프라주', bucket: 'krw_assets', align: 'caution', badge: '🟡 부분 부합', comment: 'Part 6 전력·인프라 테마는 부합하나 원화 익스포저 감안 필요' },
+  kr_semi:        { label: '🇰🇷 한국 반도체 (삼성전자·하이닉스)', bucket: 'krw_assets', align: 'caution', badge: '🟡 주의(사이클)', comment: 'Part 7-5·7강: 설비투자(CAPEX) 사이클 기업 — 호실적 후 주가 하락 시 매도(12시)·항복 시 매수(6시) 대응' },
+  us_long_bond:   { label: '⚠️ 미국 장기채·회사채 (TLT/TMF/HYG)', bucket: 'other_risk', align: 'diverge', badge: '❌ 강의 역행', comment: 'Part 4-6·6-7강: 고부채·고물가 시대 장기채는 방패가 아니며 금리 상승 시 손실 위험' },
+  leverage_spec:  { label: '🔥 레버리지·초고위험 테마 (TQQQ/SOXL)', bucket: 'us_stocks', align: 'diverge', badge: '❌ 경계·역행', comment: 'Part 4-6·6-7강: 음의 복리·고변동성 위험. 극소 비중(5~15% 이내)만 제한 권장' },
+  china_em:       { label: '🐉 중국·신흥국 (KWEB/FXI)', bucket: 'other_risk', align: 'diverge', badge: '❌ 강의 역행', comment: 'Part 5-7강: 미중 AI 패권 경쟁에서 미국 우위·중국 규제 리스크 경고' },
+  kr_general:     { label: '🇰🇷 한국 일반·배당·2차전지·코스닥', bucket: 'krw_assets', align: 'diverge', badge: '❌ 비선호', comment: 'Part 2-4·7-5강: 원화 약세 및 국내 인구·성장 구조 부담으로 장기 비중 축소 권장' },
+  other:          { label: '❓ 기타 · 직접 분류', bucket: 'krw_assets', align: 'caution', badge: '🟡 중립', comment: '강의 프레임워크(달러·실물·AI·인프라) 기준 부합 여부 직접 점검 필요' },
+};
+
+function detectStyleFromTicker(raw) {
+  const s = (raw || '').trim().toUpperCase();
+  if (!s) return 'other';
+
+  // 1. 레버리지 / 인버스 / 초고위험 크립토 프록시
+  if (/^(TQQQ|SOXL|SQQQ|NVDL|TSLL|CONL|BITX|MSTU|UVXY|TMV|QLD|SSO|UPRO|SPXL|BOIL|KOLD|YINN|YANG|IBIT|FBTC|BITO|ETHA|MSTR|COIN)(\b|\s|\()/.test(s)
+      || s.includes('레버리지') || s.includes('인버스') || /\b[23]X\b/.test(s)) {
+    return 'leverage_spec';
+  }
+  // 2. 미국 장기채 · 회사채 (국내상장 미국30년국채 포함)
+  if (/^(TLT|TMF|EDV|ZROZ|VGLT|SPTL|IEF|HYG|JNK|LQD|BND|AGG)(\b|\s|\()/.test(s)
+      || s.includes('장기채') || s.includes('30년국채') || s.includes('미국채30년') || s.includes('회사채')) {
+    return 'us_long_bond';
+  }
+  // 3. 미국 단기채 · 달러 현금성 (국내상장 미국달러SOFR / 달러단기채 포함)
+  if (/^(SGOV|BIL|SHV|SHY|VGSH|USFR|TFLO|MINT|BOXX)(\b|\s|\()/.test(s)
+      || s.includes('SOFR') || s.includes('미국단기채') || s.includes('달러단기')) {
+    return 'us_short_bond';
+  }
+  // 4. 중국 · 신흥국
+  if (/^(KWEB|FXI|MCHI|CQQQ|ASHR|EEM)(\b|\s|\()/.test(s) || s.includes('중국') || s.includes('차이나') || s.includes('항셍')) {
+    return 'china_em';
+  }
+  // 5. 금 · 은 현물/ETF ('금융', '금리' 오매칭 방지를 위해 정확히 지정)
+  if (/^(GLD|IAU|GLDM|PHYS|SLV|PSLV|132030|411060)(\b|\s|\()/.test(s)
+      || s.includes('금현물') || s.includes('KRX금') || s.includes('골드선물') || s.includes('은선물') || s.includes('실버')) {
+    return 'gold_silver';
+  }
+  // 6. 한국 영문 기업명 예외 처리 (영문 5글자 티커 오분류 방지)
+  if (/^(NAVER|POSCO|KAKAO|HYUNDAI|CELLTRION|KRAFTON)(\b|\s|\()/.test(s)) {
+    return 'kr_general';
+  }
+  // 7. 미국 AI · 빅테크 · 반도체
+  if (/^(NVDA|QQQ|QQQM|SOXX|SMH|MAGS|MSFT|AAPL|GOOGL|GOOG|AMZN|META|AVGO|TSM|AMD|PLTR|ASML|ARM|ORCL|CRM|NFLX)(\b|\s|\()/.test(s)) {
+    return 'us_ai_tech';
+  }
+  // 8. 미국·글로벌 전력 · 원자재 · 에너지 인프라
+  if (/^(XLU|URA|URNM|COPX|CPER|XLE|XOM|CVX|OXY|SLB|REMX|LIT|CEG|VST|GEV|ETN|PWR|FCX|SCCO|CCJ|NEE|BEP|BHP|RIO|VALE|MP|ALB)(\b|\s|\()/.test(s)) {
+    return 'us_infra';
+  }
+  // 9. 미국 시장지수 · 배당 ETF
+  if (/^(SPY|VOO|IVV|VTI|VXUS|VT|SCHD|RSP|DIA|JEPI|JEPQ|DGRO|VYM|O|JPM|UNH|LLY|TSLA)(\b|\s|\()/.test(s) || s.startsWith('BRK')) {
+    return 'us_broad';
+  }
+  // 10. 국내상장 미국 지수·AI·배당·전력 ETF
+  if (s.includes('미국') || /^(360750|133690|379800|379810|381170|368590|453810|458730|446720)(\b|\s|\()/.test(s)) {
+    return 'kr_us_etf';
+  }
+  // 11. 한국 반도체
+  if (/^(005930|000660|091160|042700)(\b|\s|\()/.test(s) || s.includes('삼성전자') || s.includes('하이닉스') || s.includes('한미반도체') || s.includes('반도체')) {
+    return 'kr_semi';
+  }
+  // 12. 한국 전력 · 원전 · 방산 · 조선 인프라
+  if (/^(267260|010120|034020|329180|298040|012450|079550|064350|009540|042660)(\b|\s|\()/.test(s)
+      || s.includes('일렉트릭') || s.includes('LS ELEC') || s.includes('두산에너빌') || s.includes('효성중공업')
+      || s.includes('전력') || s.includes('원자력') || s.includes('에어로스페이스') || s.includes('넥스원') || s.includes('로템') || s.includes('한국전력')) {
+    return 'kr_power_infra';
+  }
+  // 13. 한국 일반 주식/ETF (한글 포함, 국내 ETF 브랜드 또는 6자리 숫자 코드)
+  if (/^(069500|102110|229200|373220|005490|105560|005380|000270|035420|035720)(\b|\s|\()/.test(s)
+      || s.includes('KODEX') || s.includes('TIGER') || s.includes('ACE ') || s.includes('SOL ') || s.includes('RISE ') || s.includes('HANARO') || s.includes('KBSTAR')
+      || /[가-힣]/.test(s) || /\b\d{6}\b/.test(s)) {
+    return 'kr_general';
+  }
+  // 14. 영문 티커 (BRK.B, BRK-B 등 포함)
+  if (/^[A-Z]{1,5}([.-][A-Z]{1,2})?$/.test(s)) {
+    return 'us_broad';
+  }
+  return 'other';
+}
+
+function loadUserAccounts() {
+  try {
+    const raw = localStorage.getItem(ACCOUNT_STORAGE_KEY);
+    if (raw) return { ...DEFAULT_ACCOUNTS, ...JSON.parse(raw) };
+  } catch (e) {}
+  return { ...DEFAULT_ACCOUNTS };
+}
+
+function loadUserHoldings(acc) {
+  try {
+    const raw = localStorage.getItem(HOLDINGS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) {}
+
+  // 기존 총액 입력값만 있던 사용자를 위한 자동 마이그레이션(1회)
+  const migrated = [];
+  const pushMig = (account, ticker, style, amt) => {
+    if (amt > 0) migrated.push({ id: 'mig_' + account + '_' + style, account, ticker, style, amount: amt });
+  };
+  if (acc) {
+    pushMig('stock', '[기존입력] 미국 주식·ETF', 'us_broad', acc.stock_us || 0);
+    pushMig('stock', '[기존입력] 한국 주식·ETF', 'kr_general', acc.stock_kr || 0);
+    pushMig('isa', '[기존입력] ISA 미국/AI ETF', 'kr_us_etf', acc.isa_us || 0);
+    pushMig('isa', '[기존입력] ISA 한국 주식·배당', 'kr_general', acc.isa_kr || 0);
+    pushMig('isa', '[기존입력] ISA 금 ETF', 'gold_silver', acc.isa_gold || 0);
+    pushMig('pension', '[기존입력] 연금 미국/글로벌 ETF', 'kr_us_etf', acc.pension_us || 0);
+    pushMig('pension', '[기존입력] 연금 국내 주식·TDF', 'kr_general', acc.pension_kr || 0);
+    pushMig('pension', '[기존입력] 연금 금 ETF', 'gold_silver', acc.pension_gold || 0);
+  }
+  return migrated;
+}
+
+let userAccounts = loadUserAccounts();
+let userHoldings = loadUserHoldings(userAccounts);
+
+function _updateSaveBadge(ok) {
+  const el = document.getElementById('saveStatusBadge');
+  if (!el) return;
+  if (ok) {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    el.textContent = `✅ 자동저장됨 (${hh}:${mm}:${ss})`;
+    el.style.color = 'var(--green)';
+  } else {
+    el.textContent = '⚠️ 자동저장 불가 (백업 사용)';
+    el.style.color = 'var(--red)';
+  }
+}
+
+function saveUserAccounts() {
+  try {
+    localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(userAccounts));
+    _updateSaveBadge(true);
+    return true;
+  } catch (e) {
+    _updateSaveBadge(false);
+    return false;
+  }
+}
+
+function saveUserHoldings() {
+  try {
+    localStorage.setItem(HOLDINGS_STORAGE_KEY, JSON.stringify(userHoldings));
+    _updateSaveBadge(true);
+    return true;
+  } catch (e) {
+    _updateSaveBadge(false);
+    return false;
+  }
+}
+
+function getAccountTotals(acc, holdings) {
+  const list = holdings || [];
+  const sumH = (acctName) => list.filter(h => h.account === acctName).reduce((s, h) => s + (h.amount || 0), 0);
+
+  const stockHoldingsTotal = sumH('stock');
+  const isaHoldingsTotal = sumH('isa');
+  const pensionHoldingsTotal = sumH('pension');
+
+  const stockTotal = stockHoldingsTotal + (acc.stock_usd_bond || 0) + (acc.stock_gold || 0);
+  const cmaTotal = (acc.cma_krw || 0) + (acc.cma_usd || 0);
+  const isaTotal = isaHoldingsTotal + (acc.isa_cash || 0);
+  const pensionTotal = pensionHoldingsTotal + (acc.pension_safe || 0);
+  const grandTotal = stockTotal + cmaTotal + isaTotal + pensionTotal;
+
+  // 강의 4대 버킷 + 역행/별도 자산 집계
+  const buckets = {
+    usd_cash: (acc.stock_usd_bond || 0) + (acc.cma_usd || 0),
+    gold_silver: (acc.stock_gold || 0),
+    us_stocks: 0,
+    krw_assets: (acc.cma_krw || 0) + (acc.isa_cash || 0) + (acc.pension_safe || 0),
+    other_risk: 0, // 장기채(TLT), 중국(KWEB) 등 강의 역행 포지션 추적
+  };
+
+  let matchAmt = (acc.stock_usd_bond || 0) + (acc.cma_usd || 0) + (acc.stock_gold || 0);
+  let cautionAmt = 0;
+  let divergeAmt = 0;
+  const krwIdleAmt = (acc.cma_krw || 0) + (acc.isa_cash || 0) + (acc.pension_safe || 0);
+
+  for (const h of list) {
+    const amt = h.amount || 0;
+    const st = ASSET_STYLES[h.style] || ASSET_STYLES.other;
+    buckets[st.bucket] = (buckets[st.bucket] || 0) + amt;
+    if (st.align === 'match') matchAmt += amt;
+    else if (st.align === 'caution') cautionAmt += amt;
+    else divergeAmt += amt;
+  }
+
+  return {
+    stockTotal, cmaTotal, isaTotal, pensionTotal, grandTotal,
+    stockHoldingsTotal, isaHoldingsTotal, pensionHoldingsTotal,
+    buckets, matchAmt, cautionAmt, divergeAmt, krwIdleAmt,
+  };
+}
+
+function onAccountInput(field, val) {
+  const num = Math.max(0, parseFloat(val) || 0);
+  userAccounts[field] = num;
+  saveUserAccounts();
+  updateAllocationDynamicView();
+}
+
+function applySampleAccounts() {
+  userAccounts = { ...SAMPLE_ACCOUNTS };
+  userHoldings = SAMPLE_HOLDINGS.map(h => ({ ...h }));
+  saveUserAccounts();
+  saveUserHoldings();
+  showAllocation();
+}
+
+function resetAccounts() {
+  userAccounts = { ...DEFAULT_ACCOUNTS };
+  userHoldings = [];
+  saveUserAccounts();
+  saveUserHoldings();
+  showAllocation();
+}
+
+function exportAccountsJson() {
+  const payload = { version: 2, accounts: userAccounts, holdings: userHoldings };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '내_계좌현황_백업.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importAccountsJson(inputEl) {
+  const file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (parsed && parsed.accounts) {
+        userAccounts = { ...DEFAULT_ACCOUNTS, ...parsed.accounts };
+        userHoldings = Array.isArray(parsed.holdings) ? parsed.holdings : [];
+      } else {
+        userAccounts = { ...DEFAULT_ACCOUNTS, ...parsed };
+        userHoldings = loadUserHoldings(userAccounts);
+      }
+      saveUserAccounts();
+      saveUserHoldings();
+      showAllocation();
+    } catch (e) {
+      alert('올바른 JSON 백업 파일이 아닙니다.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function addHoldingRow() {
+  const acctEl = document.getElementById('newHoldingAccount');
+  const tickerEl = document.getElementById('newHoldingTicker');
+  const styleEl = document.getElementById('newHoldingStyle');
+  const amtEl = document.getElementById('newHoldingAmount');
+  if (!tickerEl || !amtEl) return;
+
+  const ticker = tickerEl.value.trim();
+  const amount = Math.max(0, parseFloat(amtEl.value) || 0);
+  if (!ticker) { alert('티커 또는 종목명을 입력하세요. (예: NVDA, TLT, 삼성전자)'); tickerEl.focus(); return; }
+  if (amount <= 0) { alert('금액(만원)을 0보다 크게 입력하세요.'); amtEl.focus(); return; }
+
+  const style = (styleEl && styleEl.value !== 'auto') ? styleEl.value : detectStyleFromTicker(ticker);
+  const account = acctEl ? acctEl.value : 'stock';
+  userHoldings.push({
+    id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    account,
+    ticker,
+    style,
+    amount,
+  });
+  saveUserHoldings();
+  tickerEl.value = '';
+  amtEl.value = '';
+  if (styleEl) styleEl.value = 'auto';
+  renderHoldingsTable();
+  updateAllocationDynamicView();
+}
+
+function onNewTickerType(val) {
+  const hint = document.getElementById('newTickerHint');
+  if (!hint) return;
+  const detected = detectStyleFromTicker(val);
+  const st = ASSET_STYLES[detected];
+  hint.textContent = val.trim() ? `자동분류: ${st.label}` : '예: NVDA, TLT, SCHD, TQQQ, SGOV, 삼성전자, TIGER 미국S&P500';
+}
+
+function updateHoldingField(id, key, val) {
+  const item = userHoldings.find(h => h.id === id);
+  if (!item) return;
+  if (key === 'amount') {
+    item.amount = Math.max(0, parseFloat(val) || 0);
+  } else if (key === 'ticker') {
+    item.ticker = val.trim();
+  } else {
+    item[key] = val;
+  }
+  saveUserHoldings();
+  if (key !== 'amount') renderHoldingsTable();
+  else {
+    const rowBadge = document.getElementById('hBadge_' + id);
+    if (rowBadge) {
+      const st = ASSET_STYLES[item.style] || ASSET_STYLES.other;
+      rowBadge.textContent = st.badge;
+    }
+  }
+  updateAllocationDynamicView();
+}
+
+function removeHolding(id) {
+  userHoldings = userHoldings.filter(h => h.id !== id);
+  saveUserHoldings();
+  renderHoldingsTable();
+  updateAllocationDynamicView();
+}
+
+function matchMarketSnapshotForTicker(rawTicker) {
+  const snap = (globalData && globalData.market_snapshot) || {};
+  const t = (rawTicker || '').toUpperCase();
+  const fmtSnap = (key, label) => {
+    const d = snap[key];
+    if (!d || d.current == null) return '';
+    const ma = d.vs_ma200_pct != null ? ` · 200D ${d.vs_ma200_pct >= 0 ? '+' : ''}${d.vs_ma200_pct}%` : '';
+    return `${label || key} $${d.current}${ma}`;
+  };
+
+  const mapKeys = ['NVDA', 'SOXX', 'QQQ', 'SPY', 'MAGS', 'RSP', 'KWEB', 'XLI', 'XLU', 'TLT', 'HYG', 'URA', 'LIT', 'REMX', 'BTC'];
+  for (const k of mapKeys) {
+    if (t === k || t.includes(`(${k})`) || t.startsWith(k + ' ')) {
+      return fmtSnap(k);
+    }
+  }
+  if (t.includes('SGOV') || t.includes('단기채') || t.includes('BIL') || t.includes('SOFR')) {
+    const fed = snap.FRED_FEDFUNDS?.value;
+    if (fed != null) return `미 기준금리 ${fed}% 연동`;
+  }
+  if (t.includes('30년국채') || t.includes('장기채')) {
+    const us10y = snap.US10Y?.current;
+    const tltTxt = fmtSnap('TLT', '참고 TLT');
+    return us10y != null ? `미10년금리 ${us10y}%` + (tltTxt ? ` (${tltTxt})` : '') : tltTxt;
+  }
+  if (t.includes('금현물') || t.includes('KRX금') || t.includes('골드') || t.includes('GLD') || t.includes('IAU')) {
+    return fmtSnap('GOLD', '국제 금');
+  }
+  if (t.includes('은선물') || t.includes('실버') || t.includes('SLV')) {
+    return fmtSnap('SILVER', '국제 은');
+  }
+  if (t.includes('S&P')) return fmtSnap('SPY', '참고 SPY');
+  if (t.includes('나스닥')) return fmtSnap('QQQ', '참고 QQQ');
+  if (t.includes('반도체') || t.includes('삼성전자') || t.includes('하이닉스')) return fmtSnap('SOXX', '참고 SOXX');
+  if (t.includes('구리') || t.includes('COPX')) return fmtSnap('COPPER', '국제 구리');
+  if (t.includes('우라늄') || t.includes('원자력') || t.includes('CCJ')) return fmtSnap('URA', '참고 URA');
+  if (t.includes('전력')) return fmtSnap('XLU', '참고 XLU');
+  if (t.includes('에코프로') || t.includes('리튬')) return fmtSnap('LIT', '참고 LIT');
+  if (t.includes('차이나') || t.includes('항셍')) return fmtSnap('KWEB', '참고 KWEB');
+  return '';
+}
+
+function setAllocProfile(key) {
+  selectedProfile = key;
+  try { localStorage.setItem('pjh_selected_profile_v1', key); } catch (e) {}
+  document.querySelectorAll('.profile-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.profile === key);
+  });
+  updateAllocationDynamicView();
+}
+
+function setAllocAmount(val) {
+  const num = parseFloat(val);
+  if (!isNaN(num) && num >= 0) {
+    investAmountManwon = num;
+    updateAllocationDynamicView();
+  }
+}
+
+function fmtManwon(man) {
+  const abs = Math.abs(Math.round(man));
+  const sign = man < 0 ? '-' : '';
+  if (abs >= 10000) {
+    const eok = (abs / 10000).toFixed(2).replace(/\.00$/, '');
+    return `${sign}${eok}억원 (${sign}${abs.toLocaleString('ko-KR')}만원)`;
+  }
+  return `${sign}${abs.toLocaleString('ko-KR')}만원`;
+}
+
+function buildAccountAdvice(acc, holdings, totals, prof, prop) {
+  const baseTotal = totals.grandTotal > 0 ? totals.grandTotal : investAmountManwon;
+  const krwRatio = baseTotal > 0 ? (totals.buckets.krw_assets / baseTotal) * 100 : 0;
+  const usdBondGoal = Math.round(baseTotal * (prof.buckets.find(b => b.id === 'usd_cash')?.pct || 45) / 100);
+  const goldGoal = Math.round(baseTotal * (prof.buckets.find(b => b.id === 'gold_silver')?.pct || 15) / 100);
+  const usGoal = Math.round(baseTotal * (prof.buckets.find(b => b.id === 'us_stocks')?.pct || 32) / 100);
+  const krwGoal = Math.round(baseTotal * (prof.buckets.find(b => b.id === 'krw_assets')?.pct || 8) / 100);
+
+  const usdGap = usdBondGoal - totals.buckets.usd_cash;
+  const goldGap = goldGoal - totals.buckets.gold_silver;
+  const usGap = usGoal - totals.buckets.us_stocks;
+  const krwGap = krwGoal - totals.buckets.krw_assets;
+
+  const snap = (globalData && globalData.market_snapshot) || {};
+  const krwRate = snap.USD_KRW?.current;
+  const fedRate = snap.FRED_FEDFUNDS?.value;
+
+  const list = holdings || [];
+  const byAcct = (name) => list.filter(h => h.account === name);
+  const divergedIn = (name) => byAcct(name).filter(h => (ASSET_STYLES[h.style] || ASSET_STYLES.other).align === 'diverge');
+
+  const guides = [];
+
+  // 1) 주식(일반/해외위탁) 계좌
+  const stockTips = [];
+  const stockDiv = divergedIn('stock');
+  if (stockDiv.length) {
+    stockTips.push(`⚠️ 소장님 시각과 다른 종목(${stockDiv.map(d => `${d.ticker} ${fmtManwon(d.amount)}`).join(', ')})이 있습니다. 장기채(TLT 등)·레버리지·중국·한국일반주 비중을 미국 AI/인프라 또는 단기채로 점진 교체를 검토하세요.`);
+  }
+  if (usdGap > 200) {
+    stockTips.push(`달러 단기채(SGOV/BIL 등) 약 ${fmtManwon(usdGap)} 추가 확보 권장${fedRate ? ` (현재 미 기준금리 ${fedRate}% 수준 이자 수취)` : ''}.`);
+  } else {
+    stockTips.push('달러 단기채 비중이 양호합니다. 미국 주식 조정 시 분할 매수 실탄으로 대기하세요.');
+  }
+  if (goldGap > 100) {
+    stockTips.push(`금 비중 ${fmtManwon(goldGap)} 부족 → 일반 계좌 내 국내 금 ETF(15.4% 배당세) 대신 비과세 KRX 금현물 계좌 우선 추천(김치프리미엄 확인 필수).`);
+  }
+  guides.push({
+    title: '📈 주식 계좌 (일반 · 해외위탁)',
+    total: totals.stockTotal,
+    role: '미국 직투(AI·단기채 SGOV) + KRX 금현물 핵심 거점',
+    tips: stockTips,
+  });
+
+  // 2) CMA 계좌
+  const cmaTips = [];
+  if (acc.cma_krw > krwGoal) {
+    const excess = acc.cma_krw - krwGoal;
+    cmaTips.push(`원화 CMA가 목표 원화한도(${fmtManwon(krwGoal)})보다 약 ${fmtManwon(excess)} 많습니다. 무이자/원화 노출을 줄이기 위해 ${prop.fx_signal}을 활용해 달러 RP 또는 미국 단기채로 전환 권장.`);
+  } else if (acc.cma_krw > 0) {
+    cmaTips.push(`원화 CMA(${fmtManwon(acc.cma_krw)})가 적정 비상금 범위 내에 있습니다.`);
+  } else {
+    cmaTips.push('최소 생활 비상금(1~3개월치)만 원화 CMA에 유지하고 여유분은 달러 RP·단기채로 운용하세요.');
+  }
+  if (krwRate) {
+    cmaTips.push(`현재 환율 ${krwRate.toLocaleString('ko-KR')}원 — ${prop.fx_action}`);
+  }
+  guides.push({
+    title: '🏦 CMA 계좌 (원화 현금 · 달러 RP)',
+    total: totals.cmaTotal,
+    role: '생활 비상금(원화 최소) + 달러 환전 대기 창구',
+    tips: cmaTips,
+  });
+
+  // 3) ISA 계좌
+  const isaTips = [];
+  const isaItems = byAcct('isa');
+  const isaDiv = divergedIn('isa');
+  if (totals.isaTotal > 0) {
+    if (isaDiv.length) {
+      isaTips.push(`⚠️ ISA 내 비선호/역행 종목(${isaDiv.map(d => `${d.ticker} ${fmtManwon(d.amount)}`).join(', ')}) 감지 — ISA 절세 한도는 국내상장 미국 지수/AI/전력 ETF에 집중하는 편이 유리합니다.`);
+    }
+    if ((acc.isa_cash || 0) > totals.isaTotal * 0.3) {
+      isaTips.push(`ISA 내 원화 현금/단기채(${fmtManwon(acc.isa_cash)}) 비중이 높습니다. 국내상장 미국 S&P500/나스닥/AI전력 ETF 등 '돛(성장자산)' 배치가 세제상 유리합니다.`);
+    }
+    if (!isaTips.length && isaItems.length) {
+      isaTips.push('ISA 절세 바구니가 강의 방향(미국/글로벌 성장 ETF)에 맞게 잘 운용되고 있습니다.');
+    }
+  } else {
+    isaTips.push('ISA 계좌 잔고가 0입니다. 국내상장 미국 지수/AI전력 ETF 운용 시 일반계좌(15.4%) 대비 절세 효과가 큽니다.');
+  }
+  guides.push({
+    title: '🛡️ 중개형 ISA 계좌 (절세 바구니)',
+    total: totals.isaTotal,
+    role: '국내상장 미국 AI/지수 ETF · 배당/과세이연 최적화',
+    tips: isaTips,
+  });
+
+  // 4) 연금 계좌
+  const penTips = [];
+  const penItems = byAcct('pension');
+  const penDiv = divergedIn('pension');
+  const penUninvested = totals.pensionTotal > 0 && penItems.length === 0;
+  if (totals.pensionTotal > 0) {
+    if (penUninvested) {
+      penTips.push(`🚨 연금 계좌 ${fmtManwon(acc.pension_safe)} 전액이 원화 예수금(미투자) 상태로 멈춰 있습니다! 연금의 최대 장점인 '장기 과세이연 복리'가 작동하지 않고 원화 가치 하락·물가에 노출됩니다.`);
+      penTips.push(`👉 실행 제안: 연금저축이라면 원화를 놀리지 말고 국내상장 미국 지수·AI·전력 인프라 ETF(환노출형 권장)로 3~6개월 분할 매수하세요. IRP라면 안전자산 30% 의무 한도 역시 단순 원화 예금 대신 국내상장 미국 SOFR(달러 단기금리) ETF나 채권혼합형으로 채우는 편이 강의 원칙에 맞습니다.`);
+    } else {
+      if (penDiv.length) {
+        penTips.push(`⚠️ 연금 내 비선호/역행 종목(${penDiv.map(d => `${d.ticker} ${fmtManwon(d.amount)}`).join(', ')}) 보유 중 — 장기 과세이연 계좌는 미국 AI/지수 성장자산 중심으로 교체를 검토하세요.`);
+      }
+      if ((acc.pension_safe || 0) > totals.pensionTotal * 0.35) {
+        penTips.push(`연금 내 원화 예수금·안전자산(${fmtManwon(acc.pension_safe)}) 비중이 높습니다(${((acc.pension_safe / totals.pensionTotal) * 100).toFixed(0)}%). IRP 30% 안전자산 규정을 제외한 한도는 미국 성장 ETF(돛)로 채우는 것이 유리합니다.`);
+      }
+      if (!penTips.length) {
+        penTips.push('연금 계좌가 장기 성장자산(미국/글로벌 ETF) 중심으로 잘 배치되어 있습니다.');
+      }
+    }
+  } else {
+    penTips.push('연금저축/IRP 계좌는 장기 과세이연이 핵심입니다. 미국 나스닥·S&P500·AI 전력 관련 국내상장 ETF의 장기 적립 창구로 활용 권장.');
+  }
+  if (krwGap < -500 && krwRatio > 25 && !penUninvested) {
+    penTips.push(`참고: 전체 금융자산 중 원화·국내 비중이 ${krwRatio.toFixed(1)}%로 높은 편입니다. 신규 납입금부터 달러·미국 자산 중심으로 리밸런싱하세요.`);
+  }
+  guides.push({
+    title: '🏖️ 연금 계좌 (연금저축 · IRP)',
+    total: totals.pensionTotal,
+    role: '초장기 과세이연 · 미국 성장 ETF(돛) 핵심 적립',
+    tips: penTips,
+  });
+
+  return { guides, gaps: { usd_cash: usdGap, gold_silver: goldGap, us_stocks: usGap, krw_assets: krwGap } };
+}
+
+// ═══════════════════════════════════════════
+// 박종훈 소장 시각 정밀 평가 엔진
+// ═══════════════════════════════════════════
+function buildParkJongHoonCritique(acc, holdings, totals, prof, prop, gaps) {
+  const total = totals.grandTotal;
+  if (total <= 0) return null;
+
+  const list = holdings || [];
+  const usdPct = (totals.buckets.usd_cash / total) * 100;
+  const goldPct = (totals.buckets.gold_silver / total) * 100;
+  const usPct = (totals.buckets.us_stocks / total) * 100;
+  const krwPct = (totals.buckets.krw_assets / total) * 100;
+  const divergePct = (totals.divergeAmt / total) * 100;
+  const matchPct = (totals.matchAmt / total) * 100;
+
+  const krStockAmt = list.filter(h => ['kr_semi', 'kr_general', 'kr_power_infra'].includes(h.style)).reduce((s, h) => s + (h.amount || 0), 0);
+  const krStockPct = (krStockAmt / total) * 100;
+  const penItems = list.filter(h => h.account === 'pension');
+  const penUninvested = totals.pensionTotal > 0 && penItems.length === 0;
+  const idleKrwPct = (totals.krwIdleAmt / total) * 100;
+
+  const goalUsd = prof.buckets.find(b => b.id === 'usd_cash')?.pct || 45;
+  const goalGold = prof.buckets.find(b => b.id === 'gold_silver')?.pct || 15;
+  const goalUs = prof.buckets.find(b => b.id === 'us_stocks')?.pct || 32;
+  const goalKrw = prof.buckets.find(b => b.id === 'krw_assets')?.pct || 8;
+
+  // 4대 세부 점수
+  const scoreDollar = Math.max(0, Math.min(100, Math.round(100 - Math.abs(usdPct - goalUsd) * 1.6 - (usdPct < 15 ? 18 : 0))));
+  const scoreGold = Math.max(0, Math.min(100, Math.round(
+    goldPct === 0 ? 15 : 100 - Math.abs(goldPct - goalGold) * 3.0 - (goldPct > usdPct ? 20 : 0)
+  )));
+  const scoreSail = Math.max(0, Math.min(100, Math.round(100 - Math.abs(usPct - goalUs) * 1.6 - divergePct * 0.9 - (krStockPct > 20 ? (krStockPct - 20) * 1.0 : 0))));
+  const scoreEff = Math.max(0, Math.min(100, Math.round(
+    100 - Math.max(0, krwPct - goalKrw) * 1.2 - (penUninvested ? 22 : 0) - (idleKrwPct > 20 ? (idleKrwPct - 20) * 0.8 : 0)
+  )));
+
+  const overallScore = Math.round((scoreDollar * 0.28) + (scoreGold * 0.18) + (scoreSail * 0.29) + (scoreEff * 0.25));
+  let grade = 'C', gradeColor = '#d29922', headline = '';
+  if (overallScore >= 85) {
+    grade = 'A (우수)'; gradeColor = '#3fb950';
+    headline = '태풍(고물가·금리반란)과 순풍(AI·인프라) 모두에 대비된 단단한 바벨 구조입니다.';
+  } else if (overallScore >= 70) {
+    grade = 'B (양호)'; gradeColor = '#58a6ff';
+    headline = '방향성은 강의 원칙에 부합하나, 일부 소장님 시각과 다른 종목 및 원화 비중 조정이 필요합니다.';
+  } else if (overallScore >= 50) {
+    grade = 'C (보완 필요)'; gradeColor = '#d29922';
+    headline = '원화 비중·미투자 현금 또는 강의 시각과 역행하는 자산이 있어 방어력 보강이 필요합니다.';
+  } else {
+    grade = 'D (구조 재편 시급)'; gradeColor = '#f85149';
+    headline = '원화 현금 방치 또는 강의 핵심 논리와 반대 방향 자산 비중이 높아 구조 재설계가 시급합니다.';
+  }
+
+  const strengths = [];
+  const warnings = [];
+  const actions = [];
+
+  if (usdPct >= goalUsd * 0.6) {
+    strengths.push(`달러 현금성(단기채·달러RP) ${usdPct.toFixed(1)}% 확보 — 폭락장 매수 실탄(드라이파우더)을 잘 쥐고 계십니다.`);
+  }
+  if (goldPct >= 5 && goldPct <= 20) {
+    strengths.push(`금·실물 닻 ${goldPct.toFixed(1)}% 보유 — 달러 약세·통화가치 하락에 대한 기본 보험이 작동 중입니다.`);
+  }
+  if ((acc.stock_gold || 0) > 0) {
+    strengths.push('KRX 금현물 계좌 활용 중 — 매매차익 비과세 혜택을 정확히 활용하고 계십니다 (Part 6-7강 원칙).');
+  }
+  const matchStocks = list.filter(h => (ASSET_STYLES[h.style] || ASSET_STYLES.other).align === 'match' && !['us_short_bond', 'gold_silver'].includes(h.style));
+  if (matchStocks.length) {
+    strengths.push(`강의 부합 성장/인프라 종목 보유: ${matchStocks.slice(0, 4).map(m => m.ticker).join(', ')} (총 ${matchPct.toFixed(1)}% 강의 일치).`);
+  }
+  if (!strengths.length) {
+    strengths.push('보유 종목과 계좌 현황을 투명하게 정리하신 것 자체가 포트폴리오 재편의 출발점입니다.');
+  }
+
+  // 소장님 시각과 다른 투자 종목 진단
+  const divergedList = list.filter(h => (ASSET_STYLES[h.style] || ASSET_STYLES.other).align === 'diverge');
+  if (divergedList.length) {
+    const desc = divergedList.map(d => `${d.ticker}(${fmtManwon(d.amount)})`).join(', ');
+    warnings.push(`[소장님 시각과 다른 투자 ${divergePct.toFixed(1)}%] ${desc} — 장기채(TLT: 금리 상승 시 방패 불가), 레버리지(음의복리), 중국(미중 패권 열위), 한국 일반주 등 소장님이 경계한 영역입니다. 본인의 확고한 별도 논리가 없다면 비중 축소를 검토하세요.`);
+    actions.push(`1순위 (역행 포지션 점검): ${divergedList[0].ticker} 등 역행 자산(${fmtManwon(totals.divergeAmt)})을 미국 단기채(SGOV)나 AI/전력 인프라(돛)로 단계 교체 검토.`);
+  }
+
+  if (penUninvested) {
+    warnings.push(`[연금계좌 원화 방치] 연금(${fmtManwon(totals.pensionTotal)})이 원화 현금으로만 100% 놀고 있습니다. 이자 없는 원화 방치 + 과세이연 복리 포기 상태입니다.`);
+    actions.push(`${actions.length + 1}순위 (연금 즉시 가동): 연금 내 원화 ${fmtManwon(acc.pension_safe)} 중 IRP 안전자산 30% 규정 외 자금은 국내상장 미국 S&P500·나스닥·AI전력 ETF(환노출형)로 3~6개월 분할 매수.`);
+  }
+  if (krwPct > goalKrw + 10) {
+    warnings.push(`[원화 편중 위험] 원화·국내 자산 비중이 ${krwPct.toFixed(1)}%(목표 ${goalKrw}%)입니다. 한국 거주자는 이미 급여·부동산이 원화이므로 금융자산 원화 편중은 구매력 하락 리스크가 큽니다.`);
+    if (actions.length < 3) {
+      actions.push(`${actions.length + 1}순위 (원화→달러 이동): ${prop.fx_signal}을 활용해 초과 원화(${fmtManwon(totals.buckets.krw_assets - Math.round(total * goalKrw / 100))})를 달러 RP·미국 단기채로 전환.`);
+    }
+  }
+  if (usdPct < goalUsd * 0.5) {
+    warnings.push(`[실탄(미국 단기채) 부족] 달러 단기채·달러RP 비중이 ${usdPct.toFixed(1)}%로 목표(${goalUsd}%) 대비 부족합니다.`);
+    if (actions.length < 3) {
+      actions.push(`${actions.length + 1}순위 (달러 닻 보강): 달러 단기채 ${fmtManwon(Math.max(0, gaps.usd_cash))} 추가 확보해 이자를 받으며 대기.`);
+    }
+  }
+  if (goldPct < 5) {
+    warnings.push(`[금 비중 미흡] 금 비중이 ${goldPct.toFixed(1)}%로 낮습니다. Part 6-7강 기준 최소 10% 내외는 KRX 금시장(김프 체크 필수)으로 보유 권장.`);
+  } else if (goldPct > usdPct && totals.buckets.gold_silver > 0) {
+    warnings.push(`[단기채 < 금 역전] Part 6-7강 원칙상 금(${goldPct.toFixed(1)}%)보다 미국 단기채(${usdPct.toFixed(1)}%)가 항상 커야 합니다.`);
+  }
+  if (krStockPct > 20) {
+    warnings.push(`[한국 주식 편중] 한국 주식 비중이 ${krStockPct.toFixed(1)}%입니다(Part 7-5강: 반도체 사이클 쏠림·2027~2028 변동성 경계).`);
+  }
+  if (!warnings.length) {
+    warnings.push('보유 종목과 계좌 배분이 박종훈 소장의 강의 프레임워크와 매우 높은 일치도를 보이고 있습니다.');
+  }
+  if (!actions.length) {
+    actions.push('현재 구조가 우수합니다. 과부족 표를 참고해 신규 적립금만 균형 있게 투입하세요.');
+  }
+
+  return {
+    overallScore,
+    grade,
+    gradeColor,
+    headline,
+    matchPct: matchPct.toFixed(1),
+    divergePct: divergePct.toFixed(1),
+    subscores: [
+      { label: '💵 달러 방패력', val: scoreDollar, desc: `현재 ${usdPct.toFixed(1)}% / 목표 ${goalUsd}%` },
+      { label: '🥇 인플레 헷지(금)', val: scoreGold, desc: `현재 ${goldPct.toFixed(1)}% / 목표 ${goalGold}%` },
+      { label: '🚀 AI·인프라 돛', val: scoreSail, desc: `일치 ${matchPct.toFixed(0)}% · 역행 ${divergePct.toFixed(0)}%` },
+      { label: '⚡ 현금·계좌 효율', val: scoreEff, desc: penUninvested ? '연금 원화 미투자 감지' : `원화총비중 ${krwPct.toFixed(1)}%` },
+    ],
+    strengths,
+    warnings,
+    actions,
+  };
+}
+
+function renderDonutSvg(buckets, anchorPct, sailPct) {
+  const r = 68, cx = 90, cy = 90, stroke = 24;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  const arcs = buckets.map(b => {
+    const len = (b.pct / 100) * circ;
+    const dash = `${len} ${circ - len}`;
+    const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${b.color}" stroke-width="${stroke}" stroke-dasharray="${dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+    offset += len;
+    return el;
+  }).join('');
+
+  return `
+    <svg width="180" height="180" viewBox="0 0 180 180">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#21262d" stroke-width="${stroke}" />
+      ${arcs}
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="700">닻 ${anchorPct}%</text>
+      <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#3fb950" font-size="14" font-weight="700">돛 ${sailPct}%</text>
+    </svg>
+  `;
+}
+
+function renderHoldingsTable() {
+  const wrap = document.getElementById('holdingsTableBody');
+  if (!wrap) return;
+
+  if (!userHoldings.length) {
+    wrap.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text2);padding:20px;">아직 등록된 주식·ETF 티커가 없습니다. 위 입력창에서 보유 종목을 추가해 보세요.</td></tr>`;
+    return;
+  }
+
+  const acctLabels = { stock: '📈 주식', isa: '🛡️ ISA', pension: '🏖️ 연금' };
+  const styleOptions = Object.entries(ASSET_STYLES).map(([k, v]) => `<option value="${k}">${escHtml(v.label)}</option>`).join('');
+
+  wrap.innerHTML = userHoldings.map(h => {
+    const st = ASSET_STYLES[h.style] || ASSET_STYLES.other;
+    const alignCls = st.align === 'match' ? 'align-match' : st.align === 'caution' ? 'align-caution' : 'align-diverge';
+    const mkt = matchMarketSnapshotForTicker(h.ticker);
+    const selAcct = ['stock', 'isa', 'pension'].map(a => `<option value="${a}" ${h.account === a ? 'selected' : ''}>${acctLabels[a]}</option>`).join('');
+    const selStyle = styleOptions.replace(`value="${h.style}"`, `value="${h.style}" selected`);
+
+    return `
+      <tr>
+        <td>
+          <select class="h-select" style="padding:4px 6px;font-size:12px;" onchange="updateHoldingField('${h.id}', 'account', this.value)">${selAcct}</select>
+        </td>
+        <td>
+          <input type="text" class="h-input" style="width:155px;padding:4px 8px;font-size:12.5px;font-weight:600;" value="${escHtml(h.ticker)}" onchange="updateHoldingField('${h.id}', 'ticker', this.value)" />
+          ${mkt ? `<div style="font-size:10.5px;color:var(--accent);margin-top:2px;">📡 ${escHtml(mkt)}</div>` : ''}
+        </td>
+        <td>
+          <select class="h-select" style="max-width:230px;padding:4px 6px;font-size:12px;" onchange="updateHoldingField('${h.id}', 'style', this.value)">${selStyle}</select>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;white-space:normal;max-width:260px;">${escHtml(st.comment)}</div>
+        </td>
+        <td>
+          <div class="acct-input-wrap">
+            <input type="number" class="acct-input" style="width:82px;padding:4px 6px;" min="0" step="50" value="${h.amount || 0}" oninput="updateHoldingField('${h.id}', 'amount', this.value)" />
+            <span style="font-size:12px;">만</span>
+          </div>
+        </td>
+        <td><span id="hBadge_${h.id}" class="align-badge ${alignCls}">${escHtml(st.badge)}</span></td>
+        <td><button class="btn btn-secondary" style="padding:4px 8px;font-size:11.5px;" onclick="removeHolding('${h.id}')">삭제</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function updateAllocationDynamicView() {
+  const prop = globalData && globalData.allocation_proposal;
+  const outEl = document.getElementById('allocDynamicOutput');
+  if (!prop || !outEl) return;
+
+  const totals = getAccountTotals(userAccounts, userHoldings);
+  const hasAccounts = totals.grandTotal > 0;
+  const effectiveTotal = hasAccounts ? totals.grandTotal : investAmountManwon;
+
+  // 계좌 소계 UI 동기화
+  const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  setTxt('subStock', fmtManwon(totals.stockTotal));
+  setTxt('subCma', fmtManwon(totals.cmaTotal));
+  setTxt('subIsa', fmtManwon(totals.isaTotal));
+  setTxt('subPension', fmtManwon(totals.pensionTotal));
+  setTxt('stockHoldSum', fmtManwon(totals.stockHoldingsTotal));
+  setTxt('isaHoldSum', fmtManwon(totals.isaHoldingsTotal));
+  setTxt('pensionHoldSum', fmtManwon(totals.pensionHoldingsTotal));
+  setTxt('holdingsSummaryPill', `등록 종목 ${userHoldings.length}개 · 합계 ${fmtManwon(totals.stockHoldingsTotal + totals.isaHoldingsTotal + totals.pensionHoldingsTotal)}`);
+  setTxt('grandTotalBadge', hasAccounts ? `총 금융자산: ${fmtManwon(totals.grandTotal)}` : `미입력 (시뮬레이션 기준 ${fmtManwon(investAmountManwon)})`);
+
+  const simInput = document.getElementById('simAmountInput');
+  if (simInput) simInput.disabled = hasAccounts;
+
+  const prof = prop.profiles[selectedProfile] || prop.profiles.balanced;
+  const { guides, gaps } = buildAccountAdvice(userAccounts, userHoldings, totals, prof, prop);
+
+  const stackBars = prof.buckets.map(b =>
+    `<div style="width:${b.pct}%;background:${b.color};" title="${escHtml(b.name)} ${b.pct}%"></div>`
+  ).join('');
+
+  const legend = prof.buckets.map(b =>
+    `<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);">
+       <span style="width:10px;height:10px;border-radius:3px;background:${b.color};display:inline-block;"></span>
+       <span>${escHtml(b.name)} <strong style="color:var(--text)">${b.pct}%</strong></span>
+     </div>`
+  ).join('');
+
+  // 현재 vs 목표 비교 테이블 (계좌 입력 시 활성화)
+  let compareRows = prof.buckets.map(b => {
+    const curAmt = totals.buckets[b.id] || 0;
+    const curPct = totals.grandTotal > 0 ? (curAmt / totals.grandTotal) * 100 : 0;
+    const goalAmt = Math.round(effectiveTotal * (b.pct / 100));
+    const diff = goalAmt - curAmt;
+    let diffTxt = '--', diffCls = 'gap-ok';
+    if (hasAccounts) {
+      if (Math.abs(diff) <= effectiveTotal * 0.02) {
+        diffTxt = `✅ 적정 (${diff >= 0 ? '+' : ''}${Math.round(diff).toLocaleString('ko-KR')}만)`;
+        diffCls = 'gap-ok';
+      } else if (diff > 0) {
+        diffTxt = `▲ +${fmtManwon(diff)} 부족 (매수 필요)`;
+        diffCls = 'gap-pos';
+      } else {
+        diffTxt = `▼ ${fmtManwon(diff)} 초과 (비중 축소)`;
+        diffCls = 'gap-neg';
+      }
+    }
+    return `
+      <tr>
+        <td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${b.color};margin-right:6px;"></span><strong>${escHtml(b.name)}</strong></td>
+        <td>${hasAccounts ? `${fmtManwon(curAmt)} (${curPct.toFixed(1)}%)` : '<span style="color:var(--text2)">계좌 미입력</span>'}</td>
+        <td><strong>${fmtManwon(goalAmt)} (${b.pct}%)</strong></td>
+        <td>
+          <div class="dual-bar">
+            <div class="dual-track" title="현재 ${curPct.toFixed(1)}%"><div class="dual-fill" style="width:${Math.min(100, curPct)}%;background:${b.color};opacity:0.55;"></div></div>
+            <div class="dual-track" title="목표 ${b.pct}%"><div class="dual-fill" style="width:${b.pct}%;background:${b.color};"></div></div>
+          </div>
+        </td>
+        <td class="${diffCls}">${diffTxt}</td>
+      </tr>
+    `;
+  }).join('');
+
+  if (hasAccounts && (totals.buckets.other_risk || 0) > 0) {
+    const oAmt = totals.buckets.other_risk;
+    const oPct = (oAmt / totals.grandTotal) * 100;
+    compareRows += `
+      <tr>
+        <td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#f85149;margin-right:6px;"></span><strong>⚠️ 강의 역행 자산 (장기채·중국 등)</strong></td>
+        <td>${fmtManwon(oAmt)} (${oPct.toFixed(1)}%)</td>
+        <td><strong>0만원 (0%)</strong></td>
+        <td><div class="dual-bar"><div class="dual-fill" style="width:${Math.min(100, oPct)}%;background:#f85149;"></div></div></td>
+        <td class="gap-neg">▼ -${fmtManwon(oAmt)} 축소·교체 검토</td>
+      </tr>
+    `;
+  }
+
+  const cards = prof.buckets.map(b => {
+    const amt = Math.round(effectiveTotal * (b.pct / 100));
+    const curAmt = totals.buckets[b.id] || 0;
+    const gap = gaps[b.id] || 0;
+    const deltaTxt = b.delta_pct
+      ? `<div class="alloc-amt" style="color:${b.delta_pct > 0 ? 'var(--green)' : 'var(--orange)'};">(표준 ${b.base_pct}% → ${b.delta_pct > 0 ? '+' : ''}${b.delta_pct}%p 조정)</div>`
+      : '';
+    const gapBadge = hasAccounts
+      ? `<div class="alloc-amt" style="color:${gap > 100 ? 'var(--yellow)' : gap < -100 ? 'var(--red)' : 'var(--green)'};">현재 ${fmtManwon(curAmt)} · ${gap >= 0 ? '+' : ''}${Math.round(gap).toLocaleString('ko-KR')}만원</div>`
+      : '';
+    return `
+      <div class="alloc-card" style="border-top: 3px solid ${b.color};">
+        <div class="alloc-card-top">
+          <div>
+            <div style="font-size:15px;font-weight:700;color:var(--text);">${escHtml(b.name)}</div>
+            <div style="font-size:12px;color:var(--accent);margin-top:3px;">${escHtml(b.role)}</div>
+          </div>
+          <div>
+            <div class="alloc-pct" style="color:${b.color};text-align:right;">${b.pct}%</div>
+            ${deltaTxt}
+            <div class="alloc-amt">목표 ${fmtManwon(amt)}</div>
+            ${gapBadge}
+          </div>
+        </div>
+        <div class="evidence-item"><span class="evidence-icon">🎯</span><span><strong>추천 수단:</strong> ${escHtml(b.vehicles)}</span></div>
+        <div class="evidence-item"><span class="evidence-icon">📚</span><span><strong>강의 근거:</strong> ${escHtml(b.basis)}</span></div>
+        <div class="outlook-checkpoint" style="margin-top:4px;">⚡ <strong>현재 시점 실행 가이드:</strong> ${escHtml(b.action)}</div>
+      </div>
+    `;
+  }).join('');
+
+  const acctGuideCards = guides.map(g => {
+    const share = totals.grandTotal > 0 ? ((g.total / totals.grandTotal) * 100).toFixed(1) : '0.0';
+    const tipRows = g.tips.map(t => `<div class="evidence-item"><span class="evidence-icon">💡</span><span>${escHtml(t)}</span></div>`).join('');
+    return `
+      <div class="alloc-card">
+        <div class="alloc-card-top">
+          <div>
+            <div style="font-size:14.5px;font-weight:700;color:var(--text);">${escHtml(g.title)}</div>
+            <div style="font-size:11.5px;color:var(--text2);margin-top:2px;">${escHtml(g.role)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:15px;font-weight:800;color:var(--accent);">${fmtManwon(g.total)}</div>
+            <div style="font-size:11px;color:var(--text2);">비중 ${share}%</div>
+          </div>
+        </div>
+        <div class="evidence-list">${tipRows}</div>
+      </div>
+    `;
+  }).join('');
+
+  const rulesHtml = (prop.key_rules || []).map((r, i) =>
+    `<div class="evidence-item"><span class="evidence-icon">${i + 1}️⃣</span><span>${escHtml(r)}</span></div>`
+  ).join('');
+
+  const critique = hasAccounts ? buildParkJongHoonCritique(userAccounts, userHoldings, totals, prof, prop, gaps) : null;
+  let critiqueHtml = '';
+  if (critique) {
+    const subHtml = critique.subscores.map(s => {
+      const c = s.val >= 75 ? '#3fb950' : s.val >= 50 ? '#d29922' : '#f85149';
+      return `
+        <div class="subscore-box">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+            <span style="font-weight:600;color:var(--text);">${escHtml(s.label)}</span>
+            <strong style="color:${c};">${s.val}점</strong>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:${s.val}%;background:${c};"></div></div>
+          <div style="font-size:11px;color:var(--text2);margin-top:5px;">${escHtml(s.desc)}</div>
+        </div>
+      `;
+    }).join('');
+
+    const strRows = critique.strengths.map(t => `<div class="evidence-item"><span class="evidence-icon">✅</span><span>${escHtml(t)}</span></div>`).join('');
+    const warnRows = critique.warnings.map(t => `<div class="evidence-item"><span class="evidence-icon">🚨</span><span style="color:var(--text);">${escHtml(t)}</span></div>`).join('');
+    const actRows = critique.actions.map(t => `<div class="evidence-item"><span class="evidence-icon">👉</span><span style="color:var(--accent);font-weight:500;">${escHtml(t)}</span></div>`).join('');
+
+    critiqueHtml = `
+      <div class="critique-card">
+        <div class="critique-top">
+          <div>
+            <div style="font-size:17px;font-weight:800;color:var(--text);">🎙️ 박종훈 소장 시각 · 내 계좌 정밀 피드백</div>
+            <div style="font-size:13.5px;color:var(--accent);margin-top:5px;font-weight:600;">"${escHtml(critique.headline)}"</div>
+          </div>
+          <div class="critique-badge" style="color:${critique.gradeColor};border-color:${critique.gradeColor};">
+            <span>강의 부합도</span>
+            <span style="font-size:20px;">${critique.overallScore}점</span>
+            <span>(${escHtml(critique.grade)})</span>
+          </div>
+        </div>
+        <div class="critique-subscores">${subHtml}</div>
+        <div class="critique-cols">
+          <div class="critique-col">
+            <div class="critique-col-title" style="color:var(--green);">👍 잘 구축된 강점</div>
+            <div class="evidence-list">${strRows}</div>
+          </div>
+          <div class="critique-col">
+            <div class="critique-col-title" style="color:var(--red);">⚠️ 박종훈 소장 관점 핵심 지적</div>
+            <div class="evidence-list">${warnRows}</div>
+          </div>
+          <div class="critique-col">
+            <div class="critique-col-title" style="color:var(--accent);">🎯 우선순위 리밸런싱 액션</div>
+            <div class="evidence-list">${actRows}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else {
+    critiqueHtml = `
+      <div class="critique-card">
+        <div style="font-size:15.5px;font-weight:700;color:var(--text);margin-bottom:6px;">🎙️ 박종훈 소장 시각 · 내 계좌 정밀 피드백</div>
+        <div style="font-size:13px;color:var(--text2);">위 <strong>내 계좌 현황 입력</strong> 칸에 보유 금액(만원)을 입력하시면, 원화 편중·연금 미투자 여부·달러 실탄·금 비중을 박종훈 소장 강의 프레임워크로 채점하고 맞춤 피드백을 제공합니다.</div>
+      </div>
+    `;
+  }
+
+  outEl.innerHTML = `
+    ${critiqueHtml}
+    <div class="alloc-hero">
+      <div class="donut-card">
+        ${renderDonutSvg(prof.buckets, prof.anchor_pct, prof.sail_pct)}
+        <div style="display:grid;gap:6px;width:100%;">${legend}</div>
+      </div>
+      <div class="signal-card">
+        <div style="font-size:17px;font-weight:700;margin-bottom:4px;">${escHtml(prof.name)}</div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:10px;">${escHtml(prof.subtitle)} · <strong>기준 총액 ${fmtManwon(effectiveTotal)}</strong></div>
+        <div class="bar-stack">${stackBars}</div>
+        <div class="outlook-dir" style="margin-top:12px;">
+          <strong>💱 달러 환전 시그널 (${escHtml(prop.fx_signal)}):</strong><br/>
+          ${escHtml(prop.fx_action)}
+        </div>
+        <div class="outlook-checkpoint" style="margin-top:10px;">
+          ${escHtml(prop.tilt_note)}
+        </div>
+      </div>
+    </div>
+
+    <div class="history-table-wrap" style="margin-bottom:18px;">
+      <table>
+        <thead>
+          <tr>
+            <th>자산군 (강의 4대 축)</th>
+            <th>내 현재 보유 (계좌 합산)</th>
+            <th>강의 목표 배분</th>
+            <th>현재(상) vs 목표(하)</th>
+            <th>리밸런싱 과부족</th>
+          </tr>
+        </thead>
+        <tbody>${compareRows}</tbody>
+      </table>
+    </div>
+
+    <div style="font-size:16px;font-weight:700;margin:6px 0 12px;">🏦 계좌별 맞춤형 실행 처방 (주식 · CMA · ISA · 연금 연동)</div>
+    <div class="alloc-grid">${acctGuideCards}</div>
+
+    <div style="font-size:16px;font-weight:700;margin:6px 0 12px;">⚖️ 4대 자산군 상세 목표 및 시장 실행 가이드</div>
+    <div class="alloc-grid">${cards}</div>
+
+    <div class="rules-box">
+      <div class="chart-title">📜 박종훈 소장 강의 포트폴리오 5대 핵심 원칙</div>
+      <div class="evidence-list">${rulesHtml}</div>
+    </div>
+    <div class="disclaimer">※ 입력한 계좌 정보는 내 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다. 본 화면은 학습·시뮬레이션 참고용이며 투자 자문이 아닙니다.</div>
+  `;
+}
+
+function showAllocation(navEl) {
+  currentView = 'allocation';
+  setActiveNav(navEl);
+  const content = document.getElementById('mainContent');
+
+  const prop = globalData && globalData.allocation_proposal;
+  if (!prop || !prop.profiles) {
+    content.innerHTML = `
+      <div class="content-title">💼 강의 기반 자산배분 종합 제안</div>
+      <div class="empty-state"><h3>아직 배분 제안 데이터가 없습니다</h3><p>강의검증_및_대시보드_실행.bat 을 실행해 최신 시장 데이터 기반 배분 제안을 생성하세요.</p></div>
+    `;
+    return;
+  }
+
+  const fieldRow = (label, key) => `
+    <div class="acct-row">
+      <span>${label}</span>
+      <div class="acct-input-wrap">
+        <input type="number" class="acct-input" min="0" step="50" value="${userAccounts[key] || 0}" oninput="onAccountInput('${key}', this.value)" />
+        <span>만원</span>
+      </div>
+    </div>
+  `;
+
+  const styleAddOpts = Object.entries(ASSET_STYLES).map(([k, v]) => `<option value="${k}">${escHtml(v.label)}</option>`).join('');
+
+  content.innerHTML = `
+    <div class="content-title">💼 계좌 · 티커 연동 달러 · 현금 · 주식 배분 종합 제안</div>
+    <div class="content-desc">현금·금현물 계좌 금액과 보유 주식/ETF 티커를 입력하면 박종훈 소장 시각과 일치/역행 여부를 분석하고 목표 배분(${escHtml(prop.generated_at)})과 연동합니다</div>
+
+    <div class="acct-panel">
+      <div class="acct-panel-head">
+        <div>
+          <strong style="font-size:15px;">📥 1단계 · 계좌별 현금성 · 단기채 · 금현물 입력</strong>
+          <span class="meta-pill" id="grandTotalBadge" style="margin-left:8px;">계산 중...</span>
+          <span class="meta-pill" id="saveStatusBadge" style="margin-left:6px;">💾 자동저장 활성</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-secondary" style="padding:5px 11px;font-size:12px;" onclick="applySampleAccounts()">📝 예시 채우기</button>
+          <button class="btn btn-secondary" style="padding:5px 11px;font-size:12px;" onclick="resetAccounts()">🧹 초기화</button>
+          <button class="btn btn-secondary" style="padding:5px 11px;font-size:12px;" onclick="exportAccountsJson()">💾 백업</button>
+          <label class="btn btn-secondary" style="padding:5px 11px;font-size:12px;cursor:pointer;">
+            📂 불러오기<input type="file" accept=".json" style="display:none;" onchange="importAccountsJson(this)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="acct-grid">
+        <div class="acct-card">
+          <div class="acct-card-head"><span class="acct-title">📈 주식 계좌 (일반/해외)</span><span class="acct-sub" id="subStock">0만원</span></div>
+          <div class="acct-row"><span>보유 주식·ETF (아래 입력 합산)</span><strong id="stockHoldSum" style="color:var(--text);">0만원</strong></div>
+          ${fieldRow('달러 단기채(SGOV 등)', 'stock_usd_bond')}
+          ${fieldRow('KRX 금·은 현물', 'stock_gold')}
+        </div>
+
+        <div class="acct-card">
+          <div class="acct-card-head"><span class="acct-title">🏦 CMA 계좌</span><span class="acct-sub" id="subCma">0만원</span></div>
+          ${fieldRow('원화 CMA·예금', 'cma_krw')}
+          ${fieldRow('달러 RP·외화예금', 'cma_usd')}
+        </div>
+
+        <div class="acct-card">
+          <div class="acct-card-head"><span class="acct-title">🛡️ ISA 계좌</span><span class="acct-sub" id="subIsa">0만원</span></div>
+          <div class="acct-row"><span>보유 ETF·주식 (아래 입력 합산)</span><strong id="isaHoldSum" style="color:var(--text);">0만원</strong></div>
+          ${fieldRow('원화 단기채·예수금', 'isa_cash')}
+        </div>
+
+        <div class="acct-card">
+          <div class="acct-card-head"><span class="acct-title">🏖️ 연금 계좌 (저축/IRP)</span><span class="acct-sub" id="subPension">0만원</span></div>
+          <div class="acct-row"><span>보유 ETF·펀드 (아래 입력 합산)</span><strong id="pensionHoldSum" style="color:var(--text);">0만원</strong></div>
+          ${fieldRow('원화 예수금(미투자)·안전자산', 'pension_safe')}
+        </div>
+      </div>
+    </div>
+
+    <div class="holdings-panel">
+      <div class="acct-panel-head">
+        <div>
+          <strong style="font-size:15px;">📊 2단계 · 미국·한국 주식/ETF 티커별 입력 (소장님 시각 대조)</strong>
+          <span class="meta-pill" id="holdingsSummaryPill" style="margin-left:8px;">등록 종목 0개</span>
+        </div>
+      </div>
+
+      <div class="holding-add-bar">
+        <select id="newHoldingAccount" class="h-select">
+          <option value="stock">📈 주식 계좌</option>
+          <option value="isa">🛡️ ISA 계좌</option>
+          <option value="pension">🏖️ 연금 계좌</option>
+        </select>
+        <input id="newHoldingTicker" type="text" list="tickerPresets" class="h-input" style="width:200px;" placeholder="티커/종목명 (예: NVDA, TLT, 삼성전자)" oninput="onNewTickerType(this.value)" onkeydown="if(event.key==='Enter') addHoldingRow()" />
+        <datalist id="tickerPresets">
+          <option value="NVDA">NVDA (미국 AI 반도체)</option>
+          <option value="QQQ">QQQ (나스닥100)</option>
+          <option value="SOXX">SOXX (미국 반도체 ETF)</option>
+          <option value="SPY">SPY (S&P500)</option>
+          <option value="SCHD">SCHD (미국 배당 ETF)</option>
+          <option value="XLU">XLU (미국 전력/유틸리티)</option>
+          <option value="URA">URA (우라늄 ETF)</option>
+          <option value="COPX">COPX (구리 광산 ETF)</option>
+          <option value="SGOV">SGOV (미국 초단기국채)</option>
+          <option value="TLT">TLT (미국 20년+ 장기채)</option>
+          <option value="TQQQ">TQQQ (나스닥 3배 레버리지)</option>
+          <option value="KWEB">KWEB (중국 인터넷 ETF)</option>
+          <option value="GLD">GLD (미국 금 현물 ETF)</option>
+          <option value="삼성전자 (005930)">삼성전자 (005930)</option>
+          <option value="SK하이닉스 (000660)">SK하이닉스 (000660)</option>
+          <option value="HD현대일렉트릭 (267260)">HD현대일렉트릭 (267260)</option>
+          <option value="TIGER 미국S&P500 (360750)">TIGER 미국S&P500 (360750)</option>
+          <option value="TIGER 미국나스닥100 (133690)">TIGER 미국나스닥100 (133690)</option>
+          <option value="KODEX 200 (069500)">KODEX 200 (069500)</option>
+        </datalist>
+        <select id="newHoldingStyle" class="h-select" style="max-width:240px;">
+          <option value="auto">🤖 티커로 자동 분류</option>
+          ${styleAddOpts}
+        </select>
+        <input id="newHoldingAmount" type="number" class="h-input" style="width:110px;text-align:right;" min="0" step="50" placeholder="금액(만원)" onkeydown="if(event.key==='Enter') addHoldingRow()" />
+        <button class="btn btn-primary" onclick="addHoldingRow()">+ 종목 추가</button>
+        <div id="newTickerHint" style="width:100%;font-size:11.5px;color:var(--text2);margin-top:2px;">예: NVDA, TLT, SCHD, TQQQ, SGOV, 삼성전자, TIGER 미국S&P500</div>
+      </div>
+
+      <div class="history-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>계좌</th>
+              <th>티커 / 종목명</th>
+              <th>성격 분류 & 강의 시각 코멘트</th>
+              <th>보유 금액</th>
+              <th>소장님 시각</th>
+              <th>관리</th>
+            </tr>
+          </thead>
+          <tbody id="holdingsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="alloc-controls">
+      <div class="profile-tabs">
+        <button class="profile-btn ${selectedProfile === 'conservative' ? 'active' : ''}" data-profile="conservative" onclick="setAllocProfile('conservative')">🛡️ 안정형 (70:30)</button>
+        <button class="profile-btn ${selectedProfile === 'balanced' ? 'active' : ''}" data-profile="balanced" onclick="setAllocProfile('balanced')">⚖️ 균형형 (60:40 · 추천)</button>
+        <button class="profile-btn ${selectedProfile === 'aggressive' ? 'active' : ''}" data-profile="aggressive" onclick="setAllocProfile('aggressive')">🚀 공격형 (40:60)</button>
+      </div>
+      <div class="amount-box">
+        <span>💰 계좌 미입력 시 가상 총액:</span>
+        <input id="simAmountInput" type="number" class="amount-input" value="${investAmountManwon}" min="0" step="100" oninput="setAllocAmount(this.value)" />
+        <span>만원</span>
+      </div>
+    </div>
+
+    <div id="allocDynamicOutput"></div>
+  `;
+
+  renderHoldingsTable();
+  updateAllocationDynamicView();
+}
+
+// ═══════════════════════════════════════════
+// 3. 2027~2028년 방향성 & 선행지표 뷰
+// ═══════════════════════════════════════════
+function showOutlook(navEl) {
+  currentView = 'outlook';
+  setActiveNav(navEl);
+  const content = document.getElementById('mainContent');
+
+  const axes = globalData && globalData.outlook_2027_2028;
+  if (!axes || !axes.length) {
+    content.innerHTML = `
+      <div class="content-title">🧭 2027~2028년 중기 방향성 & 선행지표</div>
+      <div class="empty-state"><h3>아직 방향성 데이터가 없습니다</h3><p>강의검증_및_대시보드_실행.bat 을 실행해 최신 선행지표를 수집하세요.</p></div>
+    `;
+    return;
+  }
+
+  let html = `
+    <div class="content-title">🧭 2027~2028년 중기 방향성 & 선행지표</div>
+    <div class="content-desc">실시간 거시 선행지표(장단기 금리차·실업률 추이·기대인플레·하이일드 스프레드·M2·200일선)로 추적하는 향후 시나리오</div>
+    <div class="outlook-grid">
+  `;
+
+  for (const ax of axes) {
+    const inds = (ax.indicators || []).map(i => `<div class="evidence-item"><span class="evidence-icon">📊</span><span>${escHtml(i)}</span></div>`).join('');
+    html += `
+      <div class="outlook-card">
+        <div class="outlook-title">${escHtml(ax.title)}</div>
+        <div class="outlook-status">${escHtml(ax.status)}</div>
+        <div class="outlook-dir"><strong>방향성 해석:</strong> ${escHtml(ax.direction_27_28)}</div>
+        <div class="evidence-list">${inds}</div>
+        <div class="outlook-checkpoint">🔎 <strong>27~28 체크포인트:</strong> ${escHtml(ax.checkpoint)}</div>
+      </div>
+    `;
+  }
+  html += `</div>`;
+  content.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+// 3. 시장 스냅샷 뷰
+// ═══════════════════════════════════════════
+function showMarket(navEl) {
+  currentView = 'market';
+  setActiveNav(navEl);
+  const content = document.getElementById('mainContent');
+  if (!globalData || !globalData.market_snapshot) {
+    content.innerHTML = `<div class="content-title">📈 시장 스냅샷</div><div class="empty-state"><h3>데이터 없음</h3></div>`;
+    return;
+  }
+
+  const snap = globalData.market_snapshot;
+  const marketItems = [
+    { key: 'DXY', name: '달러 인덱스', ticker: 'DX-Y.NYB', emoji: '💵' },
+    { key: 'GOLD', name: '금 선물', ticker: 'GC=F', emoji: '🥇' },
+    { key: 'SILVER', name: '은 선물', ticker: 'SI=F', emoji: '🥈' },
+    { key: 'COPPER', name: '구리 선물', ticker: 'HG=F', emoji: '🔶' },
+    { key: 'CL', name: 'WTI 원유', ticker: 'CL=F', emoji: '🛢️' },
+    { key: 'NG', name: '천연가스', ticker: 'NG=F', emoji: '🔥' },
+    { key: 'NVDA', name: 'NVIDIA', ticker: 'NVDA', emoji: '🤖' },
+    { key: 'SOXX', name: '미국 반도체 ETF', ticker: 'SOXX', emoji: '💾' },
+    { key: 'MAGS', name: '빅테크7 (MAGS)', ticker: 'MAGS', emoji: '🏢' },
+    { key: 'RSP', name: '동일가중 S&P500', ticker: 'RSP', emoji: '⚖️' },
+    { key: 'KWEB', name: '중국 테크 ETF', ticker: 'KWEB', emoji: '🐉' },
+    { key: 'SPY', name: 'S&P 500 ETF', ticker: 'SPY', emoji: '📈' },
+    { key: 'QQQ', name: '나스닥100 ETF', ticker: 'QQQ', emoji: '💻' },
+    { key: 'XLI', name: '미국 산업재 ETF', ticker: 'XLI', emoji: '🏭' },
+    { key: 'XLU', name: '전력/유틸리티', ticker: 'XLU', emoji: '🔌' },
+    { key: 'KOSPI', name: 'KOSPI', ticker: '^KS11', emoji: '🇰🇷' },
+    { key: 'USD_KRW', name: '달러/원 환율', ticker: 'KRW=X', emoji: '💱' },
+    { key: 'USD_JPY', name: '달러/엔 환율', ticker: 'JPY=X', emoji: '🇯🇵' },
+    { key: 'BTC', name: '비트코인', ticker: 'BTC-USD', emoji: '₿' },
+    { key: 'VIX', name: 'VIX 공포지수', ticker: '^VIX', emoji: '😨' },
+    { key: 'URA', name: '우라늄 ETF', ticker: 'URA', emoji: '☢️' },
+    { key: 'LIT', name: '리튬/배터리 ETF', ticker: 'LIT', emoji: '🔋' },
+    { key: 'REMX', name: '희토류/전략광물', ticker: 'REMX', emoji: '🪨' },
+    { key: 'US10Y', name: '미 10년 국채금리', ticker: '^TNX', emoji: '📋' },
+    { key: 'TLT', name: '미 20년+ 장기채', ticker: 'TLT', emoji: '📜' },
+    { key: 'HYG', name: '하이일드 채권 ETF', ticker: 'HYG', emoji: '💳' },
+  ];
+
+  let html = `<div class="content-title">📈 시장 스냅샷</div><div class="content-desc">현재가 · 1년 수익률 · 최근 3개월 · 200일 이동평균선 괴리율</div><div class="market-grid">`;
+  for (const item of marketItems) {
+    const d = snap[item.key];
+    if (!d || d.error) {
+      html += `<div class="market-card"><div><div class="market-name">${item.emoji} ${item.name}</div><div class="market-ticker">${item.ticker}</div></div><div class="market-right"><div class="market-price neutral">N/A</div></div></div>`;
+    } else {
+      const c1y = d.change_pct_1y;
+      const cls = c1y > 0 ? 'positive' : c1y < 0 ? 'negative' : 'neutral';
+      const c3m = d.change_pct_3m != null ? `${d.change_pct_3m >= 0 ? '+' : ''}${d.change_pct_3m.toFixed(1)}%` : '--';
+      const ma = d.vs_ma200_pct != null ? `${d.vs_ma200_pct >= 0 ? '+' : ''}${d.vs_ma200_pct.toFixed(1)}%` : '--';
+      html += `
+        <div class="market-card">
+          <div>
+            <div class="market-name">${item.emoji} ${item.name}</div>
+            <div class="market-ticker">${item.ticker}</div>
+            <div class="market-sub">3M ${c3m} · 200D ${ma}</div>
+          </div>
+          <div class="market-right">
+            <div class="market-price ${cls}">${formatNum(d.current)}</div>
+            <div class="market-change ${cls}">1Y ${c1y != null ? (c1y >= 0 ? '+' : '') + c1y.toFixed(1) + '%' : '--'}</div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  html += `</div><div class="content-title" style="margin-top:16px;font-size:17px;">🏛️ FRED 실시간 거시경제 지표</div><div class="market-grid" style="margin-top:14px;">`;
+  const fredItems = [
+    { key: 'FRED_FEDFUNDS', name: '미 기준금리', emoji: '🏦' },
+    { key: 'FRED_CPIAUCSL', name: '미국 CPI (YoY)', emoji: '🛒' },
+    { key: 'FRED_T5YIFR', name: '5년뒤 5년 기대인플레', emoji: '🔮' },
+    { key: 'FRED_T10Y2Y', name: '10년-2년 금리차', emoji: '📐' },
+    { key: 'FRED_UNRATE', name: '미국 실업률', emoji: '👔' },
+    { key: 'FRED_BAMLH0A0HYM2', name: '하이일드 스프레드', emoji: '⚠️' },
+    { key: 'FRED_GFDEGDQ188S', name: '미 연방부채/GDP', emoji: '🏛️' },
+    { key: 'FRED_WALCL', name: '연준 대차대조표', emoji: '🏦' },
+    { key: 'FRED_M2SL', name: 'M2 통화량', emoji: '💴' },
+  ];
+  for (const fi of fredItems) {
+    const d = snap[fi.key];
+    if (d && !d.error) {
+      const sub = d.yoy_pct != null && d.series_id !== 'CPIAUCSL' ? `YoY ${d.yoy_pct >= 0 ? '+' : ''}${d.yoy_pct}%` : (d.source || '');
+      html += `
+        <div class="market-card">
+          <div>
+            <div class="market-name">${fi.emoji} ${fi.name}</div>
+            <div class="market-ticker">${escHtml(d.date || '')}</div>
+            <div class="market-sub">${escHtml(sub)}</div>
+          </div>
+          <div class="market-right">
+            <div class="market-price neutral">${d.value}${d.unit || ''}</div>
+          </div>
+        </div>
+      `;
+    }
+  }
+  html += `</div>`;
+  content.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+// 4. 검증 히스토리 (SVG 추이 차트 + 이력 테이블)
+// ═══════════════════════════════════════════
+function showHistory(navEl) {
+  currentView = 'history';
+  setActiveNav(navEl);
+  const content = document.getElementById('mainContent');
+
+  if (!historyData || !historyData.length) {
+    content.innerHTML = `
+      <div class="content-title">📅 검증 히스토리</div>
+      <div class="empty-state"><h3>누적된 히스토리가 없습니다</h3><p>검증을 여러 번 실행하면 시간 경과에 따른 점수 변화가 그래프로 표시됩니다.</p></div>
+    `;
+    return;
+  }
+
+  let html = `
+    <div class="content-title">📅 검증 히스토리 (${historyData.length}회 누적)</div>
+    <div class="content-desc">시간이 흐르면서 강의 핵심 논리의 평균 신뢰도 점수가 어떻게 변하는지 추적합니다</div>
+    <div class="chart-box">
+      <div class="chart-title">📈 실행 시점별 평균 신뢰도 점수 추이 (0~100점)</div>
+      ${renderHistorySvg(historyData)}
+    </div>
+    <div class="history-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>실행 일시</th>
+            <th>검증 수</th>
+            <th>✅ 확인</th>
+            <th>🟡 부분</th>
+            <th>⚠️ 경고</th>
+            <th>❌ 반증</th>
+            <th>평균 점수</th>
+            <th>DXY</th>
+            <th>금($)</th>
+            <th>미10년(%)</th>
+            <th>원/달러</th>
+            <th>NVDA($)</th>
+            <th>KOSPI</th>
+          </tr>
+        </thead>
+        <tbody>
+  `;
+
+  for (const h of [...historyData].reverse()) {
+    const km = h.key_markets || {};
+    html += `
+      <tr>
+        <td>${escHtml(h.run_date || '')}</td>
+        <td>${h.total_claims}</td>
+        <td class="positive">${h.confirmed}</td>
+        <td style="color:var(--yellow)">${h.partial}</td>
+        <td style="color:var(--orange)">${h.warning}</td>
+        <td class="negative">${h.refuted}</td>
+        <td><strong>${h.average_score}점</strong></td>
+        <td>${km.DXY ?? '--'}</td>
+        <td>${km.GOLD ?? '--'}</td>
+        <td>${km.US10Y ?? '--'}</td>
+        <td>${km.USD_KRW ?? '--'}</td>
+        <td>${km.NVDA ?? '--'}</td>
+        <td>${km.KOSPI ?? '--'}</td>
+      </tr>
+    `;
+  }
+  html += `</tbody></table></div>`;
+  content.innerHTML = html;
+}
+
+function renderHistorySvg(list) {
+  const w = 780, h = 210, padL = 42, padR = 24, padT = 20, padB = 34;
+  const innerW = w - padL - padR;
+  const innerH = h - padT - padB;
+  const pts = list.map((item, idx) => {
+    const x = list.length === 1 ? padL + innerW / 2 : padL + (idx / (list.length - 1)) * innerW;
+    const score = Math.max(0, Math.min(100, item.average_score || 0));
+    const y = padT + (1 - score / 100) * innerH;
+    return { x, y, score, label: (item.run_date || '').slice(5, 16) };
+  });
+
+  const gridLines = [0, 25, 50, 75, 100].map(v => {
+    const gy = padT + (1 - v / 100) * innerH;
+    return `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="#30363d" stroke-dasharray="3,3" />
+            <text x="${padL - 8}" y="${gy + 4}" fill="#8b949e" font-size="11" text-anchor="end">${v}</text>`;
+  }).join('');
+
+  const poly = pts.length > 1
+    ? `<polyline fill="none" stroke="#58a6ff" stroke-width="2.5" points="${pts.map(p => `${p.x},${p.y}`).join(' ')}" />`
+    : '';
+
+  const dots = pts.map(p => `
+    <circle cx="${p.x}" cy="${p.y}" r="5" fill="#58a6ff" stroke="#0d1117" stroke-width="2" />
+    <text x="${p.x}" y="${p.y - 10}" fill="#e6edf3" font-size="11" font-weight="700" text-anchor="middle">${p.score}점</text>
+    <text x="${p.x}" y="${h - 10}" fill="#8b949e" font-size="10" text-anchor="middle">${escHtml(p.label)}</text>
+  `).join('');
+
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:860px;height:auto;display:block;">${gridLines}${poly}${dots}</svg>`;
+}
+
+function showWelcomeScreen() {
+  document.getElementById('mainContent').innerHTML = `
+    <div class="content-title">🚀 시작하기</div>
+    <div class="content-desc">상위 폴더의 강의검증_및_대시보드_실행.bat 을 더블클릭하세요</div>
+    <div class="empty-state">
+      <h3>검증 실행 대기 중</h3>
+      <code>강의검증_및_대시보드_실행.bat</code>
+    </div>
+  `;
+}
+
+function showRunInstructions() {
+  alert(`재검증 실행 방법
+
+① 탐색기에서 아래 파일을 더블클릭하세요:
+   C:\\Users\\godnj\\anti\\박종훈_지식한방\\강의검증_및_대시보드_실행.bat
+
+② 실행이 끝나면 자동으로 최신 데이터(FRED 실시간 + Yahoo Finance)가 반영되어 이 대시보드가 다시 열립니다.
+
+③ Windows 작업 스케줄러로 주간/월간 자동 실행도 가능합니다.`);
+}
+
+function escHtml(str) {
+  if (str == null) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function formatNum(val) {
+  if (val == null) return '--';
+  return val >= 1000 ? val.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) : val.toFixed(2);
+}
+
+document.addEventListener('DOMContentLoaded', () => { loadLatestResults(); });
+</script>
+</body>
+</html>

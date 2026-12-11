@@ -1,0 +1,52 @@
+{
+  "theme_id": "theme_4",
+  "theme_title": "글로벌 부채 위기와 금리 반란",
+  "part": "Part 4",
+  "claims": [
+    {
+      "claim_id": "c4_1",
+      "claim_text": "미국 부채/GDP 비율이 위험 임계치(130% 이상)에 도달해 채권 시장 불안을 야기한다",
+      "category": "미국부채",
+      "verdict": "🟡 판단유보",
+      "score": 50,
+      "evidence": [
+        "해당 지표 데이터 수집 실패 또는 미구현"
+      ],
+      "notes": [],
+      "predicted_direction": "부채위기",
+      "threshold_bullish": "부채/GDP > 130% + 금리 급등",
+      "threshold_bearish": "재정 긴축으로 부채 안정화",
+      "verified_at": "2026-12-03T20:08:56.801540"
+    },
+    {
+      "claim_id": "c4_2",
+      "claim_text": "장기 채권 금리가 추세적 상승(금리 반란)을 보인다",
+      "category": "장기금리",
+      "verdict": "✅ 확인됨",
+      "score": 90,
+      "evidence": [
+        "미 10년 국채 = 5.08% (5% 돌파, 금리 반란 현실화)"
+      ],
+      "notes": [],
+      "predicted_direction": "금리상승",
+      "threshold_bullish": "10년 금리 > 5%",
+      "threshold_bearish": "10년 금리 < 3.5%",
+      "verified_at": "2026-12-03T20:08:56.801540"
+    },
+    {
+      "claim_id": "c4_3",
+      "claim_text": "일본 엔화와 BOJ 정책 변화가 글로벌 금리 충격을 촉발한다",
+      "category": "일본/엔화",
+      "verdict": "🟡 부분확인",
+      "score": 55,
+      "evidence": [
+        "USD/JPY = 160.38 (엔 약세 지속, 반전 아직)"
+      ],
+      "notes": [],
+      "predicted_direction": "엔화강세전환",
+      "threshold_bullish": "BOJ 금리 인상 → 엔 강세 → 글로벌 carry trade 청산",
+      "threshold_bearish": "BOJ 완화 지속 → 엔 약세 유지",
+      "verified_at": "2026-12-03T20:08:56.801540"
+    }
+  ]
+}

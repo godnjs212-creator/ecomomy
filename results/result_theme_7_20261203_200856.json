@@ -1,0 +1,59 @@
+{
+  "theme_id": "theme_7",
+  "theme_title": "2026 종합 전망 및 한국 경제",
+  "part": "Part 7",
+  "claims": [
+    {
+      "claim_id": "c7_1",
+      "claim_text": "한국 수출의 반도체 의존도가 과도해 AI 사이클 전환 시 경제 충격이 크다",
+      "category": "한국경제",
+      "verdict": "❌ 반증됨",
+      "score": 30,
+      "evidence": [
+        "KOSPI 1년 수익: 36.72% | S&P500: 9.2%",
+        "미국 대비 한국 성과 차이: -27.5%p"
+      ],
+      "notes": [],
+      "predicted_direction": "취약성",
+      "threshold_bullish": "반도체 수출 호황 → KOSPI 상승",
+      "threshold_bearish": "AI 사이클 꺾임 → 한국 수출 급감",
+      "verified_at": "2026-12-03T20:08:56.816711"
+    },
+    {
+      "claim_id": "c7_2",
+      "claim_text": "미 연준이 양적완화(QE)를 재개하면 달러 가치가 하락하고 인플레가 재점화된다",
+      "category": "연준/달러",
+      "verdict": "🟡 판단유보",
+      "score": 50,
+      "evidence": [
+        "연준 대차대조표 = $7,000십억 (약 $7.0조)",
+        "M2 통화량 = $21,500십억"
+      ],
+      "notes": [
+        "QE 재개 여부는 연준 발표 모니터링 필요"
+      ],
+      "predicted_direction": "인플레재점화",
+      "threshold_bullish": "Fed 자산 > $10T + 금·BTC 급등",
+      "threshold_bearish": "QT 지속 → Fed 자산 감소",
+      "verified_at": "2026-12-03T20:08:56.816711"
+    },
+    {
+      "claim_id": "c7_3",
+      "claim_text": "AI 주가 고평가 조정 이후에도 AI 인프라 투자는 멈추지 않는다",
+      "category": "AI주가",
+      "verdict": "🟡 부분확인",
+      "score": 55,
+      "evidence": [
+        "QQQ(나스닥100) = $666.26 (1년: 7.36%)",
+        "VIX = 20.14"
+      ],
+      "notes": [
+        "AI 주가 변동성 지속 모니터링 중"
+      ],
+      "predicted_direction": "변동성확대",
+      "threshold_bullish": "조정 후 CAPEX 유지 + 재상승",
+      "threshold_bearish": "AI 버블 붕괴 + CAPEX 삭감",
+      "verified_at": "2026-12-03T20:08:56.816711"
+    }
+  ]
+}
