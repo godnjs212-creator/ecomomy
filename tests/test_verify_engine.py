@@ -280,6 +280,24 @@ class TestAmazonScreener(unittest.TestCase):
         self.assertEqual(res["tier"], "top_pick")
         self.assertTrue(res["is_discounted"])
 
+    def test_overvaluation_warning_badge(self):
+        """선행 PER 50배 이상 기업은 고평가 경고(overvalued) 배지가 붙어야 함"""
+        res = amazon_screener.score_company_fundamentals({
+            "revenue_growth_pct": 30.0,
+            "earnings_growth_pct": 30.0,
+            "gross_margin_pct": 75.0,
+            "operating_margin_pct": 30.0,
+            "roe_pct": 25.0,
+            "free_cashflow": 5_000_000_000,
+            "fcf_margin_pct": 25.0,
+            "cash_to_debt": 2.0,
+            "current_ratio": 2.0,
+            "drawdown_52w_pct": -20.0,
+            "forward_pe": 65.0,
+        })
+        self.assertEqual(res["valuation_status"], "overvalued")
+        self.assertIn("고평가 주의", res["valuation_badge"])
+
     def test_weak_fundamentals_flagged_caution(self):
         """역성장+적자FCF+낮은마진+과다부채 기업은 주의(caution) 등급"""
         res = amazon_screener.score_company_fundamentals({

@@ -48,6 +48,8 @@ def score_company_fundamentals(metrics: dict) -> dict:
     curr_ratio = _safe_num(metrics.get("current_ratio"))       # ratio
     dd_52w = _safe_num(metrics.get("drawdown_52w_pct"))        # 음수 %
     vs_ma200 = _safe_num(metrics.get("vs_ma200_pct"))          # %
+    fwd_pe = _safe_num(metrics.get("forward_pe"))              # 배수
+    mkt_cap_b = _safe_num(metrics.get("market_cap_b"))         # 십억 달러
 
     # 1. 고객·매출 증가 추세 (35점)
     s_growth = 0
@@ -155,18 +157,38 @@ def score_company_fundamentals(metrics: dict) -> dict:
         or (vs_ma200 is not None and vs_ma200 <= -5.0)
     )
 
+    # 고평가(밸류에이션) 경고 판정
+    if fwd_pe is not None and fwd_pe >= 50:
+        valuation_status = "overvalued"
+        valuation_badge = f"🔥 고평가 주의 (PER {fwd_pe:.0f}x)"
+    elif fwd_pe is not None and fwd_pe >= 35:
+        valuation_status = "elevated"
+        valuation_badge = f"🟡 밸류 다소 높음 (PER {fwd_pe:.0f}x)"
+    elif fwd_pe is not None and fwd_pe > 0:
+        valuation_status = "reasonable"
+        valuation_badge = f"🟢 적정 밸류 (PER {fwd_pe:.0f}x)"
+    else:
+        valuation_status = "na"
+        valuation_badge = "⚪ PER 산출불가"
+
     if total_score >= 75 and is_discounted:
         tier = "top_pick"
         verdict = "🏆 폭락장 1순위 후보"
-        action_note = "고객·현금·가격결정력 3대 기준 최상급 + 주가 조정 구간 — 분할 매수 최우선 점검 대상"
+        if valuation_status == "overvalued":
+            action_note = f"3대 기준 최상급+조정 구간이나 선행 PER({fwd_pe:.0f}x)이 높아 고평가 경고 — 급락 시 소액 분할 접근 권장"
+        else:
+            action_note = "고객·현금·가격결정력 3대 기준 최상급 + 주가 조정 구간 — 분할 매수 최우선 점검 대상"
     elif total_score >= 75:
         tier = "core_watch"
         verdict = "✅ 핵심 우량 (분할 관찰)"
-        action_note = "3대 기준 모두 최상위이나 현재 주가가 강세·고점권 — 조정 시 우선 편입 대기"
+        if valuation_status == "overvalued":
+            action_note = f"3대 기준 최상위이나 선행 PER({fwd_pe:.0f}x) 고평가 구간 — 추격 매수 자제 및 큰 조정 대기"
+        else:
+            action_note = "3대 기준 모두 최상위이나 현재 주가가 강세·고점권 — 조정 시 우선 편입 대기"
     elif total_score >= 55:
         tier = "selective"
         verdict = "🟡 선별 관찰"
-        action_note = "일부 기준(현금/마진/성장 중 1~2개) 보완 필요 — 실적 추이와 사이클 확인 후 접근"
+        action_note = "일부 기준(현금/마진/성장 중 1~2개) 보완 필요 — 실적 추이와 밸류에이션 확인 후 접근"
     else:
         tier = "caution"
         verdict = "⚠️ 재무·사이클 주의"
@@ -189,6 +211,8 @@ def score_company_fundamentals(metrics: dict) -> dict:
         "score_moat": s_moat,
         "total_score": total_score,
         "is_discounted": is_discounted,
+        "valuation_status": valuation_status,
+        "valuation_badge": valuation_badge,
         "tier": tier,
         "verdict": verdict,
         "action_note": action_note,
@@ -261,6 +285,7 @@ def _fetch_single_company(item: dict) -> dict:
         return {
             "ticker": ticker,
             "name": item["name"],
+            "size_tier": item.get("size_tier", "next_gen"),
             "group": item["group"],
             "group_label": item["group_label"],
             "role_note": item.get("role_note", ""),
@@ -271,11 +296,14 @@ def _fetch_single_company(item: dict) -> dict:
         return {
             "ticker": ticker,
             "name": item["name"],
+            "size_tier": item.get("size_tier", "next_gen"),
             "group": item["group"],
             "group_label": item["group_label"],
             "role_note": item.get("role_note", ""),
             "error": str(e)[:80],
             "total_score": 0,
+            "valuation_status": "na",
+            "valuation_badge": "",
             "tier": "error",
             "verdict": "⚠️ 수집 실패",
         }
@@ -305,16 +333,23 @@ def run_screener(max_workers: int = 6) -> dict:
     valid = [r for r in results if not r.get("error")]
     top_picks = [r for r in valid if r.get("tier") == "top_pick"]
     core_list = [r for r in valid if (r.get("total_score") or 0) >= 75]
+    next_gen_list = [r for r in valid if r.get("size_tier") == "next_gen"]
+    next_gen_top = [r for r in next_gen_list if r.get("tier") == "top_pick"]
+    overvalued_cnt = len([r for r in valid if r.get("valuation_status") == "overvalued"])
     dds = [r["metrics"]["drawdown_52w_pct"] for r in valid if r.get("metrics", {}).get("drawdown_52w_pct") is not None]
     avg_dd = round(sum(dds) / len(dds), 1) if dds else None
 
-    print(f"    └─ 완료: {len(valid)}/{len(items)}개 수집 · 🏆 폭락장 1순위 {len(top_picks)}개 · ✅ 75점+ 우량 {len(core_list)}개")
+    print(f"    └─ 완료: {len(valid)}/{len(items)}개 수집 · 🚀 차세대 중형 {len(next_gen_list)}개(1순위 {len(next_gen_top)}개) · 🔥 고평가경고 {overvalued_cnt}개")
     return {
         "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "criteria_summary": "① 고객·매출 증가(35점) + ② 겨울 버틸 현금 체력(35점) + ③ 가격 결정력·독점력(30점) + 52주 고점 대비 낙폭",
+        "criteria_summary": "초대형 기준 5종 + 차세대 중형 독점 15종 · ① 매출·고객(35) + ② 현금(35) + ③ 가격결정력(30) + 고평가(PER 50x↑) 경고",
         "total_count": len(valid),
+        "mega_count": len([r for r in valid if r.get("size_tier") == "mega"]),
+        "next_gen_count": len(next_gen_list),
+        "next_gen_top_count": len(next_gen_top),
         "top_pick_count": len(top_picks),
         "core_count": len(core_list),
+        "overvalued_count": overvalued_cnt,
         "avg_drawdown_52w_pct": avg_dd,
         "companies": results,
     }

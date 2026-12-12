@@ -2560,7 +2560,9 @@ function showScreener(navEl) {
   const allList = sc.companies.filter(c => !c.error);
   let filtered = allList.filter(c => {
     if (screenerGroupFilter === 'top_pick') return c.tier === 'top_pick';
-    if (screenerGroupFilter === 'core75') return (c.total_score || 0) >= 75;
+    if (screenerGroupFilter === 'next_gen') return c.size_tier === 'next_gen';
+    if (screenerGroupFilter === 'mega') return c.size_tier === 'mega';
+    if (screenerGroupFilter === 'no_overvalued') return c.valuation_status !== 'overvalued';
     if (screenerGroupFilter === 'all') return true;
     return c.group === screenerGroupFilter;
   });
@@ -2595,15 +2597,24 @@ function showScreener(navEl) {
     const ddColor = (m.drawdown_52w_pct != null && m.drawdown_52w_pct <= -15) ? '#ffa657' : 'var(--text2)';
     const maColor = (m.vs_ma200_pct != null && m.vs_ma200_pct < 0) ? '#f85149' : '#3fb950';
     const badgeCls = c.tier === 'top_pick' ? 'verdict-confirmed' : c.tier === 'core_watch' ? 'align-match' : c.tier === 'selective' ? 'verdict-partial' : 'verdict-refuted';
+    const valCls = c.valuation_status === 'overvalued' ? 'timing-trend_miss' : c.valuation_status === 'elevated' ? 'timing-priced_in' : c.valuation_status === 'reasonable' ? 'align-match' : 'timing-aged';
+    const valBadgeHtml = c.valuation_badge
+      ? `<span class="timing-pill ${valCls}">${escHtml(c.valuation_badge)}</span>`
+      : '';
+    const mcapTxt = m.market_cap_b != null
+      ? (m.market_cap_b >= 1000 ? `$${(m.market_cap_b / 1000).toFixed(2)}T` : `$${m.market_cap_b.toFixed(0)}B`)
+      : '--';
 
     return `
       <div class="screener-card tier-${escHtml(c.tier || '')}">
         <div class="screener-head">
           <div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span style="font-size:17px;font-weight:800;color:var(--text);">${escHtml(c.ticker)}</span>
               <span style="font-size:14px;font-weight:600;color:var(--accent);">${escHtml(c.name)}</span>
               <span class="meta-pill">${escHtml(c.group_label || '')}</span>
+              <span class="meta-pill">시총 ${mcapTxt}</span>
+              ${valBadgeHtml}
             </div>
             <div style="font-size:12px;color:var(--text2);margin-top:4px;">${escHtml(c.role_note || '')}</div>
           </div>
@@ -2658,36 +2669,37 @@ function showScreener(navEl) {
 
     <div class="horizon-grid">
       <div class="horizon-card">
-        <div class="horizon-title">📊 분석 대상 기업</div>
-        <div class="horizon-score" style="color:var(--accent);">${sc.total_count ?? allList.length}개</div>
-        <div class="horizon-sub">AI 플랫폼 · 소프트웨어 해자 · 전력 인프라 · 반도체 비교군</div>
+        <div class="horizon-title">🚀 차세대 중형 독점 후보</div>
+        <div class="horizon-score" style="color:var(--accent);">${sc.next_gen_count ?? 0}개 <span style="font-size:13px;color:var(--text2);">(1순위 ${sc.next_gen_top_count ?? 0}개)</span></div>
+        <div class="horizon-sub">AI·보안 · 전력·병목 · 커머스·로봇 신흥 독점주</div>
       </div>
       <div class="horizon-card" style="border-color:rgba(63,185,80,0.45);">
-        <div class="horizon-title">🏆 폭락장 1순위 후보</div>
-        <div class="horizon-score" style="color:#3fb950;">${sc.top_pick_count ?? 0}개</div>
-        <div class="horizon-sub">3대 기준 75점+ &amp; 52주 고점대비 -15%↓ 또는 200일선 -5%↓</div>
+        <div class="horizon-title">🏆 전체 폭락장 1순위 후보</div>
+        <div class="horizon-score" style="color:#3fb950;">${sc.top_pick_count ?? 0}개 <span style="font-size:13px;color:var(--text2);">/ ${sc.total_count ?? allList.length}개</span></div>
+        <div class="horizon-sub">3대 기준 75점+ &amp; 고점대비 -15%↓ 또는 200일선 -5%↓</div>
+      </div>
+      <div class="horizon-card" style="border-color:rgba(248,81,73,0.4);">
+        <div class="horizon-title">🔥 고평가 경고 (선행 PER 50x↑)</div>
+        <div class="horizon-score" style="color:#ffa198;">${sc.overvalued_count ?? 0}개</div>
+        <div class="horizon-sub">재무가 좋아도 밸류 과열 시 추격 매수 주의</div>
       </div>
       <div class="horizon-card">
-        <div class="horizon-title">✅ 핵심 우량 독점 (75점+)</div>
-        <div class="horizon-score" style="color:#58a6ff;">${sc.core_count ?? 0}개</div>
-        <div class="horizon-sub">장기 복리 보유 후보 (조정 시 우선 분할 매수)</div>
-      </div>
-      <div class="horizon-card">
-        <div class="horizon-title">📉 유니버스 평균 고점대비 낙폭</div>
+        <div class="horizon-title">📉 평균 52주 고점대비 낙폭</div>
         <div class="horizon-score" style="color:#ffa657;">${sc.avg_drawdown_52w_pct != null ? sc.avg_drawdown_52w_pct + '%' : '--'}</div>
-        <div class="horizon-sub">실시간 Yahoo Finance 재무제표·주가 연동</div>
+        <div class="horizon-sub">초대형 비교군 ${sc.mega_count ?? 5}종 포함 실시간 재무 연동</div>
       </div>
     </div>
 
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
       <div class="filter-chips" style="margin-bottom:0;">
         <button class="filter-chip ${screenerGroupFilter === 'all' ? 'active' : ''}" onclick="setScreenerFilter('all')">전체 (${allList.length})</button>
+        <button class="filter-chip ${screenerGroupFilter === 'next_gen' ? 'active' : ''}" onclick="setScreenerFilter('next_gen')">🚀 차세대 중형만 (${sc.next_gen_count ?? 15})</button>
+        <button class="filter-chip ${screenerGroupFilter === 'mega' ? 'active' : ''}" onclick="setScreenerFilter('mega')">🏢 초대형 비교 (${sc.mega_count ?? 5})</button>
         <button class="filter-chip ${screenerGroupFilter === 'top_pick' ? 'active' : ''}" onclick="setScreenerFilter('top_pick')">🏆 폭락장 1순위 (${sc.top_pick_count ?? 0})</button>
-        <button class="filter-chip ${screenerGroupFilter === 'core75' ? 'active' : ''}" onclick="setScreenerFilter('core75')">✅ 75점+ 우량 (${sc.core_count ?? 0})</button>
-        <button class="filter-chip ${screenerGroupFilter === 'ai_platform' ? 'active' : ''}" onclick="setScreenerFilter('ai_platform')">🤖 AI 플랫폼</button>
-        <button class="filter-chip ${screenerGroupFilter === 'software_moat' ? 'active' : ''}" onclick="setScreenerFilter('software_moat')">💻 소프트웨어·결제</button>
-        <button class="filter-chip ${screenerGroupFilter === 'infra_power' ? 'active' : ''}" onclick="setScreenerFilter('infra_power')">⚡ 전력·인프라</button>
-        <button class="filter-chip ${screenerGroupFilter === 'semi_capex' ? 'active' : ''}" onclick="setScreenerFilter('semi_capex')">💾 반도체(비교)</button>
+        <button class="filter-chip ${screenerGroupFilter === 'no_overvalued' ? 'active' : ''}" onclick="setScreenerFilter('no_overvalued')">🟢 고평가 제외 (PER&lt;50)</button>
+        <button class="filter-chip ${screenerGroupFilter === 'next_ai_sw' ? 'active' : ''}" onclick="setScreenerFilter('next_ai_sw')">AI·보안</button>
+        <button class="filter-chip ${screenerGroupFilter === 'next_infra' ? 'active' : ''}" onclick="setScreenerFilter('next_infra')">전력·병목</button>
+        <button class="filter-chip ${screenerGroupFilter === 'next_moat' ? 'active' : ''}" onclick="setScreenerFilter('next_moat')">커머스·로봇</button>
       </div>
       <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);">
         <span>정렬:</span>
