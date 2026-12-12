@@ -1,5 +1,21 @@
 [
   {
+    "video_id": "K1tGT9FFGlQ",
+    "title": "본전 기다리는 사이 주도주가 바뀝니다 (박종훈의 지식한방)",
+    "url": "https://www.youtube.com/watch?v=K1tGT9FFGlQ",
+    "published_date": "2026-12-12",
+    "transcript_extracted": false,
+    "summary_sentences": [
+      "자막 미추출(제목 기준 분류 적용)"
+    ],
+    "topic": "거시경제 종합",
+    "primary_key": "SPY",
+    "secondary_key": "US10Y",
+    "direction": "caution",
+    "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
+    "synced_at": "2026-12-12 19:43"
+  },
+  {
     "video_id": "6VNVFXXpGe8",
     "title": "반토막 난 주식, 지금 사면 부자될까? (박종훈의 지식한방)",
     "url": "https://www.youtube.com/watch?v=6VNVFXXpGe8",

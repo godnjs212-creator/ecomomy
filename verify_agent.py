@@ -926,6 +926,63 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             else:
                 verdict, score = "🟡 부분확인", 60
 
+    elif cid == "c8_4":  # 급등의 영수증 (MSCI·자사주 vs 와야 할 돈)
+        kospi = snapshot.get("KOSPI", {})
+        us10y = snapshot.get("US10Y", {})
+        krw = snapshot.get("USD_KRW", {})
+        k_base = None
+        if "current" in kospi:
+            b = _base_info(kospi, claim_date)
+            k_base = b["change_pct"] if b else None
+            baseline_change_pct = k_base
+            evidence.append(_fmt_trend("KOSPI", kospi, claim_date))
+        y10 = us10y.get("current")
+        if y10 is not None:
+            evidence.append(f"미 10년 국채금리 = {y10}% ('와야 할 돈' 핵심 조건)")
+        if "current" in krw:
+            evidence.append(f"USD/KRW = {krw['current']:,.0f}원")
+
+        if k_base is not None and k_base <= 2.0 and (y10 is not None and y10 >= 4.3):
+            verdict, score = "✅ 확인됨", 85
+            notes.append("12/1 레터 이후 코스피 정체/하락 + 미 금리 고공행진 → 정해진 돈 소진 후 새 돈 대기 구간")
+        elif k_base is not None and k_base >= 10.0 and (y10 is not None and y10 < 4.0):
+            verdict, score = "❌ 반증됨", 30
+            notes.append("금리 하락과 함께 코스피 +10% 이상 돌파 — 진짜 추세 유입 신호")
+        else:
+            verdict, score = "🟡 부분확인", 62
+            notes.append("2월 MSCI 정기변경 전까지 외국인 장중 연속 매수 여부 확인 필요")
+
+    elif cid == "c8_5":  # 아마존 3대 기준 (독점 현금흐름 vs 고변동 테마 차별화)
+        mags = snapshot.get("MAGS", {})
+        spy = snapshot.get("SPY", {})
+        kweb = snapshot.get("KWEB", {})
+        remx = snapshot.get("REMX", {})
+        if "current" in mags:
+            evidence.append(_fmt_trend("MAGS(독점 대형)", mags, claim_date))
+        if "current" in spy:
+            evidence.append(_fmt_trend("SPY(미국 대표)", spy, claim_date))
+        if "current" in kweb:
+            evidence.append(_fmt_trend("KWEB(중국 테마)", kweb, claim_date))
+        if "current" in remx:
+            evidence.append(_fmt_trend("REMX(희토류 변동)", remx, claim_date))
+
+        m_ma = mags.get("vs_ma200_pct")
+        s_ma = spy.get("vs_ma200_pct")
+        k_ma = kweb.get("vs_ma200_pct")
+        r_ma = remx.get("vs_ma200_pct")
+        strong_vals = [v for v in [m_ma, s_ma] if v is not None]
+        weak_vals = [v for v in [k_ma, r_ma] if v is not None]
+        if strong_vals and weak_vals:
+            gap = (sum(strong_vals) / len(strong_vals)) - (sum(weak_vals) / len(weak_vals))
+            evidence.append(f"200일선 방어 격차(독점대형 - 고변동테마): {gap:+.1f}%p")
+            if gap >= 10:
+                verdict, score = "✅ 확인됨", 86
+                notes.append("조정장에서 고객·현금·가격결정력이 강한 대형 독점주가 압도적 방어력 입증")
+            elif gap >= 0:
+                verdict, score = "🟡 부분확인", 64
+            else:
+                verdict, score = "❌ 반증됨", 32
+
     return {
         "claim_id": cid,
         "claim_text": claim["claim"],
