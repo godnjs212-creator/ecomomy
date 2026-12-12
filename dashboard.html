@@ -6,87 +6,206 @@
 <title>박종훈 지식한방 · 강의 검증 & 27~28 방향성 모니터링 대시보드</title>
 <style>
   :root {
-    --bg: #0d1117;
-    --bg2: #161b22;
-    --bg3: #21262d;
-    --border: #30363d;
-    --text: #e6edf3;
-    --text2: #8b949e;
-    --accent: #58a6ff;
-    --green: #3fb950;
-    --yellow: #d29922;
-    --red: #f85149;
-    --orange: #f0883e;
-    --purple: #bc8cff;
+    /* 아이케어 슬레이트 다크 (눈 시림·고대비 피로 최소화) */
+    --bg: #12151c;
+    --bg2: #191e28;
+    --bg3: #222836;
+    --surface-inset: rgba(11, 14, 20, 0.52);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #e4e9f2;
+    --text2: #9aa5b6;
+    --accent: #6ea8fe;
+    --accent-soft: rgba(110, 168, 254, 0.13);
+    --green: #58c97a;
+    --yellow: #e3ad52;
+    --red: #ee7272;
+    --orange: #f09554;
+    --purple: #c59cff;
+    --header-bg: rgba(21, 26, 36, 0.88);
+    --critique-bg: linear-gradient(145deg, rgba(28, 35, 54, 0.92), rgba(25, 30, 40, 0.98));
+    --top-pick-bg: linear-gradient(155deg, rgba(24, 48, 36, 0.58), rgba(25, 30, 40, 0.96));
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+    --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.32);
+    --radius-card: 14px;
+    --radius-sm: 9px;
   }
+
+  /* 웜 페이퍼 라이트 (낮 시간대·사무실 눈 보호) */
+  [data-theme="light"] {
+    --bg: #f4f3ee;
+    --bg2: #ffffff;
+    --bg3: #eceae2;
+    --surface-inset: #f7f6f2;
+    --border: rgba(30, 38, 52, 0.10);
+    --border-strong: rgba(30, 38, 52, 0.20);
+    --text: #1f2530;
+    --text2: #5b6576;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.10);
+    --green: #1f8a4c;
+    --yellow: #b07412;
+    --red: #cf3c3c;
+    --orange: #c96218;
+    --purple: #7c4dff;
+    --header-bg: rgba(244, 243, 238, 0.90);
+    --critique-bg: linear-gradient(145deg, #f0f5ff, #ffffff);
+    --top-pick-bg: linear-gradient(155deg, #eefaf2, #ffffff);
+    --shadow-sm: 0 2px 8px rgba(24, 32, 48, 0.05);
+    --shadow-md: 0 8px 24px rgba(24, 32, 48, 0.10);
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Segoe UI', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    line-height: 1.58;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
   }
+  body[data-font="sm"] .content { zoom: 0.94; }
+  body[data-font="lg"] .content { zoom: 1.07; }
 
-  /* 헤더 */
+  /* 라이트 모드 시 인라인 다크 배경 부드럽게 보정 */
+  [data-theme="light"] .subscore-box,
+  [data-theme="light"] .critique-col,
+  [data-theme="light"] .pillar-box,
+  [data-theme="light"] .screener-metrics,
+  [data-theme="light"] .counter-thesis-item {
+    background: var(--surface-inset) !important;
+  }
+  [data-theme="light"] .data-health-warn { background: rgba(207, 60, 60, 0.08); color: #a62626; }
+  [data-theme="light"] .verdict-maturing { background: rgba(124, 77, 255, 0.11); color: #673ab7; }
+  [data-theme="light"] .timing-phase_shift { color: #1d4ed8; }
+  [data-theme="light"] .timing-priced_in { color: #b45309; }
+  [data-theme="light"] .timing-trend_miss { color: #b91c1c; }
+
+  /* 슬림 고정 헤더 (마우스 이동 최소화) */
   .header {
-    background: linear-gradient(135deg, #1a1f35 0%, #0d1117 100%);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 22px 32px;
+    padding: 12px 26px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
   }
+  .header-left { display: flex; flex-direction: column; gap: 2px; }
   .header-left h1 {
-    font-size: 21px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 800;
     color: var(--text);
-    letter-spacing: -0.5px;
+    letter-spacing: -0.02em;
   }
-  .header-left p { font-size: 13px; color: var(--text2); margin-top: 4px; }
-  .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .last-run {
-    font-size: 12px;
-    color: var(--text2);
-    background: var(--bg3);
+  .header-left p { font-size: 12px; color: var(--text2); }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .quick-search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 6px 12px;
-    border-radius: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg2);
+    color: var(--text2);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quick-search-trigger:hover { border-color: var(--accent); color: var(--text); }
+  .kbd-hint {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .icon-pill-group {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .icon-pill-btn {
+    border: none;
+    background: transparent;
+    color: var(--text2);
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .icon-pill-btn:hover { color: var(--text); background: var(--bg3); }
+  .icon-pill-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+  .last-run {
+    font-size: 11.5px;
+    color: var(--text2);
+    background: var(--bg2);
+    padding: 5px 10px;
+    border-radius: 16px;
     border: 1px solid var(--border);
   }
   .btn {
-    padding: 8px 18px;
-    border-radius: 8px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
     border: none;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
-    transition: all 0.2s;
+    transition: all 0.15s;
   }
-  .btn-primary { background: var(--accent); color: #0d1117; }
-  .btn-primary:hover { background: #79c0ff; transform: translateY(-1px); }
-  .btn-secondary { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
-  .btn-secondary:hover { background: var(--border); }
+  .btn-primary { background: var(--accent); color: #ffffff; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border-strong); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* 요약 카드 */
+  /* 슬림 클릭형 KPI 요약 바 (1클릭 필터 점프) */
   .summary-bar {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 14px;
-    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 26px;
     border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    overflow-x: auto;
+    flex-wrap: wrap;
   }
   .stat-card {
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 15px 18px;
-    text-align: center;
-    transition: all 0.2s;
+    border-radius: 11px;
+    padding: 7px 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: var(--shadow-sm);
+    flex: 1 1 115px;
+    justify-content: space-between;
   }
-  .stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .stat-value { font-size: 30px; font-weight: 800; line-height: 1; }
-  .stat-label { font-size: 12px; color: var(--text2); margin-top: 6px; }
+  .stat-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .stat-value { font-size: 18px; font-weight: 800; line-height: 1; order: 2; }
+  .stat-label { font-size: 11.5px; color: var(--text2); margin-top: 0; font-weight: 600; order: 1; white-space: nowrap; }
   .stat-confirmed .stat-value { color: var(--green); }
   .stat-partial .stat-value { color: var(--yellow); }
   .stat-refuted .stat-value { color: var(--red); }
@@ -95,75 +214,214 @@
   .stat-total .stat-value { color: var(--purple); }
 
   /* 메인 레이아웃 */
-  .main { display: grid; grid-template-columns: 270px 1fr; min-height: calc(100vh - 190px); }
+  .main { display: grid; grid-template-columns: 248px 1fr; min-height: calc(100vh - 130px); }
 
   /* 사이드바 */
   .sidebar {
     background: var(--bg2);
     border-right: 1px solid var(--border);
-    padding: 20px 0;
+    padding: 14px 10px;
     position: sticky;
-    top: 0;
-    height: fit-content;
+    top: 58px;
+    height: calc(100vh - 58px);
+    overflow-y: auto;
   }
   .sidebar-title {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     color: var(--text2);
-    padding: 0 20px 10px;
+    padding: 6px 12px 6px;
   }
   .nav-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 20px;
+    gap: 9px;
+    padding: 8px 12px;
+    margin-bottom: 2px;
     cursor: pointer;
-    border-left: 3px solid transparent;
+    border-radius: 9px;
+    border-left: none;
     transition: all 0.15s;
     color: var(--text2);
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .nav-item:hover { background: var(--bg3); color: var(--text); }
   .nav-item.active {
-    background: rgba(88, 166, 255, 0.1);
-    border-left-color: var(--accent);
+    background: var(--accent-soft);
     color: var(--accent);
-    font-weight: 600;
+    font-weight: 700;
   }
-  .nav-icon { font-size: 17px; }
+  .nav-icon { font-size: 15px; width: 20px; text-align: center; }
+  .nav-key {
+    font-size: 10px;
+    color: var(--text2);
+    opacity: 0.65;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0 4px;
+    line-height: 1.4;
+  }
   .nav-badge {
     margin-left: auto;
     background: var(--bg3);
     border-radius: 10px;
-    padding: 2px 7px;
+    padding: 1px 7px;
     font-size: 10.5px;
+    font-weight: 600;
     color: var(--text2);
   }
+  .nav-item.active .nav-badge { background: var(--accent); color: #ffffff; }
 
-  /* 콘텐츠 */
-  .content { padding: 26px 32px; }
+  /* 콘텐츠 (편안한 최대 읽기 폭) */
+  .content { padding: 24px 30px 90px; max-width: 1340px; width: 100%; }
   .content-title {
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 6px;
     display: flex;
     align-items: center;
     gap: 10px;
+    letter-spacing: -0.02em;
   }
-  .content-desc { font-size: 13px; color: var(--text2); margin-bottom: 22px; }
+  .content-desc { font-size: 13px; color: var(--text2); margin-bottom: 18px; line-height: 1.55; }
 
-  /* 주장 카드 */
-  .claims-grid { display: grid; gap: 16px; }
+  /* 주장 카드 + 컴팩트 보기 */
+  .claims-grid { display: grid; gap: 13px; }
   .claim-card {
     background: var(--bg2);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    transition: all 0.2s;
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .claim-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-color: #444c56; }
+  .claim-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+  .claim-card.compact-mode { padding: 14px 18px; cursor: pointer; }
+  .claim-card.compact-mode .claim-details { display: none; }
+  .claim-card.compact-mode.expanded .claim-details { display: block; margin-top: 10px; }
+  .compact-hint {
+    font-size: 11px;
+    color: var(--text2);
+    margin-left: auto;
+    opacity: 0.75;
+  }
+
+  /* 접기/펼치기 패널 (자산배분 입력창 동선 최소화) */
+  .collapsible-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 18px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-strong);
+    background: var(--bg2);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.15s;
+  }
+  .collapsible-toggle:hover { border-color: var(--accent); }
+
+  /* 플로팅 퀵 독 (우측 하단 — 마우스 멀리 이동 불필요) */
+  .quick-dock {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+  .dock-btn {
+    border: none;
+    background: transparent;
+    color: var(--text2);
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .dock-btn:hover { background: var(--accent-soft); color: var(--accent); }
+
+  /* 빠른 검색 & 이동 커맨드 팔레트 (Ctrl+K / /) */
+  .cmd-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(8, 10, 15, 0.58);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 11vh;
+  }
+  .cmd-overlay.open { display: flex; }
+  .cmd-modal {
+    width: min(580px, 92vw);
+    background: var(--bg2);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .cmd-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cmd-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .cmd-list { max-height: 360px; overflow-y: auto; padding: 8px; }
+  .cmd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .cmd-item:hover, .cmd-item.selected { background: var(--accent-soft); color: var(--accent); }
+  .cmd-foot {
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text2);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .claim-header {
     display: flex;
     align-items: flex-start;
@@ -498,11 +756,12 @@
 
   /* 박종훈 소장 시각 피드백 카드 */
   .critique-card {
-    background: linear-gradient(145deg, rgba(26, 31, 53, 0.92), rgba(22, 27, 34, 0.98));
-    border: 1px solid rgba(88, 166, 255, 0.4);
-    border-radius: 14px;
+    background: var(--critique-bg);
+    border: 1px solid rgba(110, 168, 254, 0.35);
+    border-radius: var(--radius-card);
     padding: 22px 24px;
     margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
   }
   .critique-top {
     display: flex;
@@ -683,8 +942,8 @@
     gap: 10px;
   }
   .screener-card.tier-top_pick {
-    border-color: rgba(63, 185, 80, 0.65);
-    background: linear-gradient(155deg, rgba(20, 42, 30, 0.65), rgba(22, 27, 34, 0.96));
+    border-color: rgba(88, 201, 122, 0.55);
+    background: var(--top-pick-bg);
   }
   .screener-head {
     display: flex;
@@ -755,103 +1014,119 @@
 
 <div class="header">
   <div class="header-left">
-    <h1>📚 박종훈 지식한방 · 강의 검증 & 27~28 방향성 대시보드</h1>
+    <h1>📚 박종훈 지식한방 · 경제 검증 대시보드</h1>
     <p id="lastRunText">데이터 로드 중...</p>
   </div>
   <div class="header-right">
+    <button class="quick-search-trigger" onclick="openCmdPalette()" title="빠른 검색 및 탭 이동 (단축키 / 또는 Ctrl+K)">
+      <span>🔍 빠른 검색 · 이동</span>
+      <span class="kbd-hint">/</span>
+    </button>
+    <div class="icon-pill-group" title="눈이 편한 글자 크기 선택">
+      <button class="icon-pill-btn" id="fontSmBtn" onclick="setFontScale('sm')">가-</button>
+      <button class="icon-pill-btn active" id="fontMdBtn" onclick="setFontScale('md')">가</button>
+      <button class="icon-pill-btn" id="fontLgBtn" onclick="setFontScale('lg')">가+</button>
+    </div>
+    <button class="btn btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" title="눈 보호 다크/라이트 전환 (단축키 T)">🌙 다크</button>
     <span class="last-run" id="lastRunBadge">🕐 --</span>
-    <button class="btn btn-secondary" onclick="loadLatestResults()">🔄 새로고침</button>
-    <button class="btn btn-primary" onclick="showRunInstructions()">▶ 재검증 방법</button>
+    <button class="btn btn-secondary" onclick="loadLatestResults()" title="최신 결과 새로고침">🔄</button>
+    <button class="btn btn-primary" onclick="showRunInstructions()">▶ 재검증</button>
   </div>
 </div>
 
 <div id="dataHealthBanner" style="display:none;"></div>
 
 <div class="summary-bar" id="summaryBar">
-  <div class="stat-card stat-total"><div class="stat-value" id="totalCount">--</div><div class="stat-label">총 검증 항목</div></div>
-  <div class="stat-card stat-confirmed"><div class="stat-value" id="confirmedCount">--</div><div class="stat-label">✅ 확인됨(성숙)</div></div>
-  <div class="stat-card stat-partial"><div class="stat-value" id="partialCount">--</div><div class="stat-label">🟡 부분확인</div></div>
-  <div class="stat-card stat-warning"><div class="stat-value" id="warningCount">--</div><div class="stat-label">⚠️ 경고 진행중</div></div>
-  <div class="stat-card stat-refuted"><div class="stat-value" id="refutedCount">--</div><div class="stat-label">❌ 반증됨</div></div>
-  <div class="stat-card"><div class="stat-value" id="maturingCount" style="color:#d2a8ff;">--</div><div class="stat-label">⏳ 관찰중(14일↓)</div></div>
-  <div class="stat-card stat-avg"><div class="stat-value" id="avgScore">--</div><div class="stat-label" id="avgScoreLabel">📊 공정 신뢰도</div></div>
+  <div class="stat-card stat-total" onclick="jumpToClaimsFilter('all')" title="클릭: 전체 주장 보기"><div class="stat-value" id="totalCount">--</div><div class="stat-label">전체</div></div>
+  <div class="stat-card stat-confirmed" onclick="jumpToClaimsFilter('confirmed')" title="클릭: 확인된 주장만 보기"><div class="stat-value" id="confirmedCount">--</div><div class="stat-label">✅ 확인</div></div>
+  <div class="stat-card stat-partial" onclick="jumpToClaimsFilter('partial')" title="클릭: 부분확인 주장만 보기"><div class="stat-value" id="partialCount">--</div><div class="stat-label">🟡 부분</div></div>
+  <div class="stat-card stat-warning" onclick="jumpToClaimsFilter('warning')" title="클릭: 경고 진행중만 보기"><div class="stat-value" id="warningCount">--</div><div class="stat-label">⚠️ 경고</div></div>
+  <div class="stat-card stat-refuted" onclick="jumpToClaimsFilter('refuted')" title="클릭: 반증 항목만 보기"><div class="stat-value" id="refutedCount">--</div><div class="stat-label">❌ 반증</div></div>
+  <div class="stat-card" onclick="jumpToClaimsFilter('maturing')" title="클릭: 14일 미만 관찰중 보기"><div class="stat-value" id="maturingCount" style="color:var(--purple);">--</div><div class="stat-label">⏳ 관찰</div></div>
+  <div class="stat-card stat-avg" onclick="navigateView('history')" title="클릭: 백테스트·신뢰도 추이 보기"><div class="stat-value" id="avgScore">--</div><div class="stat-label" id="avgScoreLabel">📊 공정점수</div></div>
 </div>
 
 <div class="main">
-  <nav class="sidebar">
-    <div class="sidebar-title">중기 전망 & 분석</div>
-    <div class="nav-item" onclick="showAllocation(this)">
+  <nav class="sidebar" id="mainSidebar">
+    <div class="sidebar-title">핵심 전략 · 단축키 1~6</div>
+    <div class="nav-item" data-view="allocation" onclick="showAllocation(this)">
       <span class="nav-icon">💼</span>
       <span>자산배분 종합제안</span>
+      <span class="nav-key">1</span>
       <span class="nav-badge">닻·돛</span>
     </div>
-    <div class="nav-item" onclick="showScreener(this)">
+    <div class="nav-item" data-view="screener" onclick="showScreener(this)">
       <span class="nav-icon">🔎</span>
-      <span>기업 발굴 (아마존 3기준)</span>
+      <span>기업 발굴 (아마존)</span>
+      <span class="nav-key">2</span>
       <span class="nav-badge" id="screenerTopBadge">-</span>
     </div>
-    <div class="nav-item" onclick="showOutlook(this)">
+    <div class="nav-item" data-view="outlook" onclick="showOutlook(this)">
       <span class="nav-icon">🧭</span>
       <span>27~28년 방향성</span>
-      <span class="nav-badge">선행</span>
+      <span class="nav-key">3</span>
     </div>
-    <div class="nav-item" onclick="showYoutube(this)">
+    <div class="nav-item" data-view="youtube" onclick="showYoutube(this)">
       <span class="nav-icon">📺</span>
       <span>유튜브 강의 검증</span>
+      <span class="nav-key">4</span>
       <span class="nav-badge" id="ytCountBadge">-</span>
     </div>
-    <div class="nav-item" onclick="showHistory(this)">
+    <div class="nav-item" data-view="history" onclick="showHistory(this)">
       <span class="nav-icon">📅</span>
       <span>히스토리 · 백테스트</span>
+      <span class="nav-key">5</span>
       <span class="nav-badge" id="historyCountBadge">-</span>
     </div>
-    <div class="nav-item" onclick="showMarket(this)">
+    <div class="nav-item" data-view="market" onclick="showMarket(this)">
       <span class="nav-icon">📈</span>
       <span>시장 스냅샷</span>
+      <span class="nav-key">6</span>
     </div>
 
-    <div class="sidebar-title" style="margin-top:18px;">강의 대주제별 (작성일 기준)</div>
-    <div class="nav-item active" onclick="showTheme('all', this)">
+    <div class="sidebar-title" style="margin-top:14px;">강의 대주제별 · 단축키 0</div>
+    <div class="nav-item active" data-view="all" onclick="showTheme('all', this)">
       <span class="nav-icon">🏠</span>
       <span>전체 주장 보기</span>
+      <span class="nav-key">0</span>
       <span class="nav-badge">32</span>
     </div>
-    <div class="nav-item" onclick="showTheme('theme_1', this)">
+    <div class="nav-item" data-view="theme_1" onclick="showTheme('theme_1', this)">
       <span class="nav-icon">💵</span>
       <span>화폐·달러 패권</span>
       <span class="nav-badge">1월</span>
     </div>
-    <div class="nav-item" onclick="showTheme('theme_2', this)">
+    <div class="nav-item" data-view="theme_2" onclick="showTheme('theme_2', this)">
       <span class="nav-icon">📊</span>
       <span>금리·달러·물가</span>
       <span class="nav-badge">2월</span>
     </div>
-    <div class="nav-item" onclick="showTheme('theme_3', this)">
+    <div class="nav-item" data-view="theme_3" onclick="showTheme('theme_3', this)">
       <span class="nav-icon">🌊</span>
       <span>경제 사이클·위기</span>
       <span class="nav-badge">3~4월</span>
     </div>
-    <div class="nav-item" onclick="showTheme('theme_4', this)">
+    <div class="nav-item" data-view="theme_4" onclick="showTheme('theme_4', this)">
       <span class="nav-icon">💣</span>
       <span>부채·금리 반란</span>
       <span class="nav-badge">4~5월</span>
     </div>
-    <div class="nav-item" onclick="showTheme('theme_5', this)">
+    <div class="nav-item" data-view="theme_5" onclick="showTheme('theme_5', this)">
       <span class="nav-icon">🤖</span>
       <span>AI 혁명·투자</span>
       <span class="nav-badge">6~8월</span>
     </div>
-    <div class="nav-item" onclick="showTheme('theme_6', this)">
+    <div class="nav-item" data-view="theme_6" onclick="showTheme('theme_6', this)">
       <span class="nav-icon">⚡</span>
       <span>에너지·원자재</span>
       <span class="nav-badge">9~10월</span>
     </div>
-    <div class="nav-item" onclick="showTheme('theme_7', this)">
+    <div class="nav-item" data-view="theme_7" onclick="showTheme('theme_7', this)">
       <span class="nav-icon">🇰🇷</span>
       <span>종합·한국·부동산</span>
       <span class="nav-badge">10~12월</span>
     </div>
-    <div class="nav-item" onclick="showTheme('theme_8', this)">
+    <div class="nav-item" data-view="theme_8" onclick="showTheme('theme_8', this)">
       <span class="nav-icon">🔥</span>
       <span>27 실전 워밍업</span>
       <span class="nav-badge">12월</span>
@@ -860,6 +1135,32 @@
 
   <div class="content" id="mainContent">
     <div class="loading"><div class="spinner"></div><span>데이터 로드 중...</span></div>
+  </div>
+</div>
+
+<!-- 우측 하단 초경량 플로팅 퀵 독 (마우스 동선 최소화) -->
+<div class="quick-dock" aria-label="빠른 이동 도구모음">
+  <button class="dock-btn" onclick="openCmdPalette()" title="빠른 검색 (/)">🔍</button>
+  <button class="dock-btn" onclick="navigateView('allocation')" title="자산배분 (1)">💼 자산</button>
+  <button class="dock-btn" onclick="navigateView('screener')" title="기업발굴 (2)">🔎 기업</button>
+  <button class="dock-btn" onclick="navigateView('history')" title="백테스트 (5)">📊 백테스트</button>
+  <button class="dock-btn" onclick="toggleTheme()" id="dockThemeBtn" title="다크/라이트 전환 (T)">☀️</button>
+  <button class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">⬆️</button>
+</div>
+
+<!-- 빠른 검색 & 이동 커맨드 팔레트 (Ctrl+K 또는 /) -->
+<div class="cmd-overlay" id="cmdOverlay" onclick="if(event.target===this) closeCmdPalette()">
+  <div class="cmd-modal">
+    <div class="cmd-input-row">
+      <span>🔍</span>
+      <input id="cmdInput" class="cmd-input" type="text" placeholder="탭, 기업 티커(APP, NVDA), 주제(구리, 금리, 아마존) 검색..." oninput="renderCmdResults(this.value)" onkeydown="onCmdKeydown(event)" />
+      <span class="kbd-hint">ESC</span>
+    </div>
+    <div class="cmd-list" id="cmdList"></div>
+    <div class="cmd-foot">
+      <span>⌨️ 단축키: <strong>1~6, 0</strong> 탭 이동 · <strong>/</strong> 검색 · <strong>T</strong> 다크/라이트</span>
+      <span>↑↓ 이동 · Enter 실행</span>
+    </div>
   </div>
 </div>
 
@@ -977,6 +1278,195 @@ function setActiveNav(navEl) {
   navEl.classList.add('active');
 }
 
+function setActiveNavByView(viewKey) {
+  try {
+    const items = document.querySelectorAll('.nav-item');
+    items.forEach(el => {
+      if (el.dataset && el.dataset.view) {
+        el.classList.toggle('active', el.dataset.view === viewKey);
+      }
+    });
+  } catch (e) {}
+}
+
+function navigateView(viewKey) {
+  setActiveNavByView(viewKey);
+  if (viewKey === 'allocation') showAllocation();
+  else if (viewKey === 'screener') showScreener();
+  else if (viewKey === 'outlook') showOutlook();
+  else if (viewKey === 'youtube') showYoutube();
+  else if (viewKey === 'history') showHistory();
+  else if (viewKey === 'market') showMarket();
+  else showTheme(viewKey);
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+}
+
+function jumpToClaimsFilter(filterKey) {
+  currentClaimFilter = filterKey;
+  setActiveNavByView('all');
+  showTheme('all');
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+}
+
+// ── 아이케어 테마(다크/라이트) & 글자 크기 & 컴팩트 보기 설정 ──
+function applyTheme(theme) {
+  try {
+    const t = theme === 'light' ? 'light' : 'dark';
+    if (document.documentElement) document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('pjh_ui_theme_v1', t);
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) btn.textContent = t === 'light' ? '☀️ 라이트' : '🌙 다크';
+    const dbtn = document.getElementById('dockThemeBtn');
+    if (dbtn) dbtn.textContent = t === 'light' ? '🌙' : '☀️';
+  } catch (e) {}
+}
+
+function toggleTheme() {
+  const cur = (document.documentElement && document.documentElement.getAttribute('data-theme')) || 'dark';
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+}
+
+function setFontScale(size) {
+  try {
+    const s = ['sm', 'md', 'lg'].includes(size) ? size : 'md';
+    if (document.body) document.body.setAttribute('data-font', s);
+    localStorage.setItem('pjh_ui_font_v1', s);
+    ['sm', 'md', 'lg'].forEach(k => {
+      const id = 'font' + k[0].toUpperCase() + k.slice(1) + 'Btn';
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('active', k === s);
+    });
+  } catch (e) {}
+}
+
+let isCompactClaims = (() => {
+  try { return localStorage.getItem('pjh_ui_compact_v1') === '1'; } catch (e) { return false; }
+})();
+
+function toggleCompactClaims() {
+  isCompactClaims = !isCompactClaims;
+  try { localStorage.setItem('pjh_ui_compact_v1', isCompactClaims ? '1' : '0'); } catch (e) {}
+  showTheme(currentView);
+}
+
+let isAllocInputsCollapsed = (() => {
+  try {
+    const saved = localStorage.getItem('pjh_ui_alloc_collapse_v1');
+    return saved === '1';
+  } catch (e) { return false; }
+})();
+
+function toggleAllocInputs() {
+  isAllocInputsCollapsed = !isAllocInputsCollapsed;
+  try { localStorage.setItem('pjh_ui_alloc_collapse_v1', isAllocInputsCollapsed ? '1' : '0'); } catch (e) {}
+  showAllocation();
+}
+
+// ── 빠른 검색 & 이동 커맨드 팔레트 (Ctrl+K / /) ──
+let cmdItemsCache = [];
+let cmdSelectedIdx = 0;
+
+function openCmdPalette() {
+  const ov = document.getElementById('cmdOverlay');
+  const inp = document.getElementById('cmdInput');
+  if (!ov || !inp) return;
+  ov.classList.add('open');
+  inp.value = '';
+  cmdSelectedIdx = 0;
+  renderCmdResults('');
+  setTimeout(() => inp.focus(), 30);
+}
+
+function closeCmdPalette() {
+  const ov = document.getElementById('cmdOverlay');
+  if (ov) ov.classList.remove('open');
+}
+
+function renderCmdResults(query) {
+  const listEl = document.getElementById('cmdList');
+  if (!listEl) return;
+  const q = (query || '').trim().toLowerCase();
+
+  const items = [
+    { label: '💼 자산배분 종합제안 (닻과 돛 · 내 계좌)', sub: '단축키 1', run: () => navigateView('allocation') },
+    { label: '🔎 기업 발굴 (아마존 3대 기준 · 20개 기업)', sub: '단축키 2', run: () => navigateView('screener') },
+    { label: '🧭 27~28년 중기 방향성 & 선행지표', sub: '단축키 3', run: () => navigateView('outlook') },
+    { label: '📺 유튜브(@kpunch) 강의 검증', sub: '단축키 4', run: () => navigateView('youtube') },
+    { label: '📅 검증 히스토리 · 실제 포트폴리오 백테스트', sub: '단축키 5', run: () => navigateView('history') },
+    { label: '📈 시장 스냅샷 (KRX 금 김프 · 한국/미국 지표)', sub: '단축키 6', run: () => navigateView('market') },
+    { label: '🏠 전체 강의 주장 보기 (32개)', sub: '단축키 0', run: () => jumpToClaimsFilter('all') },
+    { label: '❌ 반증된 주장만 모아보기', sub: '필터', run: () => jumpToClaimsFilter('refuted') },
+    { label: '☀️/🌙 다크 · 라이트 눈 보호 테마 전환', sub: '단축키 T', run: () => toggleTheme() },
+  ];
+
+  // 기업 발굴 종목 검색 추가
+  const scList = (globalData && globalData.amazon_screener && globalData.amazon_screener.companies) || [];
+  for (const c of scList) {
+    if (c.error) continue;
+    items.push({
+      label: `🔎 ${c.ticker} (${c.name}) · ${c.total_score}점 · ${c.verdict}`,
+      sub: c.valuation_badge || '기업발굴',
+      searchKey: `${c.ticker} ${c.name} ${c.group_label} ${c.role_note}`.toLowerCase(),
+      run: () => { screenerGroupFilter = 'all'; navigateView('screener'); },
+    });
+  }
+
+  // 강의 주장 검색 추가
+  const claims = (globalData && globalData.results) || [];
+  for (const r of claims) {
+    items.push({
+      label: `📌 [${r.category}] ${(r.claim_text || '').slice(0, 46)}`,
+      sub: `${r.verdict} ${r.score}점`,
+      searchKey: `${r.claim_id} ${r.category} ${r.claim_text} ${r.timing_badge || ''}`.toLowerCase(),
+      run: () => {
+        const partNum = (r.claim_id || '').match(/^c(\d+)_/);
+        currentClaimFilter = 'all';
+        navigateView(partNum ? `theme_${partNum[1]}` : 'all');
+      },
+    });
+  }
+
+  const matched = q
+    ? items.filter(it => (it.searchKey || it.label.toLowerCase()).includes(q)).slice(0, 12)
+    : items.slice(0, 9);
+
+  cmdItemsCache = matched;
+  cmdSelectedIdx = Math.min(cmdSelectedIdx, Math.max(0, matched.length - 1));
+
+  if (!matched.length) {
+    listEl.innerHTML = `<div style="padding:20px;text-align:center;color:var(--text2);font-size:13px;">일치하는 항목이 없습니다.</div>`;
+    return;
+  }
+  listEl.innerHTML = matched.map((it, idx) => `
+    <div class="cmd-item ${idx === cmdSelectedIdx ? 'selected' : ''}" onclick="execCmdItem(${idx})">
+      <span>${escHtml(it.label)}</span>
+      <span class="meta-pill">${escHtml(it.sub)}</span>
+    </div>
+  `).join('');
+}
+
+function execCmdItem(idx) {
+  const it = cmdItemsCache[idx];
+  closeCmdPalette();
+  if (it && it.run) it.run();
+}
+
+function onCmdKeydown(e) {
+  if (e.key === 'Escape') { closeCmdPalette(); return; }
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    cmdSelectedIdx = (cmdSelectedIdx + 1) % Math.max(1, cmdItemsCache.length);
+    renderCmdResults(e.target.value);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    cmdSelectedIdx = (cmdSelectedIdx - 1 + Math.max(1, cmdItemsCache.length)) % Math.max(1, cmdItemsCache.length);
+    renderCmdResults(e.target.value);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    execCmdItem(cmdSelectedIdx);
+  }
+}
+
 // ═══════════════════════════════════════════
 // 1. 주제별 뷰
 // ═══════════════════════════════════════════
@@ -1035,9 +1525,13 @@ function showTheme(themeId, navEl) {
 
   const totalInTheme = results.length;
   const filtered = results.filter(r => {
+    const rv = r.raw_verdict || r.verdict || '';
     if (currentClaimFilter === 'mature') return !r.is_maturing;
     if (currentClaimFilter === 'maturing') return !!r.is_maturing;
-    if (currentClaimFilter === 'refuted') return (r.raw_verdict || r.verdict || '').includes('❌');
+    if (currentClaimFilter === 'confirmed') return !r.is_maturing && rv.includes('✅');
+    if (currentClaimFilter === 'partial') return !r.is_maturing && rv.includes('🟡');
+    if (currentClaimFilter === 'warning') return !r.is_maturing && rv.includes('⚠️');
+    if (currentClaimFilter === 'refuted') return rv.includes('❌');
     return true;
   });
 
@@ -1047,11 +1541,18 @@ function showTheme(themeId, navEl) {
     html += renderHorizonPanel(globalData.horizon_breakdown);
   }
   html += `
-    <div class="filter-chips">
-      <button class="filter-chip ${currentClaimFilter === 'all' ? 'active' : ''}" onclick="setClaimFilter('all')">전체 (${totalInTheme})</button>
-      <button class="filter-chip ${currentClaimFilter === 'mature' ? 'active' : ''}" onclick="setClaimFilter('mature')">성숙 완료만 (${results.filter(r => !r.is_maturing).length})</button>
-      <button class="filter-chip ${currentClaimFilter === 'maturing' ? 'active' : ''}" onclick="setClaimFilter('maturing')">⏳ 관찰중 (${results.filter(r => r.is_maturing).length})</button>
-      <button class="filter-chip ${currentClaimFilter === 'refuted' ? 'active' : ''}" onclick="setClaimFilter('refuted')">❌ 반증 항목 (${results.filter(r => (r.raw_verdict || r.verdict || '').includes('❌')).length})</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      <div class="filter-chips" style="margin-bottom:0;">
+        <button class="filter-chip ${currentClaimFilter === 'all' ? 'active' : ''}" onclick="setClaimFilter('all')">전체 (${totalInTheme})</button>
+        <button class="filter-chip ${currentClaimFilter === 'mature' ? 'active' : ''}" onclick="setClaimFilter('mature')">성숙 완료만 (${results.filter(r => !r.is_maturing).length})</button>
+        <button class="filter-chip ${currentClaimFilter === 'confirmed' ? 'active' : ''}" onclick="setClaimFilter('confirmed')">✅ 확인 (${results.filter(r => !r.is_maturing && (r.raw_verdict || r.verdict || '').includes('✅')).length})</button>
+        <button class="filter-chip ${currentClaimFilter === 'partial' ? 'active' : ''}" onclick="setClaimFilter('partial')">🟡 부분 (${results.filter(r => !r.is_maturing && (r.raw_verdict || r.verdict || '').includes('🟡')).length})</button>
+        <button class="filter-chip ${currentClaimFilter === 'refuted' ? 'active' : ''}" onclick="setClaimFilter('refuted')">❌ 반증 (${results.filter(r => (r.raw_verdict || r.verdict || '').includes('❌')).length})</button>
+        <button class="filter-chip ${currentClaimFilter === 'maturing' ? 'active' : ''}" onclick="setClaimFilter('maturing')">⏳ 관찰중 (${results.filter(r => r.is_maturing).length})</button>
+      </div>
+      <button class="btn btn-secondary" style="padding:5px 11px;font-size:12px;" onclick="toggleCompactClaims()" title="한눈에 보기 / 상세 근거 펼치기 전환">
+        ${isCompactClaims ? '📖 상세 근거 모두 펼치기' : '📋 간략 보기 (눈 편하게)'}
+      </button>
     </div>
   `;
   if (!filtered.length) {
@@ -1091,11 +1592,11 @@ function renderClaimCard(r) {
     : '';
 
   return `
-    <div class="claim-card" style="${r.is_maturing ? 'border-style:dashed;opacity:0.92;' : ''}">
+    <div class="claim-card ${isCompactClaims ? 'compact-mode' : ''}" style="${r.is_maturing ? 'border-style:dashed;opacity:0.92;' : ''}" ${isCompactClaims ? 'onclick="this.classList.toggle(\'expanded\')"' : ''}>
       <div class="claim-header">
         <div class="claim-meta">
           <span class="claim-category">${escHtml(r.category || '')}</span>
-          ${r.claim_date ? `<span class="meta-pill">📅 강의일 ${escHtml(r.claim_date)}</span>` : ''}
+          ${r.claim_date ? `<span class="meta-pill">📅 ${escHtml(r.claim_date)}</span>` : ''}
           ${elapsedPill}
           ${r.horizon ? `<span class="meta-pill">⏳ ${escHtml(r.horizon)}</span>` : ''}
           ${basePill}
@@ -1108,13 +1609,16 @@ function renderClaimCard(r) {
         <span class="score-label">${r.is_maturing ? '참고점수' : '신뢰도'}</span>
         <div class="score-bar-track"><div class="score-bar-fill" style="width:${score}%;background:${scoreColor}"></div></div>
         <span class="score-value" style="color:${scoreColor}">${score}점</span>
+        ${isCompactClaims ? '<span class="compact-hint">클릭해 근거 보기 ▾</span>' : ''}
       </div>
-      <div class="evidence-list">${evidence}</div>
-      ${notes ? `<div class="notes-list">${notes}</div>` : ''}
-      ${timingBox}
-      <div class="thresholds">
-        ${r.threshold_bullish ? `<span class="threshold-tag threshold-bull">▲ ${escHtml(r.threshold_bullish)}</span>` : ''}
-        ${r.threshold_bearish ? `<span class="threshold-tag threshold-bear">▼ ${escHtml(r.threshold_bearish)}</span>` : ''}
+      <div class="claim-details">
+        <div class="evidence-list">${evidence}</div>
+        ${notes ? `<div class="notes-list">${notes}</div>` : ''}
+        ${timingBox}
+        <div class="thresholds">
+          ${r.threshold_bullish ? `<span class="threshold-tag threshold-bull">▲ ${escHtml(r.threshold_bullish)}</span>` : ''}
+          ${r.threshold_bearish ? `<span class="threshold-tag threshold-bear">▼ ${escHtml(r.threshold_bearish)}</span>` : ''}
+        </div>
       </div>
     </div>
   `;
@@ -2368,10 +2872,21 @@ function showAllocation(navEl) {
 
   const styleAddOpts = Object.entries(ASSET_STYLES).map(([k, v]) => `<option value="${k}">${escHtml(v.label)}</option>`).join('');
 
+  const initTotals = getAccountTotals(userAccounts, userHoldings);
+  const collapseSummary = initTotals.grandTotal > 0
+    ? `현재 입력됨: ${fmtManwon(initTotals.grandTotal)} · 등록 종목 ${userHoldings.length}개`
+    : '계좌·보유 티커를 입력하면 피드백과 자동 연동됩니다';
+
   content.innerHTML = `
     <div class="content-title">💼 계좌 · 티커 연동 달러 · 현금 · 주식 배분 종합 제안</div>
     <div class="content-desc">현금·금현물 계좌 금액과 보유 주식/ETF 티커를 입력하면 박종훈 소장 시각과 일치/역행 여부를 분석하고 목표 배분(${escHtml(prop.generated_at)})과 연동합니다</div>
 
+    <button class="collapsible-toggle" onclick="toggleAllocInputs()">
+      <span>📥 내 계좌 · 부동산/대출 · 보유 티커 입력창 <span class="meta-pill" style="margin-left:8px;">${escHtml(collapseSummary)}</span></span>
+      <span style="color:var(--accent);font-size:13px;">${isAllocInputsCollapsed ? '펼쳐서 수정 ▾' : '접어두고 분석만 보기 ▴'}</span>
+    </button>
+
+    <div style="display:${isAllocInputsCollapsed ? 'none' : 'block'};">
     <div class="acct-panel">
       <div class="acct-panel-head">
         <div>
@@ -2531,6 +3046,7 @@ function showAllocation(navEl) {
           <tbody id="holdingsTableBody"></tbody>
         </table>
       </div>
+    </div>
     </div>
 
     <div class="alloc-controls">
@@ -3304,7 +3820,51 @@ function formatNum(val) {
   return val >= 1000 ? val.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) : val.toFixed(2);
 }
 
-document.addEventListener('DOMContentLoaded', () => { loadLatestResults(); });
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    applyTheme(localStorage.getItem('pjh_ui_theme_v1') || 'dark');
+    setFontScale(localStorage.getItem('pjh_ui_font_v1') || 'md');
+  } catch (e) {}
+  loadLatestResults();
+
+  // 전역 키보드 단축키 (입력창 포커스 중에는 무시)
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    const inInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openCmdPalette();
+      return;
+    }
+    if (e.key === 'Escape') {
+      closeCmdPalette();
+      return;
+    }
+    if (inInput) return;
+
+    if (e.key === '/') {
+      e.preventDefault();
+      openCmdPalette();
+    } else if (e.key.toLowerCase() === 't') {
+      toggleTheme();
+    } else if (e.key === '1') {
+      navigateView('allocation');
+    } else if (e.key === '2') {
+      navigateView('screener');
+    } else if (e.key === '3') {
+      navigateView('outlook');
+    } else if (e.key === '4') {
+      navigateView('youtube');
+    } else if (e.key === '5') {
+      navigateView('history');
+    } else if (e.key === '6') {
+      navigateView('market');
+    } else if (e.key === '0') {
+      navigateView('all');
+    }
+  });
+});
 </script>
 </body>
 </html>
