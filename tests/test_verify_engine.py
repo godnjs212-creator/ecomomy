@@ -36,14 +36,19 @@ def _mk_snap_item(current, base_date, base_change_pct, vs_ma200=0.0, c3m=0.0):
 class TestVerifyEngineFairness(unittest.TestCase):
     """1단계 공정성 개편 및 핵심 지표 경계값 테스트"""
 
-    def test_gold_high_level_but_sharp_drop_is_refuted(self):
-        """금 가격이 $2,500을 넘더라도 강의일 대비 -15% 초과 하락 시 반증됨 판정"""
+    def test_gold_high_level_but_sharp_drop_is_partial_priced_in(self):
+        """금 가격이 $2,500+ 고점대 유지 중이면 강의일 대비 조정받아도 반증이 아닌 부분확인(선반영 조정)"""
         old_date = "2026-01-30"
         snap = {"GOLD": _mk_snap_item(3700.0, old_date, -21.0, vs_ma200=-13.0)}
         claim = {"id": "c1_3", "category": "금", "claim": "금 상승", "claim_date": old_date, "horizon": "중장기(2026~2028)"}
         res = verify_agent.evaluate_claim(claim, snap, old_date)
-        self.assertIn("❌", res["raw_verdict"])
-        self.assertLessEqual(res["score"], 35)
+        self.assertIn("🟡", res["raw_verdict"])
+        self.assertEqual(res["timing_type"], "priced_in")
+
+        # 반대로 기준선($2,200) 자체가 무너지면 반증됨
+        snap_low = {"GOLD": _mk_snap_item(2100.0, old_date, -30.0, vs_ma200=-20.0)}
+        res_low = verify_agent.evaluate_claim(claim, snap_low, old_date)
+        self.assertIn("❌", res_low["raw_verdict"])
 
     def test_krw_high_level_but_strengthening_is_partial(self):
         """환율이 1,300원대라도 강의일 대비 -3% 초과 하락(원화 강세) 시 확인됨이 아닌 부분확인"""
@@ -169,8 +174,8 @@ class TestVerifyEngineFairness(unittest.TestCase):
         res = verify_agent.evaluate_claim(claim, snap, d)
         self.assertIn("🟡", res["raw_verdict"])
 
-    def test_c6_4_silver_sharp_drop_is_refuted(self):
-        """c6_4: 은 가격이 $35 이상이라도 강의일 대비 -27% 급락 + 200일선 이탈 시 반증됨 + 선반영 조정 맥락"""
+    def test_c6_4_silver_high_level_drop_is_partial_and_breakdown_is_refuted(self):
+        """c6_4: 은 가격이 $35+ 강세권 유지 중 조정은 부분확인(선반영 조정), $25 하회 시 반증됨"""
         d = "2026-10-02"
         snap = {
             "SILVER": _mk_snap_item(43.29, d, -27.8, vs_ma200=-33.3, c3m=-31.5),
@@ -178,8 +183,15 @@ class TestVerifyEngineFairness(unittest.TestCase):
         }
         claim = {"id": "c6_4", "category": "은", "claim": "은 강세", "claim_date": d, "horizon": "중장기(2026~2028)"}
         res = verify_agent.evaluate_claim(claim, snap, d)
-        self.assertIn("❌", res["raw_verdict"])
+        self.assertIn("🟡", res["raw_verdict"])
         self.assertEqual(res["timing_type"], "priced_in")
+
+        snap_low = {
+            "SILVER": _mk_snap_item(23.0, d, -40.0, vs_ma200=-35.0, c3m=-30.0),
+            "GOLD": _mk_snap_item(3743.7, d, -20.0, vs_ma200=-13.9, c3m=-13.6),
+        }
+        res_low = verify_agent.evaluate_claim(claim, snap_low, d)
+        self.assertIn("❌", res_low["raw_verdict"])
 
     def test_timing_context_distinguishes_phase_shift_vs_trend_miss(self):
         """시점 경과·국면 전환(c5_1) vs 순수 추세 엇갈림(c1_4) 구분 검증"""

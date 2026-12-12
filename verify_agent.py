@@ -479,11 +479,11 @@ def _build_timing_context(cid: str, claim_date: str, days_elapsed, raw_verdict: 
         timing_badge = "🔄 후속 강의로 국면 전환"
         y1_txt = f" ({pkey} 1년 누적 {c1y:+.1f}%로 선행 상승 후 조정)" if c1y is not None else ""
         timing_note = f"강의일({claim_date}) 이후 기준으로는 조정 구간이나{y1_txt}, {sup['note']}"
-    elif is_refuted and high_level_priced_in:
+    elif (is_refuted or is_partial) and high_level_priced_in:
         timing_type = "priced_in"
         timing_badge = "⏳ 선반영 후 조정"
         y1_txt = f" (1년 누적 {c1y:+.1f}%)" if c1y is not None else ""
-        timing_note = f"강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 하락(반증)했으나{y1_txt}, 절대 레벨 자체는 고가격대를 유지 중입니다. 이론 오류보다 진입 시점·차익실현 조정으로 해석할 여지가 있습니다."
+        timing_note = f"강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 조정 구간이나{y1_txt}, 절대 가격대 자체는 고강세 레벨을 유지 중입니다. 이론 반증이 아닌 고점 선반영 후 조정으로 해석해야 합니다."
     elif is_refuted:
         timing_type = "trend_miss"
         timing_badge = "📉 추세 자체 엇갈림"
@@ -594,16 +594,16 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
                 verdict, score = "✅ 확인됨", 80
                 notes.append("절대 가격 강세 및 강의일 대비 상승 유지")
             elif g_cur > 2500 and baseline_change_pct >= -5:
-                verdict, score = "🟡 부분확인", 64
+                verdict, score = "🟡 부분확인", 66
                 notes.append("절대 가격은 고점권($2,500+)이나 강의일 대비 보합·소폭 조정 구간")
-            elif g_cur > 2500 and baseline_change_pct >= -15:
+            elif g_cur > 2500:
+                verdict, score = "🟡 부분확인", 54
+                notes.append("절대 가격은 구조적 강세권($2,500+) 유지 중이나 강의일(고점) 대비 조정 — 반증이 아닌 숨고르기")
+            elif g_cur > 2200:
                 verdict, score = "🟡 부분확인", 50
-                notes.append("절대 가격은 높으나 강의일 대비 하락(-5% 초과) — 방향성 모멘텀 약화")
-            elif g_cur > 2000 and (baseline_change_pct is None or baseline_change_pct >= -15):
-                verdict, score = "🟡 부분확인", 55
             else:
                 verdict, score = "❌ 반증됨", 28
-                notes.append("금 가격 급락 또는 강의일 대비 -15% 초과 하락")
+                notes.append("금 가격 $2,200 하회 — 구조적 강세 논리 반증")
 
     elif cid == "c1_4":  # 디지털 화폐 성장
         btc = snapshot.get("BTC", {})
@@ -934,16 +934,15 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             elif c_ton > 10000 and baseline_change_pct >= -5:
                 verdict, score = "✅ 확인됨", 78
                 notes.append("톤당 $10,000 상회 유지 (강의일 대비 소폭 숨고르기)")
-            elif baseline_change_pct is not None and baseline_change_pct < -15 and cop_ma < -10:
-                verdict, score = "❌ 반증됨", 34
-                notes.append("절대 가격은 $10,000/t 부근이나 강의일 대비 -15% 초과 급락 및 200일선 이탈")
             elif c_ton > 10000:
                 verdict, score = "🟡 부분확인", 58
-                notes.append("톤당 $10,000 이상이나 강의일 대비 -5% 초과 조정")
+                notes.append("톤당 $10,000 이상 초고가격대(공급 타이트) 유지 중이나 강의일(고점) 대비 조정")
             elif c_ton > 8500:
-                verdict, score = "🟡 부분확인", 55
+                verdict, score = "🟡 부분확인", 52
+                notes.append("구리 가격 $8,500~$10,000 박스권 조정")
             else:
                 verdict, score = "❌ 반증됨", 30
+                notes.append("구리 가격 톤당 $8,500 하회 — 공급 부족 강세 논리 반증")
 
     elif cid == "c6_3":  # 우라늄 상승
         ura = snapshot.get("URA", {})
@@ -973,16 +972,14 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             elif silver["current"] > 35 and baseline_change_pct >= -5:
                 verdict, score = "✅ 확인됨", 76
                 notes.append("은 $35 이상 유지 중 (강의일 대비 소폭 조정)")
-            elif baseline_change_pct is not None and baseline_change_pct < -15 and sil_ma < -10:
-                verdict, score = "❌ 반증됨", 32
-                notes.append("은 절대 가격은 $35 이상이나 강의일 대비 -15% 초과 급락 및 200일선 크게 이탈")
             elif silver["current"] > 35:
-                verdict, score = "🟡 부분확인", 56
-                notes.append("은 절대 가격은 $35 이상이나 강의일 대비 -5% 초과 하락")
+                verdict, score = "🟡 부분확인", 55
+                notes.append("은 절대 가격은 강세권($35+) 유지 중이나 강의일(고점) 대비 조정")
             elif silver["current"] > 25:
-                verdict, score = "🟡 부분확인", 54
+                verdict, score = "🟡 부분확인", 50
             else:
                 verdict, score = "❌ 반증됨", 30
+                notes.append("은 가격 $25 하회 — 은 강세 논리 반증")
         if "current" in silver and "current" in gold and silver["current"] > 0:
             ratio = gold["current"] / silver["current"]
             evidence.append(f"금은비 = {ratio:.1f} (Gold ${gold['current']} / Silver ${silver['current']})")

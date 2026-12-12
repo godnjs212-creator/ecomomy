@@ -17,6 +17,10 @@
       "verdict": "✅ 확인됨",
       "raw_verdict": "✅ 확인됨",
       "score": 85,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 330일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "미국 CPI YoY = 3.73% (2026-11-01, FRED 실시간 CSV)",
         "5년 뒤 5년 기대인플레(T5YIFR) = 2.09%"
@@ -27,7 +31,7 @@
       "predicted_direction": "상승지속",
       "threshold_bullish": "CPI YoY > 3.0% 또는 기대인플레 > 2.5%",
       "threshold_bearish": "CPI YoY < 2.0% 안착",
-      "verified_at": "2026-12-12T20:13:44.008217"
+      "verified_at": "2026-12-12T20:44:55.962574"
     },
     {
       "claim_id": "c1_2",
@@ -42,6 +46,10 @@
       "verdict": "❌ 반증됨",
       "raw_verdict": "❌ 반증됨",
       "score": 28,
+      "timing_type": "trend_miss",
+      "timing_badge": "📉 추세 자체 엇갈림",
+      "timing_note": "강의일 이후뿐 아니라 중기 추세 (DXY 1년 +7.3%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
+      "superseded_by": null,
       "evidence": [
         "DXY 달러인덱스 현재 105.51 (강의일(2026-01-23) 대비 +8.1% · 최근 3개월 +5.9% · 200일선 대비 +5.0%)",
         "금 선물(GC=F) 현재 3,743.7 (강의일(2026-01-23) 대비 -24.8% · 최근 3개월 -13.6% · 200일선 대비 -13.9%)"
@@ -52,7 +60,7 @@
       "predicted_direction": "달러약세",
       "threshold_bullish": "DXY < 100 (달러 약세 확인)",
       "threshold_bearish": "DXY > 108 (달러 독주 재확인)",
-      "verified_at": "2026-12-12T20:13:44.008217"
+      "verified_at": "2026-12-12T20:44:55.962574"
     },
     {
       "claim_id": "c1_3",
@@ -64,19 +72,23 @@
       "horizon": "중장기(2026~2028)",
       "horizon_bucket": "long",
       "baseline_change_pct": -21.1,
-      "verdict": "❌ 반증됨",
-      "raw_verdict": "❌ 반증됨",
-      "score": 28,
+      "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
+      "score": 54,
+      "timing_type": "priced_in",
+      "timing_badge": "⏳ 선반영 후 조정",
+      "timing_note": "강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 조정 구간이나 (1년 누적 -13.2%), 절대 가격대 자체는 고강세 레벨을 유지 중입니다. 이론 반증이 아닌 고점 선반영 후 조정으로 해석해야 합니다.",
+      "superseded_by": null,
       "evidence": [
         "금 선물(GC=F) 현재 3,743.7 (강의일(2026-01-30) 대비 -21.1% · 최근 3개월 -13.6% · 200일선 대비 -13.9%)"
       ],
       "notes": [
-        "금 가격 급락 또는 강의일 대비 -15% 초과 하락"
+        "절대 가격은 구조적 강세권($2,500+) 유지 중이나 강의일(고점) 대비 조정 — 반증이 아닌 숨고르기"
       ],
       "predicted_direction": "상승",
       "threshold_bullish": "금 > $2,500/oz 및 강의일 대비 상승",
       "threshold_bearish": "금 < $2,000/oz 또는 고점 대비 추세 붕괴",
-      "verified_at": "2026-12-12T20:13:44.008217"
+      "verified_at": "2026-12-12T20:44:55.962574"
     },
     {
       "claim_id": "c1_4",
@@ -87,18 +99,22 @@
       "is_maturing": false,
       "horizon": "중장기(2026~2028)",
       "horizon_bucket": "long",
-      "baseline_change_pct": -43.24,
+      "baseline_change_pct": -43.33,
       "verdict": "❌ 반증됨",
       "raw_verdict": "❌ 반증됨",
       "score": 30,
+      "timing_type": "trend_miss",
+      "timing_badge": "📉 추세 자체 엇갈림",
+      "timing_note": "강의일 이후뿐 아니라 중기 추세 (BTC 1년 -30.9%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
+      "superseded_by": null,
       "evidence": [
-        "비트코인(BTC-USD) 현재 47,750.61 (강의일(2026-01-30) 대비 -43.2% · 최근 3개월 -42.9% · 200일선 대비 -31.6%)"
+        "비트코인(BTC-USD) 현재 47,677.54 (강의일(2026-01-30) 대비 -43.3% · 최근 3개월 -43.0% · 200일선 대비 -31.7%)"
       ],
       "notes": [],
       "predicted_direction": "성장",
       "threshold_bullish": "BTC 강의일 대비 상승 및 200일선 상회",
       "threshold_bearish": "강의일 대비 -20% 이상 하락",
-      "verified_at": "2026-12-12T20:13:44.008217"
+      "verified_at": "2026-12-12T20:44:55.962574"
     }
   ]
 }

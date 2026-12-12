@@ -17,6 +17,10 @@
       "verdict": "⏳ 관찰중 (✅ 확인됨)",
       "raw_verdict": "✅ 확인됨",
       "score": 84,
+      "timing_type": "phase_shift",
+      "timing_badge": "🔗 후속 보완(c8_4)",
+      "timing_note": "후속 레터(c8_4)의 2월 MSCI 정기변경·자사주 소진 이후 '와야 할 돈(금리 하락)' 유입 여부와 함께 추적해야 합니다.",
+      "superseded_by": "c8_4",
       "evidence": [
         "KOSPI 현재 5,064.32 (강의일(2026-12-04) 대비 -3.4% · 최근 3개월 -28.0% · 200일선 대비 -22.2%)",
         "VIX 변동성 = 23.25"
@@ -28,7 +32,7 @@
       "predicted_direction": "변동성경계",
       "threshold_bullish": "KOSPI 6,300 미만 박스권/재하락 또는 200일선 하회(데드캣 경계 유효)",
       "threshold_bearish": "KOSPI 6,800+ 돌파 및 200일선 안착(추세 전환 확인)",
-      "verified_at": "2026-12-12T20:13:44.022063"
+      "verified_at": "2026-12-12T20:44:55.984431"
     },
     {
       "claim_id": "c8_2",
@@ -43,6 +47,10 @@
       "verdict": "⏳ 관찰중 (✅ 확인됨)",
       "raw_verdict": "✅ 확인됨",
       "score": 86,
+      "timing_type": "normal",
+      "timing_badge": "",
+      "timing_note": "",
+      "superseded_by": null,
       "evidence": [
         "MAGS(AI 플랫폼/빅테크7) 현재 62.9 (강의일(2026-12-07) 대비 -2.5% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)",
         "QQQ(나스닥100) 현재 640.57 (강의일(2026-12-07) 대비 -0.6% · 최근 3개월 -9.0% · 200일선 대비 -6.5%)",
@@ -57,7 +65,7 @@
       "predicted_direction": "플랫폼이동",
       "threshold_bullish": "MAGS/QQQ가 NVDA/SOXX 대비 초과 성과(이익 이동 현실화)",
       "threshold_bearish": "NVDA/SOXX(곡괭이)의 압도적 재독주 지속",
-      "verified_at": "2026-12-12T20:13:44.022063"
+      "verified_at": "2026-12-12T20:44:55.984431"
     },
     {
       "claim_id": "c8_3",
@@ -72,6 +80,10 @@
       "verdict": "⏳ 관찰중 (✅ 확인됨)",
       "raw_verdict": "✅ 확인됨",
       "score": 82,
+      "timing_type": "normal",
+      "timing_badge": "",
+      "timing_note": "",
+      "superseded_by": null,
       "evidence": [
         "미 10년 국채금리(^TNX) 현재 4.88 (강의일(2026-12-09) 대비 -1.1% · 최근 3개월 -2.3% · 200일선 대비 +4.7%)",
         "미 기준금리(FEDFUNDS) = 3.88%",
@@ -84,7 +96,7 @@
       "predicted_direction": "금리하락대기",
       "threshold_bullish": "고금리 지속(^TNX > 4.3%) → 아직 실탄(단기채) 지키며 기회 대기 구간",
       "threshold_bearish": "금리 하락(^TNX < 4.0%) + QQQ 200일선 돌파 → '그날' 매수 신호 점등",
-      "verified_at": "2026-12-12T20:13:44.023081"
+      "verified_at": "2026-12-12T20:44:55.984431"
     },
     {
       "claim_id": "c8_4",
@@ -99,6 +111,10 @@
       "verdict": "⏳ 관찰중 (✅ 확인됨)",
       "raw_verdict": "✅ 확인됨",
       "score": 85,
+      "timing_type": "normal",
+      "timing_badge": "",
+      "timing_note": "",
+      "superseded_by": null,
       "evidence": [
         "KOSPI 현재 5,064.32 (강의일(2026-12-01) 대비 -4.2% · 최근 3개월 -28.0% · 200일선 대비 -22.2%)",
         "미 10년 국채금리 = 4.88% ('와야 할 돈' 핵심 조건)",
@@ -111,7 +127,7 @@
       "predicted_direction": "수급경계",
       "threshold_bullish": "KOSPI 레터일 대비 하락/횡보 + 미 금리 4.3% 이상(외국인 새 돈 대기)",
       "threshold_bearish": "KOSPI +10% 이상 돌파 및 미 금리 4.0% 하회(진짜 새 돈 유입)",
-      "verified_at": "2026-12-12T20:13:44.023081"
+      "verified_at": "2026-12-12T20:44:55.985108"
     },
     {
       "claim_id": "c8_5",
@@ -126,6 +142,10 @@
       "verdict": "⏳ 관찰중 (✅ 확인됨)",
       "raw_verdict": "✅ 확인됨",
       "score": 86,
+      "timing_type": "normal",
+      "timing_badge": "",
+      "timing_note": "",
+      "superseded_by": null,
       "evidence": [
         "MAGS(독점 대형) 현재 62.9 (강의일(2026-12-11) 대비 +0.0% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)",
         "SPY(미국 대표) 현재 705.29 (강의일(2026-12-11) 대비 +0.0% · 최근 3개월 -6.7% · 200일선 대비 -3.8%)",
@@ -140,7 +160,7 @@
       "predicted_direction": "질적차별화",
       "threshold_bullish": "독점 대형(MAGS/SPY)이 고위험·약세 테마 대비 200일선 상대 강세",
       "threshold_bearish": "고위험 테마가 대형 우량 독점주를 크게 초과 수익",
-      "verified_at": "2026-12-12T20:13:44.023081"
+      "verified_at": "2026-12-12T20:44:55.985108"
     }
   ]
 }
