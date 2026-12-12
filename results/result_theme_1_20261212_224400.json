@@ -31,7 +31,7 @@
       "predicted_direction": "상승지속",
       "threshold_bullish": "CPI YoY > 3.0% 또는 기대인플레 > 2.5%",
       "threshold_bearish": "CPI YoY < 2.0% 안착",
-      "verified_at": "2026-12-12T20:37:20.838150"
+      "verified_at": "2026-12-12T22:44:00.199612"
     },
     {
       "claim_id": "c1_2",
@@ -60,7 +60,7 @@
       "predicted_direction": "달러약세",
       "threshold_bullish": "DXY < 100 (달러 약세 확인)",
       "threshold_bearish": "DXY > 108 (달러 독주 재확인)",
-      "verified_at": "2026-12-12T20:37:20.838150"
+      "verified_at": "2026-12-12T22:44:00.202864"
     },
     {
       "claim_id": "c1_3",
@@ -72,23 +72,23 @@
       "horizon": "중장기(2026~2028)",
       "horizon_bucket": "long",
       "baseline_change_pct": -21.1,
-      "verdict": "❌ 반증됨",
-      "raw_verdict": "❌ 반증됨",
-      "score": 28,
+      "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
+      "score": 54,
       "timing_type": "priced_in",
       "timing_badge": "⏳ 선반영 후 조정",
-      "timing_note": "강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 하락(반증)했으나 (1년 누적 -13.2%), 절대 레벨 자체는 고가격대를 유지 중입니다. 이론 오류보다 진입 시점·차익실현 조정으로 해석할 여지가 있습니다.",
+      "timing_note": "강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 조정 구간이나 (1년 누적 -13.2%), 절대 가격대 자체는 고강세 레벨을 유지 중입니다. 이론 반증이 아닌 고점 선반영 후 조정으로 해석해야 합니다.",
       "superseded_by": null,
       "evidence": [
         "금 선물(GC=F) 현재 3,743.7 (강의일(2026-01-30) 대비 -21.1% · 최근 3개월 -13.6% · 200일선 대비 -13.9%)"
       ],
       "notes": [
-        "금 가격 급락 또는 강의일 대비 -15% 초과 하락"
+        "절대 가격은 구조적 강세권($2,500+) 유지 중이나 강의일(고점) 대비 조정 — 반증이 아닌 숨고르기"
       ],
       "predicted_direction": "상승",
       "threshold_bullish": "금 > $2,500/oz 및 강의일 대비 상승",
       "threshold_bearish": "금 < $2,000/oz 또는 고점 대비 추세 붕괴",
-      "verified_at": "2026-12-12T20:37:20.838150"
+      "verified_at": "2026-12-12T22:44:00.203863"
     },
     {
       "claim_id": "c1_4",
@@ -99,22 +99,22 @@
       "is_maturing": false,
       "horizon": "중장기(2026~2028)",
       "horizon_bucket": "long",
-      "baseline_change_pct": -43.28,
+      "baseline_change_pct": -43.15,
       "verdict": "❌ 반증됨",
       "raw_verdict": "❌ 반증됨",
       "score": 30,
       "timing_type": "trend_miss",
       "timing_badge": "📉 추세 자체 엇갈림",
-      "timing_note": "강의일 이후뿐 아니라 중기 추세 (BTC 1년 -30.8%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
+      "timing_note": "강의일 이후뿐 아니라 중기 추세 (BTC 1년 -30.7%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
       "superseded_by": null,
       "evidence": [
-        "비트코인(BTC-USD) 현재 47,715.54 (강의일(2026-01-30) 대비 -43.3% · 최근 3개월 -43.0% · 200일선 대비 -31.7%)"
+        "비트코인(BTC-USD) 현재 47,830.34 (강의일(2026-01-30) 대비 -43.1% · 최근 3개월 -42.8% · 200일선 대비 -31.5%)"
       ],
       "notes": [],
       "predicted_direction": "성장",
       "threshold_bullish": "BTC 강의일 대비 상승 및 200일선 상회",
       "threshold_bearish": "강의일 대비 -20% 이상 하락",
-      "verified_at": "2026-12-12T20:37:20.839154"
+      "verified_at": "2026-12-12T22:44:00.205864"
     }
   ]
 }

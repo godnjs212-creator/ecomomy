@@ -31,7 +31,7 @@
       "predicted_direction": "침체경고",
       "threshold_bullish": "금리차 정상화 후 실업률 상승(+0.5%p 이상)",
       "threshold_bearish": "실업률 안정 + 확장 유지(연착륙)",
-      "verified_at": "2026-12-12T20:37:20.845078"
+      "verified_at": "2026-12-12T22:44:00.233312"
     },
     {
       "claim_id": "c3_2",
@@ -60,7 +60,7 @@
       "predicted_direction": "비선형변동",
       "threshold_bullish": "XLI 200일선 상회 및 경기 확장 지속",
       "threshold_bearish": "XLI 200일선 하회(실물 경기 둔화)",
-      "verified_at": "2026-12-12T20:37:20.845078"
+      "verified_at": "2026-12-12T22:44:00.234311"
     },
     {
       "claim_id": "c3_3",
@@ -90,7 +90,7 @@
       "predicted_direction": "위험주시",
       "threshold_bullish": "VIX > 25 또는 하이일드 스프레드 > 4.5%",
       "threshold_bearish": "VIX < 16 및 스프레드 < 3.2% (안정)",
-      "verified_at": "2026-12-12T20:37:20.845078"
+      "verified_at": "2026-12-12T22:44:00.235313"
     }
   ]
 }

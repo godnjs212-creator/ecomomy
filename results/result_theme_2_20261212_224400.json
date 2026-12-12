@@ -31,7 +31,7 @@
       "predicted_direction": "고금리지속",
       "threshold_bullish": "기준금리 >= 4.0% 유지",
       "threshold_bearish": "기준금리 < 3.0% 급격 인하",
-      "verified_at": "2026-12-12T20:37:20.841902"
+      "verified_at": "2026-12-12T22:44:00.217345"
     },
     {
       "claim_id": "c2_2",
@@ -59,7 +59,7 @@
       "predicted_direction": "원화약세",
       "threshold_bullish": "USD/KRW > 1,300원 (고환율 고착)",
       "threshold_bearish": "USD/KRW < 1,220원 (원화 강세 복귀)",
-      "verified_at": "2026-12-12T20:37:20.841902"
+      "verified_at": "2026-12-12T22:44:00.228037"
     },
     {
       "claim_id": "c2_3",
@@ -87,7 +87,7 @@
       "predicted_direction": "달러자산우위",
       "threshold_bullish": "SPY 수익률 > KOSPI 수익률",
       "threshold_bearish": "KOSPI 초과 수익 지속",
-      "verified_at": "2026-12-12T20:37:20.841902"
+      "verified_at": "2026-12-12T22:44:00.229292"
     }
   ]
 }

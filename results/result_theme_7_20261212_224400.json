@@ -34,7 +34,7 @@
       "predicted_direction": "취약성",
       "threshold_bullish": "KOSPI가 SPY 대비 부진 또는 반도체 조정 시 급락",
       "threshold_bearish": "KOSPI가 SPY를 크게 상회",
-      "verified_at": "2026-12-12T20:37:20.856984"
+      "verified_at": "2026-12-12T22:44:00.263499"
     },
     {
       "claim_id": "c7_2",
@@ -65,7 +65,7 @@
       "predicted_direction": "인플레재점화",
       "threshold_bullish": "M2 YoY > 5% 또는 연준 자산 재확대 전환 + 기대인플레 > 2.5%",
       "threshold_bearish": "QT(자산 축소) 지속 및 M2 증가 둔화",
-      "verified_at": "2026-12-12T20:37:20.856984"
+      "verified_at": "2026-12-12T22:44:00.266014"
     },
     {
       "claim_id": "c7_3",
@@ -82,7 +82,7 @@
       "score": 30,
       "timing_type": "priced_in",
       "timing_badge": "⏳ 선반영 후 조정",
-      "timing_note": "강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 하락(반증)했으나 (1년 누적 +28.0%), 절대 레벨 자체는 고가격대를 유지 중입니다. 이론 오류보다 진입 시점·차익실현 조정으로 해석할 여지가 있습니다.",
+      "timing_note": "강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 조정 구간이나 (1년 누적 +28.0%), 절대 가격대 자체는 고강세 레벨을 유지 중입니다. 이론 반증이 아닌 고점 선반영 후 조정으로 해석해야 합니다.",
       "superseded_by": null,
       "evidence": [
         "QQQ(나스닥100) 현재 640.57 (강의일(2026-10-30) 대비 -7.2% · 최근 3개월 -9.0% · 200일선 대비 -6.5%)",
@@ -94,7 +94,7 @@
       "predicted_direction": "조정후지속",
       "threshold_bullish": "주가 변동성 속에서도 SOXX·구리·전력 200일선 방어",
       "threshold_bearish": "인프라·원자재·반도체 동반 200일선 붕괴",
-      "verified_at": "2026-12-12T20:37:20.856984"
+      "verified_at": "2026-12-12T22:44:00.267015"
     },
     {
       "claim_id": "c7_4",
@@ -128,7 +128,7 @@
       "predicted_direction": "구조변화",
       "threshold_bullish": "물가(CPI > 3%) + 원자재/금리 부담 지속 → 재건축·공사비 압박 현실화",
       "threshold_bearish": "물가·금리·원자재 동반 급락으로 공사비 안정",
-      "verified_at": "2026-12-12T20:37:20.856984"
+      "verified_at": "2026-12-12T22:44:00.268014"
     },
     {
       "claim_id": "c7_5",
@@ -160,7 +160,7 @@
       "predicted_direction": "사이클분리",
       "threshold_bullish": "SOXX·KOSPI 200일선 하회 또는 MAGS/QQQ 대비 약세(사이클 선행 하락)",
       "threshold_bearish": "SOXX·KOSPI가 복리 플랫폼을 압도하며 200일선 강세 유지",
-      "verified_at": "2026-12-12T20:37:20.856984"
+      "verified_at": "2026-12-12T22:44:00.269443"
     }
   ]
 }
