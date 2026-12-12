@@ -5,8 +5,8 @@
     { "ticker": "AMZN", "name": "아마존", "size_tier": "mega", "group": "mega_core", "group_label": "🏢 초대형 기준점", "role_note": "레터 대표 사례 · AWS 클라우드+이커머스 (방어·비교 기준)" },
     { "ticker": "MSFT", "name": "마이크로소프트", "size_tier": "mega", "group": "mega_core", "group_label": "🏢 초대형 기준점", "role_note": "기업용 OS·Azure·AI 구독 독점 (방어·비교 기준)" },
     { "ticker": "GOOGL", "name": "알파벳(구글)", "size_tier": "mega", "group": "mega_core", "group_label": "🏢 초대형 기준점", "role_note": "검색·유튜브·클라우드·자체 TPU 수직계열화" },
-    { "ticker": "NVDA", "name": "엔비디아", "size_tier": "mega", "group": "mega_core", "group_label": "🏢 초대형 기준점", "role_note": "AI GPU 곡괭이 대표 (CAPEX 사이클 비교 기준)" },
-    { "ticker": "TSM", "name": "TSMC", "size_tier": "mega", "group": "mega_core", "group_label": "🏢 초대형 기준점", "role_note": "첨단 파운드리 글로벌 독점 (반도체 비교 기준)" },
+    { "ticker": "NVDA", "name": "엔비디아", "size_tier": "mega", "group": "mega_core", "group_label": "🏢 초대형 기준점", "is_cyclical": true, "role_note": "AI GPU 곡괭이 대표 (CAPEX 사이클 비교 기준)" },
+    { "ticker": "TSM", "name": "TSMC", "size_tier": "mega", "group": "mega_core", "group_label": "🏢 초대형 기준점", "is_cyclical": true, "role_note": "첨단 파운드리 글로벌 독점 (반도체 비교 기준)" },
 
     { "ticker": "AXON", "name": "액손 엔터프라이즈", "size_tier": "next_gen", "group": "next_ai_sw", "group_label": "🚀 차세대 AI·보안", "role_note": "경찰 바디캠·테이저·공공안전 AI 클라우드 사실상 독점" },
     { "ticker": "NET", "name": "클라우드플레어", "size_tier": "next_gen", "group": "next_ai_sw", "group_label": "🚀 차세대 AI·보안", "role_note": "글로벌 인터넷 엣지 네트워크·AI 추론 보안 인프라" },
@@ -15,15 +15,15 @@
     { "ticker": "DUOL", "name": "듀오링고", "size_tier": "next_gen", "group": "next_ai_sw", "group_label": "🚀 차세대 AI·보안", "role_note": "글로벌 AI 언어·교육 구독 앱 압도적 이용자 성장" },
     { "ticker": "APP", "name": "앱러빈", "size_tier": "next_gen", "group": "next_ai_sw", "group_label": "🚀 차세대 AI·보안", "role_note": "AI 광고 타게팅 엔진(AXON 2.0) 초고마진 현금창출" },
 
-    { "ticker": "VRT", "name": "버티브 홀딩스", "size_tier": "next_gen", "group": "next_infra", "group_label": "⚡ 차세대 전력·병목", "role_note": "AI 데이터센터 액체냉각·전력관리 핵심 과점 기업" },
+    { "ticker": "VRT", "name": "버티브 홀딩스", "size_tier": "next_gen", "group": "next_infra", "group_label": "⚡ 차세대 전력·병목", "is_cyclical": true, "role_note": "AI 데이터센터 액체냉각·전력관리 핵심 과점 기업" },
     { "ticker": "PWR", "name": "콴타 서비스", "size_tier": "next_gen", "group": "next_infra", "group_label": "⚡ 차세대 전력·병목", "role_note": "미국 전력망·송전선·신재생 인프라 시공 1위" },
     { "ticker": "BWXT", "name": "BWX 테크놀로지", "size_tier": "next_gen", "group": "next_infra", "group_label": "⚡ 차세대 전력·병목", "role_note": "미국 해군 원자로·소형원전(SMR) 핵심부품 독점 공급" },
-    { "ticker": "CCJ", "name": "카메코", "size_tier": "next_gen", "group": "next_infra", "group_label": "⚡ 차세대 전력·병목", "role_note": "서방권 최대 우라늄 생산·원전 연료 병목 수혜" },
-    { "ticker": "FCX", "name": "프리포트맥모란", "size_tier": "next_gen", "group": "next_infra", "group_label": "⚡ 차세대 전력·병목", "role_note": "세계 최대급 구리 광산·AI 전기화 실물 병목" },
+    { "ticker": "CCJ", "name": "카메코", "size_tier": "next_gen", "group": "next_infra", "group_label": "⚡ 차세대 전력·병목", "is_cyclical": true, "role_note": "서방권 최대 우라늄 생산·원전 연료 병목 수혜" },
+    { "ticker": "FCX", "name": "프리포트맥모란", "size_tier": "next_gen", "group": "next_infra", "group_label": "⚡ 차세대 전력·병목", "is_cyclical": true, "role_note": "세계 최대급 구리 광산·AI 전기화 실물 병목" },
 
     { "ticker": "MELI", "name": "메르카도리브레", "size_tier": "next_gen", "group": "next_moat", "group_label": "🛒 차세대 커머스·로봇", "role_note": "'남미의 아마존' — 이커머스+물류+핀테크(메르카도파고) 독점" },
     { "ticker": "SHOP", "name": "쇼피파이", "size_tier": "next_gen", "group": "next_moat", "group_label": "🛒 차세대 커머스·로봇", "role_note": "글로벌 독립 브랜드 이커머스 운영체제·결제 통행세" },
-    { "ticker": "NU", "name": "누홀딩스", "size_tier": "next_gen", "group": "next_moat", "group_label": "🛒 차세대 커머스·로봇", "role_note": "남미 1억+ 고객 디지털은행 폭발적 이용자·매출 성장" },
+    { "ticker": "NU", "name": "누홀딩스", "size_tier": "next_gen", "group": "next_moat", "group_label": "🛒 차세대 커머스·로봇", "sector_type": "financial", "role_note": "남미 1억+ 고객 디지털은행 폭발적 이용자·매출 성장" },
     { "ticker": "ISRG", "name": "인튜이티브 서지컬", "size_tier": "next_gen", "group": "next_moat", "group_label": "🛒 차세대 커머스·로봇", "role_note": "다빈치 수술로봇 글로벌 독점·소모품 반복 매출 복리" }
   ]
 }

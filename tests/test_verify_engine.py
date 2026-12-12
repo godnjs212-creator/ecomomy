@@ -14,6 +14,7 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 import amazon_screener
+import portfolio_backtest
 import verify_agent
 import youtube_tracker
 
@@ -297,6 +298,105 @@ class TestAmazonScreener(unittest.TestCase):
         })
         self.assertEqual(res["valuation_status"], "overvalued")
         self.assertIn("고평가 주의", res["valuation_badge"])
+
+    def test_ocf_aggressive_reinvestment_not_penalized_like_bankrupt(self):
+        """AMZN 유형: 본업 영업현금(OCF) 탄탄한데 CAPEX 투자로 FCF 음수일 때 공격적 재투자 보정"""
+        res = amazon_screener.score_company_fundamentals({
+            "revenue_growth_pct": 12.1,
+            "earnings_growth_pct": 5.0,
+            "gross_margin_pct": 51.4,
+            "operating_margin_pct": 13.1,
+            "roe_pct": 18.0,
+            "free_cashflow": -34_730_000_000,
+            "fcf_margin_pct": -4.4,
+            "operating_cashflow": 140_000_000_000,
+            "ocf_margin_pct": 21.0,
+            "cash_to_debt": 0.37,
+            "current_ratio": 1.1,
+            "drawdown_52w_pct": -12.0,
+        })
+        self.assertTrue(res["aggressive_reinvest"])
+        self.assertGreaterEqual(res["score_cash"], 18)
+        self.assertGreaterEqual(res["total_score"], 65)
+
+    def test_cycle_12_clock_warning_blocks_blind_top_pick(self):
+        """NVDA/VRT 유형: CAPEX 사이클주가 초호실적+저PER인데 -40% 급락 시 사이클 12시 경고 및 cycle_watch 분류"""
+        res = amazon_screener.score_company_fundamentals({
+            "revenue_growth_pct": 90.0,
+            "earnings_growth_pct": 95.0,
+            "gross_margin_pct": 74.0,
+            "operating_margin_pct": 60.0,
+            "roe_pct": 50.0,
+            "free_cashflow": 50_000_000_000,
+            "fcf_margin_pct": 27.0,
+            "cash_to_debt": 2.5,
+            "current_ratio": 3.0,
+            "drawdown_52w_pct": -45.0,
+            "forward_pe": 8.0,
+        }, is_cyclical=True, macro_mode="go")
+        self.assertTrue(res["cycle_peak_warning"])
+        self.assertEqual(res["tier"], "cycle_watch")
+
+    def test_earnings_collapse_disqualifies_top_pick(self):
+        """DUOL 유형: 이익이 -90% 급감한 기업은 현금이 많아도 1순위에서 자동 제외"""
+        res = amazon_screener.score_company_fundamentals({
+            "revenue_growth_pct": 14.0,
+            "earnings_growth_pct": -90.9,
+            "gross_margin_pct": 72.8,
+            "operating_margin_pct": 12.7,
+            "roe_pct": 10.0,
+            "free_cashflow": 310_000_000,
+            "fcf_margin_pct": 26.5,
+            "cash_to_debt": 16.0,
+            "current_ratio": 2.5,
+            "drawdown_52w_pct": -18.0,
+            "forward_pe": 21.0,
+        }, macro_mode="go")
+        self.assertTrue(res["earnings_collapse"])
+        self.assertEqual(res["tier"], "selective")
+
+    def test_macro_gate_wait_mode_changes_top_pick_label(self):
+        """미 10년 금리 4.88%('그날' 전)일 때 거시 신호등은 wait 모드 + 1순위 라벨은 대기 워치리스트"""
+        gate = amazon_screener.evaluate_macro_gate({"US10Y": {"current": 4.88}, "VIX": {"current": 23.0}})
+        self.assertEqual(gate["mode"], "wait")
+        res = amazon_screener.score_company_fundamentals({
+            "revenue_growth_pct": 25.0,
+            "earnings_growth_pct": 25.0,
+            "gross_margin_pct": 70.0,
+            "operating_margin_pct": 30.0,
+            "roe_pct": 25.0,
+            "free_cashflow": 10_000_000_000,
+            "fcf_margin_pct": 25.0,
+            "cash_to_debt": 1.5,
+            "current_ratio": 2.0,
+            "drawdown_52w_pct": -22.0,
+            "forward_pe": 20.0,
+        }, macro_mode=gate["mode"])
+        self.assertIn("워치리스트", res["verdict"])
+
+
+class TestPortfolioBacktest(unittest.TestCase):
+    """실제 포트폴리오 백테스트 수익률·MDD 계산 정합성 테스트"""
+
+    def test_backtest_mdd_and_return_calculation(self):
+        dates = ["2026-01-09", "2026-04-01", "2026-07-01", "2026-10-01"]
+        prices = {
+            "SGOV": [100.0, 101.0, 102.0, 103.0],
+            "GOLD": [100.0, 110.0, 105.0, 108.0],
+            "QQQ": [100.0, 110.0, 88.0, 99.0],
+            "XLU": [100.0, 105.0, 100.0, 106.0],
+            "SPY": [100.0, 110.0, 88.0, 100.0],   # 피크 110 -> 88 = MDD -20%
+            "KOSPI": [100.0, 120.0, 84.0, 96.0],  # 피크 120 -> 84 = MDD -30%
+            "USD_KRW": [1300.0, 1300.0, 1300.0, 1300.0],
+        }
+        bt = portfolio_backtest.compute_backtest_from_prices(dates, prices)
+        self.assertNotIn("error", bt)
+        by_id = {s["id"]: s for s in bt["strategies"]}
+        self.assertAlmostEqual(by_id["spy_krw"]["mdd_pct"], -20.0, places=1)
+        self.assertAlmostEqual(by_id["kospi"]["mdd_pct"], -30.0, places=1)
+        # 바벨 전략은 SPY(-20%)·KOSPI(-30%)보다 MDD가 현저히 작아야 함
+        self.assertGreater(by_id["babel_balanced"]["mdd_pct"], by_id["spy_krw"]["mdd_pct"])
+        self.assertGreater(by_id["babel_conservative"]["mdd_pct"], by_id["babel_balanced"]["mdd_pct"])
 
     def test_weak_fundamentals_flagged_caution(self):
         """역성장+적자FCF+낮은마진+과다부채 기업은 주의(caution) 등급"""

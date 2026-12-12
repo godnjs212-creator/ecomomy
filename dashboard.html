@@ -802,7 +802,7 @@
     </div>
     <div class="nav-item" onclick="showHistory(this)">
       <span class="nav-icon">📅</span>
-      <span>검증 히스토리</span>
+      <span>히스토리 · 백테스트</span>
       <span class="nav-badge" id="historyCountBadge">-</span>
     </div>
     <div class="nav-item" onclick="showMarket(this)">
@@ -935,18 +935,20 @@ function renderDataHealthBanner(data) {
     banner.style.display = 'none';
     return;
   }
+  const rg = data && data.rules_governance;
+  const freezeTxt = rg ? ` · 🔒 규칙 ${rg.version} 동결(~${rg.frozen_until})` : '';
   banner.style.display = 'flex';
   if (!dh.is_healthy) {
     banner.className = 'data-health-banner data-health-warn';
     banner.innerHTML = `
       <div><strong>🚨 데이터 건전성 경고:</strong> ${escHtml(dh.warning_message || '일부 지표가 실시간 수집되지 않았습니다.')}</div>
-      <div style="font-size:12px;">시장 ${dh.ok_yf ?? '-'}/${dh.total_yf ?? '-'} · FRED ${dh.ok_fred ?? '-'}/${dh.total_fred ?? '-'} (폴백 포함 점수 주의)</div>
+      <div style="font-size:12px;">시장 ${dh.ok_yf ?? '-'}/${dh.total_yf ?? '-'} · FRED ${dh.ok_fred ?? '-'}/${dh.total_fred ?? '-'}${escHtml(freezeTxt)}</div>
     `;
   } else {
     banner.className = 'data-health-banner data-health-ok';
     banner.innerHTML = `
       <div>🟢 <strong>실시간 데이터 정상:</strong> 시장 지표 ${dh.ok_yf}/${dh.total_yf} · FRED 거시지표 ${dh.ok_fred}/${dh.total_fred} 실시간 반영 (폴백 0건)</div>
-      <div>최소 숙성 기준: 작성 후 ${data.maturity_min_days || 14}일 경과 시 성숙 신뢰도 편입</div>
+      <div>숙성 기준 ${data.maturity_min_days || 14}일${escHtml(freezeTxt)}</div>
     `;
   }
 }
@@ -1146,6 +1148,8 @@ const DEFAULT_REALTY = {
   debt_variable: 0,       // 변동금리 대출 잔액 (만원)
   debt_var_rate: 4.5,     // 변동금리 대출 평균 금리 (%)
   debt_fixed: 0,          // 고정금리 대출 잔액 (만원)
+  monthly_saving: 0,      // 매월 신규 저축·투자 여력 (만원)
+  years_to_retire: 15,    // 은퇴·인출까지 남은 기간 (년)
 };
 
 function loadUserRealty() {
@@ -1918,6 +1922,14 @@ function buildParkJongHoonCritique(acc, holdings, totals, prof, prop, gaps) {
   } else if (isNoRealty) {
     strengths.push(`무주택(월세) 기준 반영 — 향후 주거·전세 자금 마련을 고려해 원화 목표 한도를 표준 대비 +5%p 여유(${goalKrw}%) 있게 평가했습니다.`);
   }
+  const mSave = userRealty.monthly_saving || 0;
+  const yRetire = userRealty.years_to_retire != null ? userRealty.years_to_retire : 15;
+  if (mSave > 0) {
+    strengths.push(`매월 원화 신규 저축 여력 ${fmtManwon(mSave)} (연 ${fmtManwon(mSave * 12)}) — 기존 종목을 급히 팔아 양도세(22%)를 내기보다 매달 신규 적립금으로 부족한 달러 단기채·AI 돛 버킷을 채우는 '현금흐름 리밸런싱'이 유리합니다.`);
+  }
+  if (yRetire <= 5) {
+    warnings.push(`[은퇴·인출 임박 (${yRetire}년)] 인출 시기가 5년 이내이므로 공격형(40:60)보다 안정형(70:30)·균형형(60:40) 중심으로 '닻(달러 단기채+금)' 방어선을 우선 확보하세요.`);
+  }
 
   // 소장님 시각과 다른 투자 종목 진단
   const divergedList = list.filter(h => (ASSET_STYLES[h.style] || ASSET_STYLES.other).align === 'diverge');
@@ -2438,6 +2450,20 @@ function showAllocation(navEl) {
               <span>만원</span>
             </div>
           </div>
+          <div class="acct-row">
+            <span>월 저축·투자 여력</span>
+            <div class="acct-input-wrap">
+              <input type="number" class="acct-input" min="0" step="50" value="${userRealty.monthly_saving || 0}" oninput="onRealtyInput('monthly_saving', this.value)" />
+              <span>만원/월</span>
+            </div>
+          </div>
+          <div class="acct-row">
+            <span>은퇴까지 남은 기간</span>
+            <div class="acct-input-wrap">
+              <input type="number" class="acct-input" min="0" max="50" step="1" value="${userRealty.years_to_retire != null ? userRealty.years_to_retire : 15}" oninput="onRealtyInput('years_to_retire', this.value)" />
+              <span>년</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2563,6 +2589,7 @@ function showScreener(navEl) {
     if (screenerGroupFilter === 'next_gen') return c.size_tier === 'next_gen';
     if (screenerGroupFilter === 'mega') return c.size_tier === 'mega';
     if (screenerGroupFilter === 'no_overvalued') return c.valuation_status !== 'overvalued';
+    if (screenerGroupFilter === 'no_cycle12') return !c.cycle_peak_warning;
     if (screenerGroupFilter === 'all') return true;
     return c.group === screenerGroupFilter;
   });
@@ -2571,7 +2598,6 @@ function showScreener(navEl) {
     const ma = a.metrics || {}, mb = b.metrics || {};
     if (screenerSortBy === 'score') return (b.total_score || 0) - (a.total_score || 0);
     if (screenerSortBy === 'discount') {
-      // 우량주 중 낙폭이 큰 순 (점수 70+ 우선, 그 다음 52주 낙폭 깊은 순)
       const qa = (a.total_score || 0) >= 70 ? 0 : 1;
       const qb = (b.total_score || 0) >= 70 ? 0 : 1;
       if (qa !== qb) return qa - qb;
@@ -2580,8 +2606,7 @@ function showScreener(navEl) {
     if (screenerSortBy === 'growth') return (mb.revenue_growth_pct ?? -999) - (ma.revenue_growth_pct ?? -999);
     if (screenerSortBy === 'moat') return (mb.gross_margin_pct ?? -999) - (ma.gross_margin_pct ?? -999);
     if (screenerSortBy === 'cash') return (b.score_cash || 0) - (a.score_cash || 0);
-    // default: tier 우선 -> 총점 내림차순
-    const ord = { top_pick: 0, core_watch: 1, selective: 2, caution: 3 };
+    const ord = { top_pick: 0, core_watch: 1, cycle_watch: 2, selective: 3, caution: 4 };
     const oa = ord[a.tier] ?? 9, ob = ord[b.tier] ?? 9;
     return oa !== ob ? oa - ob : (b.total_score || 0) - (a.total_score || 0);
   });
@@ -2590,17 +2615,33 @@ function showScreener(navEl) {
   const fmtPlainPct = (v) => v != null ? `${v}%` : '--';
   const fmtB = (v) => v != null ? `$${v.toLocaleString('ko-KR')}B` : '--';
 
+  const mg = sc.macro_gate;
+  const macroGateHtml = mg ? `
+    <div class="counter-thesis-box" style="border-left-color:${mg.color || '#d29922'};border-color:${mg.mode === 'go' ? 'rgba(63,185,80,0.45)' : mg.mode === 'wait' ? 'rgba(248,81,73,0.5)' : 'rgba(210,153,34,0.45)'};background:${mg.mode === 'go' ? 'rgba(63,185,80,0.08)' : mg.mode === 'wait' ? 'rgba(248,81,73,0.1)' : 'rgba(210,153,34,0.08)'};">
+      <div style="font-size:15px;font-weight:800;color:${mg.color || '#e6edf3'};">🚦 거시경제 진입 신호등 연동: ${escHtml(mg.signal || '')}</div>
+      <div style="font-size:12.5px;color:var(--text);margin-top:6px;line-height:1.55;">${escHtml(mg.message || '')}</div>
+    </div>
+  ` : '';
+
   const cards = filtered.map(c => {
     const m = c.metrics || {};
     const score = c.total_score || 0;
     const sColor = score >= 75 ? '#3fb950' : score >= 55 ? '#d29922' : '#f85149';
     const ddColor = (m.drawdown_52w_pct != null && m.drawdown_52w_pct <= -15) ? '#ffa657' : 'var(--text2)';
     const maColor = (m.vs_ma200_pct != null && m.vs_ma200_pct < 0) ? '#f85149' : '#3fb950';
-    const badgeCls = c.tier === 'top_pick' ? 'verdict-confirmed' : c.tier === 'core_watch' ? 'align-match' : c.tier === 'selective' ? 'verdict-partial' : 'verdict-refuted';
+    const badgeCls = c.tier === 'top_pick' ? 'verdict-confirmed' : c.tier === 'core_watch' ? 'align-match' : c.tier === 'cycle_watch' ? 'verdict-warning' : c.tier === 'selective' ? 'verdict-partial' : 'verdict-refuted';
     const valCls = c.valuation_status === 'overvalued' ? 'timing-trend_miss' : c.valuation_status === 'elevated' ? 'timing-priced_in' : c.valuation_status === 'reasonable' ? 'align-match' : 'timing-aged';
     const valBadgeHtml = c.valuation_badge
       ? `<span class="timing-pill ${valCls}">${escHtml(c.valuation_badge)}</span>`
       : '';
+    const flagBadgesHtml = (c.risk_flags || []).map(fl => {
+      const fCls = fl.type === 'cycle_12' || fl.type === 'earnings_drop' ? 'timing-trend_miss'
+        : fl.type === 'reinvest_capex' ? 'timing-phase_shift' : 'timing-aged';
+      return `<span class="timing-pill ${fCls}">${escHtml(fl.badge)}</span>`;
+    }).join('');
+    const flagNotesHtml = (c.risk_flags || []).map(fl =>
+      `<div style="font-size:11.5px;color:#ffa657;margin-top:4px;">• <strong>${escHtml(fl.badge)}:</strong> ${escHtml(fl.note)}</div>`
+    ).join('');
     const mcapTxt = m.market_cap_b != null
       ? (m.market_cap_b >= 1000 ? `$${(m.market_cap_b / 1000).toFixed(2)}T` : `$${m.market_cap_b.toFixed(0)}B`)
       : '--';
@@ -2615,6 +2656,7 @@ function showScreener(navEl) {
               <span class="meta-pill">${escHtml(c.group_label || '')}</span>
               <span class="meta-pill">시총 ${mcapTxt}</span>
               ${valBadgeHtml}
+              ${flagBadgesHtml}
             </div>
             <div style="font-size:12px;color:var(--text2);margin-top:4px;">${escHtml(c.role_note || '')}</div>
           </div>
@@ -2651,14 +2693,17 @@ function showScreener(navEl) {
 
         <div class="screener-metrics">
           <div>매출성장 <strong>${fmtPct(m.revenue_growth_pct)}</strong></div>
-          <div>매출총이익 <strong>${fmtPlainPct(m.gross_margin_pct)}</strong></div>
-          <div>영업이익률 <strong>${fmtPlainPct(m.operating_margin_pct)}</strong></div>
-          <div>FCF <strong>${fmtB(m.free_cashflow_b)}</strong></div>
+          <div>이익성장 <strong>${fmtPct(m.earnings_growth_pct)}</strong></div>
+          <div>매출총이익 <strong>${c.sector_type === 'financial' ? '금융별도' : fmtPlainPct(m.gross_margin_pct)}</strong></div>
+          <div>OCF(영업현금) <strong>${fmtB(m.operating_cashflow_b)}</strong></div>
+          <div>FCF(잉여현금) <strong>${fmtB(m.free_cashflow_b)}</strong></div>
           <div>현금/부채 <strong>${m.cash_to_debt != null ? m.cash_to_debt + 'x' : '--'}</strong></div>
-          <div>ROE <strong>${fmtPlainPct(m.roe_pct)}</strong></div>
         </div>
 
-        <div class="timing-note-box" style="margin-top:0;">💡 ${escHtml(c.action_note || '')}</div>
+        <div class="timing-note-box" style="margin-top:0;">
+          💡 ${escHtml(c.action_note || '')}
+          ${flagNotesHtml}
+        </div>
       </div>
     `;
   }).join('');
@@ -2666,6 +2711,7 @@ function showScreener(navEl) {
   content.innerHTML = `
     <div class="content-title">🔎 폭락장 승자 기업 발굴 (아마존 3대 점검 기준)</div>
     <div class="content-desc">${escHtml(sc.criteria_summary || '')} · 기준시각 ${escHtml(sc.generated_at || '')}</div>
+    ${macroGateHtml}
 
     <div class="horizon-grid">
       <div class="horizon-card">
@@ -2674,14 +2720,14 @@ function showScreener(navEl) {
         <div class="horizon-sub">AI·보안 · 전력·병목 · 커머스·로봇 신흥 독점주</div>
       </div>
       <div class="horizon-card" style="border-color:rgba(63,185,80,0.45);">
-        <div class="horizon-title">🏆 전체 폭락장 1순위 후보</div>
+        <div class="horizon-title">${mg && mg.mode === 'wait' ? "📋 '그날' 대기 1순위" : "🏆 폭락장 1순위 후보"}</div>
         <div class="horizon-score" style="color:#3fb950;">${sc.top_pick_count ?? 0}개 <span style="font-size:13px;color:var(--text2);">/ ${sc.total_count ?? allList.length}개</span></div>
-        <div class="horizon-sub">3대 기준 75점+ &amp; 고점대비 -15%↓ 또는 200일선 -5%↓</div>
+        <div class="horizon-sub">사이클12시·이익급감 제외 순수 우량 조정 후보</div>
       </div>
       <div class="horizon-card" style="border-color:rgba(248,81,73,0.4);">
-        <div class="horizon-title">🔥 고평가 경고 (선행 PER 50x↑)</div>
-        <div class="horizon-score" style="color:#ffa198;">${sc.overvalued_count ?? 0}개</div>
-        <div class="horizon-sub">재무가 좋아도 밸류 과열 시 추격 매수 주의</div>
+        <div class="horizon-title">⚠️ 리스크 경보 감지</div>
+        <div class="horizon-score" style="color:#ffa198;">고평가 ${sc.overvalued_count ?? 0} · 12시 ${sc.cycle12_count ?? 0}</div>
+        <div class="horizon-sub">PER 50x↑ 과열 또는 CAPEX 사이클 피크 의심</div>
       </div>
       <div class="horizon-card">
         <div class="horizon-title">📉 평균 52주 고점대비 낙폭</div>
@@ -2695,8 +2741,9 @@ function showScreener(navEl) {
         <button class="filter-chip ${screenerGroupFilter === 'all' ? 'active' : ''}" onclick="setScreenerFilter('all')">전체 (${allList.length})</button>
         <button class="filter-chip ${screenerGroupFilter === 'next_gen' ? 'active' : ''}" onclick="setScreenerFilter('next_gen')">🚀 차세대 중형만 (${sc.next_gen_count ?? 15})</button>
         <button class="filter-chip ${screenerGroupFilter === 'mega' ? 'active' : ''}" onclick="setScreenerFilter('mega')">🏢 초대형 비교 (${sc.mega_count ?? 5})</button>
-        <button class="filter-chip ${screenerGroupFilter === 'top_pick' ? 'active' : ''}" onclick="setScreenerFilter('top_pick')">🏆 폭락장 1순위 (${sc.top_pick_count ?? 0})</button>
-        <button class="filter-chip ${screenerGroupFilter === 'no_overvalued' ? 'active' : ''}" onclick="setScreenerFilter('no_overvalued')">🟢 고평가 제외 (PER&lt;50)</button>
+        <button class="filter-chip ${screenerGroupFilter === 'top_pick' ? 'active' : ''}" onclick="setScreenerFilter('top_pick')">📋 1순위 워치 (${sc.top_pick_count ?? 0})</button>
+        <button class="filter-chip ${screenerGroupFilter === 'no_overvalued' ? 'active' : ''}" onclick="setScreenerFilter('no_overvalued')">🟢 고평가 제외</button>
+        <button class="filter-chip ${screenerGroupFilter === 'no_cycle12' ? 'active' : ''}" onclick="setScreenerFilter('no_cycle12')">⏰ 사이클12시 제외</button>
         <button class="filter-chip ${screenerGroupFilter === 'next_ai_sw' ? 'active' : ''}" onclick="setScreenerFilter('next_ai_sw')">AI·보안</button>
         <button class="filter-chip ${screenerGroupFilter === 'next_infra' ? 'active' : ''}" onclick="setScreenerFilter('next_infra')">전력·병목</button>
         <button class="filter-chip ${screenerGroupFilter === 'next_moat' ? 'active' : ''}" onclick="setScreenerFilter('next_moat')">커머스·로봇</button>
@@ -3034,22 +3081,117 @@ function showMarket(navEl) {
 // ═══════════════════════════════════════════
 // 4. 검증 히스토리 (SVG 추이 차트 + 이력 테이블)
 // ═══════════════════════════════════════════
+function renderBacktestSvg(bt) {
+  if (!bt || !bt.strategies || !bt.dates || bt.dates.length < 2) return '';
+  const w = 820, h = 240, padL = 48, padR = 24, padT = 18, padB = 34;
+  const innerW = w - padL - padR;
+  const innerH = h - padT - padB;
+  const allVals = bt.strategies.flatMap(s => s.series || []);
+  const minV = Math.floor(Math.min(...allVals, 95) / 5) * 5;
+  const maxV = Math.ceil(Math.max(...allVals, 105) / 5) * 5;
+  const span = Math.max(10, maxV - minV);
+  const n = bt.dates.length;
+
+  const yOf = (v) => padT + (1 - (v - minV) / span) * innerH;
+  const xOf = (i) => padL + (i / (n - 1)) * innerW;
+
+  const ticks = 4;
+  let grid = '';
+  for (let t = 0; t <= ticks; t++) {
+    const v = Math.round(minV + (span * t) / ticks);
+    const gy = yOf(v);
+    grid += `<line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="${v === 100 ? '#58a6ff55' : '#30363d'}" stroke-dasharray="${v === 100 ? '4,2' : '3,3'}" />
+             <text x="${padL - 8}" y="${gy + 4}" fill="#8b949e" font-size="11" text-anchor="end">${v}</text>`;
+  }
+
+  const labelStep = Math.max(1, Math.floor(n / 6));
+  let xLabels = '';
+  for (let i = 0; i < n; i += labelStep) {
+    xLabels += `<text x="${xOf(i)}" y="${h - 10}" fill="#8b949e" font-size="10" text-anchor="middle">${escHtml(bt.dates[i].slice(2, 10))}</text>`;
+  }
+  if ((n - 1) % labelStep !== 0) {
+    xLabels += `<text x="${xOf(n - 1)}" y="${h - 10}" fill="#8b949e" font-size="10" text-anchor="middle">${escHtml(bt.dates[n - 1].slice(2, 10))}</text>`;
+  }
+
+  const lines = bt.strategies.map(s => {
+    const pts = (s.series || []).map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+    const sw = s.id.startsWith('babel') ? 2.8 : 1.9;
+    return `<polyline fill="none" stroke="${s.color}" stroke-width="${sw}" points="${pts}" />`;
+  }).join('');
+
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:880px;height:auto;display:block;">${grid}${xLabels}${lines}</svg>`;
+}
+
+function renderBacktestSection() {
+  const bt = globalData && globalData.portfolio_backtest;
+  if (!bt || bt.error || !bt.strategies) return '';
+
+  const legend = bt.strategies.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text);">
+       <span style="width:12px;height:3px;background:${s.color};display:inline-block;border-radius:2px;"></span>
+       ${escHtml(s.name)}
+     </span>`
+  ).join('');
+
+  const rows = bt.strategies.map(s => {
+    const rCls = s.total_return_pct >= 0 ? 'positive' : 'negative';
+    return `
+      <tr>
+        <td><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${s.color};margin-right:6px;"></span><strong>${escHtml(s.name)}</strong><div style="font-size:11px;color:var(--text2);">${escHtml(s.desc || '')}</div></td>
+        <td class="${rCls}"><strong>${s.total_return_pct >= 0 ? '+' : ''}${s.total_return_pct}%</strong></td>
+        <td style="color:${s.mdd_pct <= -15 ? '#f85149' : s.mdd_pct <= -8 ? '#d29922' : '#3fb950'};"><strong>${s.mdd_pct}%</strong></td>
+        <td>${s.ann_vol_pct}%</td>
+        <td><strong>${fmtManwon(s.final_manwon)}</strong></td>
+      </tr>
+    `;
+  }).join('');
+
+  return `
+    <div class="chart-box" style="margin-bottom:20px;border-color:rgba(88,166,255,0.4);">
+      <div class="chart-title">📊 실제 포트폴리오 백테스트 (${escHtml(bt.start_date)} ~ ${escHtml(bt.end_date)} · ${escHtml(bt.currency_basis)})</div>
+      <div style="font-size:12.5px;color:var(--text);background:rgba(88,166,255,0.08);border-left:3px solid var(--accent);padding:10px 14px;border-radius:8px;margin-bottom:12px;line-height:1.55;">
+        💡 ${escHtml(bt.summary_note || '')}
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;">${legend}</div>
+      ${renderBacktestSvg(bt)}
+      <div class="history-table-wrap" style="margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>포트폴리오 전략 (초기 1억원 · 원화 환산)</th>
+              <th>실제 누적수익률</th>
+              <th>최대낙폭 (MDD)</th>
+              <th>연환산 변동성</th>
+              <th>1억 투자 시 현재액</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 function showHistory(navEl) {
   currentView = 'history';
   setActiveNav(navEl);
   const content = document.getElementById('mainContent');
 
+  const btHtml = renderBacktestSection();
+
   if (!historyData || !historyData.length) {
     content.innerHTML = `
-      <div class="content-title">📅 검증 히스토리</div>
+      <div class="content-title">📅 검증 히스토리 · 실제 전략 백테스트</div>
+      ${btHtml}
       <div class="empty-state"><h3>누적된 히스토리가 없습니다</h3><p>검증을 여러 번 실행하면 시간 경과에 따른 점수 변화가 그래프로 표시됩니다.</p></div>
     `;
     return;
   }
 
   let html = `
-    <div class="content-title">📅 검증 히스토리 (${historyData.length}회 누적)</div>
-    <div class="content-desc">시간이 흐르면서 강의 핵심 논리의 평균 신뢰도 점수가 어떻게 변하는지 추적합니다</div>
+    <div class="content-title">📅 검증 히스토리 · 실제 전략 백테스트 (${historyData.length}회 누적)</div>
+    <div class="content-desc">강의 바벨 전략의 실제 원화 수익률·최대낙폭(MDD) 검증과 시점별 평균 신뢰도 추이</div>
+    ${btHtml}
     <div class="chart-box">
       <div class="chart-title">📈 실행 시점별 평균 신뢰도 점수 추이 (0~100점)</div>
       ${renderHistorySvg(historyData)}

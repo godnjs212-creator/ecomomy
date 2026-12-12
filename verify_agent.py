@@ -320,6 +320,9 @@ def get_krx_gold_kimchi_premium(snapshot: dict) -> dict:
 # ─────────────────────────────────────────
 
 MATURITY_MIN_DAYS = 14
+RULES_FROZEN_VERSION = "v2.3"
+RULES_FROZEN_SINCE = "2026-12-12"
+RULES_FROZEN_UNTIL = "2027-03-12"
 
 
 def _days_elapsed(date_str: str, ref_date: datetime.date = None):
@@ -2092,10 +2095,16 @@ def run_verification(theme_filter: int = None):
     youtube_claims = youtube_tracker.evaluate_youtube_videos(snapshot) if youtube_tracker else []
     try:
         import amazon_screener
-        screener_data = amazon_screener.run_screener()
+        screener_data = amazon_screener.run_screener(macro_snapshot=snapshot)
     except Exception as e:
         print(f"  ⚠️ 아마존 3기준 기업 발굴 스크리닝 생략: {e}")
         screener_data = None
+    try:
+        import portfolio_backtest
+        backtest_data = portfolio_backtest.run_backtest()
+    except Exception as e:
+        print(f"  ⚠️ 포트폴리오 백테스트 생략: {e}")
+        backtest_data = None
     data_health = build_data_health(snapshot)
     horizon_breakdown = build_horizon_breakdown(all_results)
 
@@ -2143,6 +2152,12 @@ def run_verification(theme_filter: int = None):
         "mature_average_score": mature_avg,
         "raw_average_score": raw_avg,
         "maturity_min_days": MATURITY_MIN_DAYS,
+        "rules_governance": {
+            "version": RULES_FROZEN_VERSION,
+            "frozen_since": RULES_FROZEN_SINCE,
+            "frozen_until": RULES_FROZEN_UNTIL,
+            "policy": "사후 과적합(Data Snooping) 방지를 위해 32개 주장 채점 규칙을 1개 분기(3개월) 동결 유지",
+        },
         "data_health": data_health,
         "horizon_breakdown": horizon_breakdown,
         "market_snapshot": snapshot,
@@ -2150,6 +2165,7 @@ def run_verification(theme_filter: int = None):
         "allocation_proposal": allocation_proposal,
         "youtube_claims": youtube_claims,
         "amazon_screener": screener_data,
+        "portfolio_backtest": backtest_data,
         "results": all_results,
     }
 
