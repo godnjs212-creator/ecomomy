@@ -31,7 +31,7 @@
       "predicted_direction": "상승지속",
       "threshold_bullish": "CPI YoY > 3.0% 또는 기대인플레 > 2.5%",
       "threshold_bearish": "CPI YoY < 2.0% 안착",
-      "verified_at": "2026-12-12T20:44:55.962574"
+      "verified_at": "2026-12-12T23:05:48.678253"
     },
     {
       "claim_id": "c1_2",
@@ -60,7 +60,7 @@
       "predicted_direction": "달러약세",
       "threshold_bullish": "DXY < 100 (달러 약세 확인)",
       "threshold_bearish": "DXY > 108 (달러 독주 재확인)",
-      "verified_at": "2026-12-12T20:44:55.962574"
+      "verified_at": "2026-12-12T23:05:48.678253"
     },
     {
       "claim_id": "c1_3",
@@ -88,7 +88,7 @@
       "predicted_direction": "상승",
       "threshold_bullish": "금 > $2,500/oz 및 강의일 대비 상승",
       "threshold_bearish": "금 < $2,000/oz 또는 고점 대비 추세 붕괴",
-      "verified_at": "2026-12-12T20:44:55.962574"
+      "verified_at": "2026-12-12T23:05:48.679254"
     },
     {
       "claim_id": "c1_4",
@@ -99,22 +99,22 @@
       "is_maturing": false,
       "horizon": "중장기(2026~2028)",
       "horizon_bucket": "long",
-      "baseline_change_pct": -43.33,
+      "baseline_change_pct": -43.08,
       "verdict": "❌ 반증됨",
       "raw_verdict": "❌ 반증됨",
       "score": 30,
       "timing_type": "trend_miss",
       "timing_badge": "📉 추세 자체 엇갈림",
-      "timing_note": "강의일 이후뿐 아니라 중기 추세 (BTC 1년 -30.9%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
+      "timing_note": "강의일 이후뿐 아니라 중기 추세 (BTC 1년 -30.6%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
       "superseded_by": null,
       "evidence": [
-        "비트코인(BTC-USD) 현재 47,677.54 (강의일(2026-01-30) 대비 -43.3% · 최근 3개월 -43.0% · 200일선 대비 -31.7%)"
+        "비트코인(BTC-USD) 현재 47,887.2 (강의일(2026-01-30) 대비 -43.1% · 최근 3개월 -42.8% · 200일선 대비 -31.4%)"
       ],
       "notes": [],
       "predicted_direction": "성장",
       "threshold_bullish": "BTC 강의일 대비 상승 및 200일선 상회",
       "threshold_bearish": "강의일 대비 -20% 이상 하락",
-      "verified_at": "2026-12-12T20:44:55.962574"
+      "verified_at": "2026-12-12T23:05:48.679254"
     }
   ]
 }

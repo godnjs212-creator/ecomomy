@@ -29,7 +29,7 @@
       "predicted_direction": "공급불안",
       "threshold_bullish": "REMX·LIT 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "공급 과잉으로 동반 하락",
-      "verified_at": "2026-12-12T20:44:55.977150"
+      "verified_at": "2026-12-12T23:05:48.682255"
     },
     {
       "claim_id": "c6_2",
@@ -58,7 +58,7 @@
       "predicted_direction": "상승",
       "threshold_bullish": "구리 > $10,000/t",
       "threshold_bearish": "구리 < $8,000/t",
-      "verified_at": "2026-12-12T20:44:55.977150"
+      "verified_at": "2026-12-12T23:05:48.682255"
     },
     {
       "claim_id": "c6_3",
@@ -84,7 +84,7 @@
       "predicted_direction": "상승",
       "threshold_bullish": "URA 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "URA 지속 하락 및 추세 이탈",
-      "verified_at": "2026-12-12T20:44:55.977150"
+      "verified_at": "2026-12-12T23:05:48.682255"
     },
     {
       "claim_id": "c6_4",
@@ -114,7 +114,7 @@
       "predicted_direction": "상승",
       "threshold_bullish": "은 > $35/oz 및 금은비 하락 추세",
       "threshold_bearish": "은 < $22/oz",
-      "verified_at": "2026-12-12T20:44:55.977150"
+      "verified_at": "2026-12-12T23:05:48.682255"
     },
     {
       "claim_id": "c6_5",
@@ -144,7 +144,7 @@
       "predicted_direction": "상승",
       "threshold_bullish": "WTI > $75 또는 천연가스/전력 상승",
       "threshold_bearish": "WTI < $60 및 에너지 전반 디플레",
-      "verified_at": "2026-12-12T20:44:55.977150"
+      "verified_at": "2026-12-12T23:05:48.682255"
     }
   ]
 }

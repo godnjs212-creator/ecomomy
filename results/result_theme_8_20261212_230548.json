@@ -32,7 +32,7 @@
       "predicted_direction": "변동성경계",
       "threshold_bullish": "KOSPI 6,300 미만 박스권/재하락 또는 200일선 하회(데드캣 경계 유효)",
       "threshold_bearish": "KOSPI 6,800+ 돌파 및 200일선 안착(추세 전환 확인)",
-      "verified_at": "2026-12-12T20:44:55.984431"
+      "verified_at": "2026-12-12T23:05:48.684231"
     },
     {
       "claim_id": "c8_2",
@@ -65,7 +65,7 @@
       "predicted_direction": "플랫폼이동",
       "threshold_bullish": "MAGS/QQQ가 NVDA/SOXX 대비 초과 성과(이익 이동 현실화)",
       "threshold_bearish": "NVDA/SOXX(곡괭이)의 압도적 재독주 지속",
-      "verified_at": "2026-12-12T20:44:55.984431"
+      "verified_at": "2026-12-12T23:05:48.684231"
     },
     {
       "claim_id": "c8_3",
@@ -96,7 +96,7 @@
       "predicted_direction": "금리하락대기",
       "threshold_bullish": "고금리 지속(^TNX > 4.3%) → 아직 실탄(단기채) 지키며 기회 대기 구간",
       "threshold_bearish": "금리 하락(^TNX < 4.0%) + QQQ 200일선 돌파 → '그날' 매수 신호 점등",
-      "verified_at": "2026-12-12T20:44:55.984431"
+      "verified_at": "2026-12-12T23:05:48.684231"
     },
     {
       "claim_id": "c8_4",
@@ -127,7 +127,7 @@
       "predicted_direction": "수급경계",
       "threshold_bullish": "KOSPI 레터일 대비 하락/횡보 + 미 금리 4.3% 이상(외국인 새 돈 대기)",
       "threshold_bearish": "KOSPI +10% 이상 돌파 및 미 금리 4.0% 하회(진짜 새 돈 유입)",
-      "verified_at": "2026-12-12T20:44:55.985108"
+      "verified_at": "2026-12-12T23:05:48.684231"
     },
     {
       "claim_id": "c8_5",
@@ -160,7 +160,7 @@
       "predicted_direction": "질적차별화",
       "threshold_bullish": "독점 대형(MAGS/SPY)이 고위험·약세 테마 대비 200일선 상대 강세",
       "threshold_bearish": "고위험 테마가 대형 우량 독점주를 크게 초과 수익",
-      "verified_at": "2026-12-12T20:44:55.985108"
+      "verified_at": "2026-12-12T23:05:48.684231"
     }
   ]
 }

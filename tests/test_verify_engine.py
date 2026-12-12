@@ -13,6 +13,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
+import amazon_screener
 import verify_agent
 import youtube_tracker
 
@@ -255,6 +256,47 @@ class TestYoutubeTrackerFairness(unittest.TestCase):
         )
         self.assertEqual(analysis["topic"], "AI · 반도체 · 미국주식")
         self.assertNotEqual(analysis["direction"], "bearish")
+
+
+class TestAmazonScreener(unittest.TestCase):
+    """아마존 3대 기준 기업 발굴 스크리너 채점 테스트"""
+
+    def test_top_pick_high_quality_discounted(self):
+        """성장+순현금+고마진 우량주가 고점 대비 -20% 조정 시 폭락장 1순위 후보(top_pick)"""
+        res = amazon_screener.score_company_fundamentals({
+            "revenue_growth_pct": 22.0,
+            "earnings_growth_pct": 25.0,
+            "gross_margin_pct": 68.0,
+            "operating_margin_pct": 32.0,
+            "roe_pct": 28.0,
+            "free_cashflow": 30_000_000_000,
+            "fcf_margin_pct": 24.0,
+            "cash_to_debt": 1.4,
+            "current_ratio": 1.8,
+            "drawdown_52w_pct": -22.0,
+            "vs_ma200_pct": -10.0,
+        })
+        self.assertGreaterEqual(res["total_score"], 90)
+        self.assertEqual(res["tier"], "top_pick")
+        self.assertTrue(res["is_discounted"])
+
+    def test_weak_fundamentals_flagged_caution(self):
+        """역성장+적자FCF+낮은마진+과다부채 기업은 주의(caution) 등급"""
+        res = amazon_screener.score_company_fundamentals({
+            "revenue_growth_pct": -5.0,
+            "earnings_growth_pct": -20.0,
+            "gross_margin_pct": 18.0,
+            "operating_margin_pct": 2.0,
+            "roe_pct": -4.0,
+            "free_cashflow": -500_000_000,
+            "fcf_margin_pct": -5.0,
+            "cash_to_debt": 0.1,
+            "current_ratio": 0.8,
+            "drawdown_52w_pct": -40.0,
+            "vs_ma200_pct": -25.0,
+        })
+        self.assertLess(res["total_score"], 55)
+        self.assertEqual(res["tier"], "caution")
 
 
 if __name__ == "__main__":

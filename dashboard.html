@@ -665,6 +665,57 @@
     color: var(--text);
     line-height: 1.5;
   }
+
+  /* 아마존 3기준 기업 발굴 스크리너 */
+  .screener-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .screener-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .screener-card.tier-top_pick {
+    border-color: rgba(63, 185, 80, 0.65);
+    background: linear-gradient(155deg, rgba(20, 42, 30, 0.65), rgba(22, 27, 34, 0.96));
+  }
+  .screener-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .screener-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .pillar-box {
+    background: rgba(13, 17, 23, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .pillar-label { font-size: 10.5px; color: var(--text2); }
+  .pillar-val { font-size: 14px; font-weight: 800; margin: 2px 0 4px; }
+  .screener-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text2);
+    background: rgba(13, 17, 23, 0.45);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .screener-metrics strong { color: var(--text); }
   .counter-thesis-box {
     background: rgba(248, 81, 73, 0.08);
     border: 1px solid rgba(248, 81, 73, 0.45);
@@ -733,6 +784,11 @@
       <span class="nav-icon">💼</span>
       <span>자산배분 종합제안</span>
       <span class="nav-badge">닻·돛</span>
+    </div>
+    <div class="nav-item" onclick="showScreener(this)">
+      <span class="nav-icon">🔎</span>
+      <span>기업 발굴 (아마존 3기준)</span>
+      <span class="nav-badge" id="screenerTopBadge">-</span>
     </div>
     <div class="nav-item" onclick="showOutlook(this)">
       <span class="nav-icon">🧭</span>
@@ -847,6 +903,11 @@ async function loadLatestResults() {
   document.getElementById('historyCountBadge').textContent = historyData.length || 0;
   const ytBadge = document.getElementById('ytCountBadge');
   if (ytBadge) ytBadge.textContent = (globalData && globalData.youtube_claims) ? globalData.youtube_claims.length : 0;
+  const scBadge = document.getElementById('screenerTopBadge');
+  if (scBadge) {
+    const sc = globalData && globalData.amazon_screener;
+    scBadge.textContent = sc ? `🏆${sc.top_pick_count || 0}` : '-';
+  }
 
   if (globalData) {
     renderSummary(globalData);
@@ -854,6 +915,7 @@ async function loadLatestResults() {
     document.getElementById('lastRunBadge').textContent = `🕐 ${globalData.run_date}`;
 
     if (currentView === 'allocation') showAllocation();
+    else if (currentView === 'screener') showScreener();
     else if (currentView === 'outlook') showOutlook();
     else if (currentView === 'youtube') showYoutube();
     else if (currentView === 'history') showHistory();
@@ -2463,6 +2525,188 @@ function showAllocation(navEl) {
 
   renderHoldingsTable();
   updateAllocationDynamicView();
+}
+
+// ═══════════════════════════════════════════
+// 아마존 3대 기준 기업 발굴 스크리너 뷰
+// ═══════════════════════════════════════════
+let screenerGroupFilter = 'all';
+let screenerSortBy = 'default';
+
+function setScreenerFilter(f) {
+  screenerGroupFilter = f;
+  showScreener();
+}
+
+function setScreenerSort(s) {
+  screenerSortBy = s;
+  showScreener();
+}
+
+function showScreener(navEl) {
+  currentView = 'screener';
+  setActiveNav(navEl);
+  const content = document.getElementById('mainContent');
+
+  const sc = globalData && globalData.amazon_screener;
+  if (!sc || !sc.companies || !sc.companies.length) {
+    content.innerHTML = `
+      <div class="content-title">🔎 폭락장 승자 기업 발굴 (아마존 3대 기준)</div>
+      <div class="empty-state"><h3>아직 기업 발굴 데이터가 없습니다</h3><p>강의검증_및_대시보드_실행.bat 을 실행하면 24개 핵심 기업의 실시간 재무제표·낙폭을 분석합니다.</p></div>
+    `;
+    return;
+  }
+
+  const allList = sc.companies.filter(c => !c.error);
+  let filtered = allList.filter(c => {
+    if (screenerGroupFilter === 'top_pick') return c.tier === 'top_pick';
+    if (screenerGroupFilter === 'core75') return (c.total_score || 0) >= 75;
+    if (screenerGroupFilter === 'all') return true;
+    return c.group === screenerGroupFilter;
+  });
+
+  filtered = [...filtered].sort((a, b) => {
+    const ma = a.metrics || {}, mb = b.metrics || {};
+    if (screenerSortBy === 'score') return (b.total_score || 0) - (a.total_score || 0);
+    if (screenerSortBy === 'discount') {
+      // 우량주 중 낙폭이 큰 순 (점수 70+ 우선, 그 다음 52주 낙폭 깊은 순)
+      const qa = (a.total_score || 0) >= 70 ? 0 : 1;
+      const qb = (b.total_score || 0) >= 70 ? 0 : 1;
+      if (qa !== qb) return qa - qb;
+      return (ma.drawdown_52w_pct ?? 0) - (mb.drawdown_52w_pct ?? 0);
+    }
+    if (screenerSortBy === 'growth') return (mb.revenue_growth_pct ?? -999) - (ma.revenue_growth_pct ?? -999);
+    if (screenerSortBy === 'moat') return (mb.gross_margin_pct ?? -999) - (ma.gross_margin_pct ?? -999);
+    if (screenerSortBy === 'cash') return (b.score_cash || 0) - (a.score_cash || 0);
+    // default: tier 우선 -> 총점 내림차순
+    const ord = { top_pick: 0, core_watch: 1, selective: 2, caution: 3 };
+    const oa = ord[a.tier] ?? 9, ob = ord[b.tier] ?? 9;
+    return oa !== ob ? oa - ob : (b.total_score || 0) - (a.total_score || 0);
+  });
+
+  const fmtPct = (v) => v != null ? `${v >= 0 ? '+' : ''}${v}%` : '--';
+  const fmtPlainPct = (v) => v != null ? `${v}%` : '--';
+  const fmtB = (v) => v != null ? `$${v.toLocaleString('ko-KR')}B` : '--';
+
+  const cards = filtered.map(c => {
+    const m = c.metrics || {};
+    const score = c.total_score || 0;
+    const sColor = score >= 75 ? '#3fb950' : score >= 55 ? '#d29922' : '#f85149';
+    const ddColor = (m.drawdown_52w_pct != null && m.drawdown_52w_pct <= -15) ? '#ffa657' : 'var(--text2)';
+    const maColor = (m.vs_ma200_pct != null && m.vs_ma200_pct < 0) ? '#f85149' : '#3fb950';
+    const badgeCls = c.tier === 'top_pick' ? 'verdict-confirmed' : c.tier === 'core_watch' ? 'align-match' : c.tier === 'selective' ? 'verdict-partial' : 'verdict-refuted';
+
+    return `
+      <div class="screener-card tier-${escHtml(c.tier || '')}">
+        <div class="screener-head">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:17px;font-weight:800;color:var(--text);">${escHtml(c.ticker)}</span>
+              <span style="font-size:14px;font-weight:600;color:var(--accent);">${escHtml(c.name)}</span>
+              <span class="meta-pill">${escHtml(c.group_label || '')}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text2);margin-top:4px;">${escHtml(c.role_note || '')}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <span class="claim-verdict ${badgeCls}" style="font-size:11.5px;padding:3px 9px;">${escHtml(c.verdict || '')}</span>
+            <div style="font-size:19px;font-weight:800;color:${sColor};margin-top:4px;">${score}점</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;padding:6px 10px;background:rgba(13,17,23,0.55);border-radius:8px;">
+          <span>현재가 <strong>${m.current_price != null ? '$' + m.current_price.toLocaleString('ko-KR') : '--'}</strong></span>
+          <span style="color:${ddColor};">52주고점 <strong>${m.drawdown_52w_pct != null ? m.drawdown_52w_pct + '%' : '--'}</strong></span>
+          <span style="color:${maColor};">200일선 <strong>${fmtPct(m.vs_ma200_pct)}</strong></span>
+          <span>선행PER <strong>${m.forward_pe != null ? m.forward_pe + 'x' : '--'}</strong></span>
+        </div>
+
+        <div class="screener-pillars">
+          <div class="pillar-box">
+            <div class="pillar-label">① 고객·매출 성장</div>
+            <div class="pillar-val" style="color:${(c.score_growth||0) >= 24 ? '#3fb950' : '#d29922'};">${c.score_growth ?? 0}<span style="font-size:10.5px;color:var(--text2);">/35</span></div>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:${Math.round(((c.score_growth||0)/35)*100)}%;background:#58a6ff;"></div></div>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-label">② 겨울 버틸 현금</div>
+            <div class="pillar-val" style="color:${(c.score_cash||0) >= 25 ? '#3fb950' : '#d29922'};">${c.score_cash ?? 0}<span style="font-size:10.5px;color:var(--text2);">/35</span></div>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:${Math.round(((c.score_cash||0)/35)*100)}%;background:#3fb950;"></div></div>
+          </div>
+          <div class="pillar-box">
+            <div class="pillar-label">③ 가격 결정력</div>
+            <div class="pillar-val" style="color:${(c.score_moat||0) >= 22 ? '#3fb950' : '#d29922'};">${c.score_moat ?? 0}<span style="font-size:10.5px;color:var(--text2);">/30</span></div>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:${Math.round(((c.score_moat||0)/30)*100)}%;background:#bc8cff;"></div></div>
+          </div>
+        </div>
+
+        <div class="screener-metrics">
+          <div>매출성장 <strong>${fmtPct(m.revenue_growth_pct)}</strong></div>
+          <div>매출총이익 <strong>${fmtPlainPct(m.gross_margin_pct)}</strong></div>
+          <div>영업이익률 <strong>${fmtPlainPct(m.operating_margin_pct)}</strong></div>
+          <div>FCF <strong>${fmtB(m.free_cashflow_b)}</strong></div>
+          <div>현금/부채 <strong>${m.cash_to_debt != null ? m.cash_to_debt + 'x' : '--'}</strong></div>
+          <div>ROE <strong>${fmtPlainPct(m.roe_pct)}</strong></div>
+        </div>
+
+        <div class="timing-note-box" style="margin-top:0;">💡 ${escHtml(c.action_note || '')}</div>
+      </div>
+    `;
+  }).join('');
+
+  content.innerHTML = `
+    <div class="content-title">🔎 폭락장 승자 기업 발굴 (아마존 3대 점검 기준)</div>
+    <div class="content-desc">${escHtml(sc.criteria_summary || '')} · 기준시각 ${escHtml(sc.generated_at || '')}</div>
+
+    <div class="horizon-grid">
+      <div class="horizon-card">
+        <div class="horizon-title">📊 분석 대상 기업</div>
+        <div class="horizon-score" style="color:var(--accent);">${sc.total_count ?? allList.length}개</div>
+        <div class="horizon-sub">AI 플랫폼 · 소프트웨어 해자 · 전력 인프라 · 반도체 비교군</div>
+      </div>
+      <div class="horizon-card" style="border-color:rgba(63,185,80,0.45);">
+        <div class="horizon-title">🏆 폭락장 1순위 후보</div>
+        <div class="horizon-score" style="color:#3fb950;">${sc.top_pick_count ?? 0}개</div>
+        <div class="horizon-sub">3대 기준 75점+ &amp; 52주 고점대비 -15%↓ 또는 200일선 -5%↓</div>
+      </div>
+      <div class="horizon-card">
+        <div class="horizon-title">✅ 핵심 우량 독점 (75점+)</div>
+        <div class="horizon-score" style="color:#58a6ff;">${sc.core_count ?? 0}개</div>
+        <div class="horizon-sub">장기 복리 보유 후보 (조정 시 우선 분할 매수)</div>
+      </div>
+      <div class="horizon-card">
+        <div class="horizon-title">📉 유니버스 평균 고점대비 낙폭</div>
+        <div class="horizon-score" style="color:#ffa657;">${sc.avg_drawdown_52w_pct != null ? sc.avg_drawdown_52w_pct + '%' : '--'}</div>
+        <div class="horizon-sub">실시간 Yahoo Finance 재무제표·주가 연동</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+      <div class="filter-chips" style="margin-bottom:0;">
+        <button class="filter-chip ${screenerGroupFilter === 'all' ? 'active' : ''}" onclick="setScreenerFilter('all')">전체 (${allList.length})</button>
+        <button class="filter-chip ${screenerGroupFilter === 'top_pick' ? 'active' : ''}" onclick="setScreenerFilter('top_pick')">🏆 폭락장 1순위 (${sc.top_pick_count ?? 0})</button>
+        <button class="filter-chip ${screenerGroupFilter === 'core75' ? 'active' : ''}" onclick="setScreenerFilter('core75')">✅ 75점+ 우량 (${sc.core_count ?? 0})</button>
+        <button class="filter-chip ${screenerGroupFilter === 'ai_platform' ? 'active' : ''}" onclick="setScreenerFilter('ai_platform')">🤖 AI 플랫폼</button>
+        <button class="filter-chip ${screenerGroupFilter === 'software_moat' ? 'active' : ''}" onclick="setScreenerFilter('software_moat')">💻 소프트웨어·결제</button>
+        <button class="filter-chip ${screenerGroupFilter === 'infra_power' ? 'active' : ''}" onclick="setScreenerFilter('infra_power')">⚡ 전력·인프라</button>
+        <button class="filter-chip ${screenerGroupFilter === 'semi_capex' ? 'active' : ''}" onclick="setScreenerFilter('semi_capex')">💾 반도체(비교)</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);">
+        <span>정렬:</span>
+        <select class="h-select" style="padding:5px 8px;font-size:12px;" onchange="setScreenerSort(this.value)">
+          <option value="default" ${screenerSortBy === 'default' ? 'selected' : ''}>🏆 1순위 기회·종합점수순</option>
+          <option value="discount" ${screenerSortBy === 'discount' ? 'selected' : ''}>📉 우량주 중 낙폭 큰 순</option>
+          <option value="score" ${screenerSortBy === 'score' ? 'selected' : ''}>📊 종합 점수순</option>
+          <option value="growth" ${screenerSortBy === 'growth' ? 'selected' : ''}>🚀 매출 성장률순</option>
+          <option value="moat" ${screenerSortBy === 'moat' ? 'selected' : ''}>🛡️ 매출총이익률(독점력)순</option>
+          <option value="cash" ${screenerSortBy === 'cash' ? 'selected' : ''}>💵 현금 체력순</option>
+        </select>
+      </div>
+    </div>
+
+    ${filtered.length
+      ? `<div class="screener-grid">${cards}</div>`
+      : `<div class="empty-state"><h3>해당 조건에 맞는 기업이 없습니다</h3><p>다른 필터를 선택해 보세요.</p></div>`}
+    <div class="disclaimer">※ 실시간 Yahoo Finance 재무제표 기반 자동 스크리닝 참고용이며, 종목 추천이나 투자 자문이 아닙니다. 관심 종목 추가는 data/screener_universe.json 에서 자유롭게 편집할 수 있습니다.</div>
+  `;
 }
 
 // ═══════════════════════════════════════════

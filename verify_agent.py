@@ -2090,6 +2090,12 @@ def run_verification(theme_filter: int = None):
     outlook = build_outlook_2027_2028(snapshot)
     allocation_proposal = build_allocation_proposal(snapshot, all_results)
     youtube_claims = youtube_tracker.evaluate_youtube_videos(snapshot) if youtube_tracker else []
+    try:
+        import amazon_screener
+        screener_data = amazon_screener.run_screener()
+    except Exception as e:
+        print(f"  ⚠️ 아마존 3기준 기업 발굴 스크리닝 생략: {e}")
+        screener_data = None
     data_health = build_data_health(snapshot)
     horizon_breakdown = build_horizon_breakdown(all_results)
 
@@ -2143,6 +2149,7 @@ def run_verification(theme_filter: int = None):
         "outlook_2027_2028": outlook,
         "allocation_proposal": allocation_proposal,
         "youtube_claims": youtube_claims,
+        "amazon_screener": screener_data,
         "results": all_results,
     }
 

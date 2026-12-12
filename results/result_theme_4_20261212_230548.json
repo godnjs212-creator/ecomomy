@@ -31,7 +31,7 @@
       "predicted_direction": "부채불안",
       "threshold_bullish": "부채/GDP > 120% 및 TLT 약세(금리 상승)",
       "threshold_bearish": "재정 안정화 및 장기채 강세 전환",
-      "verified_at": "2026-12-12T20:44:55.971024"
+      "verified_at": "2026-12-12T23:05:48.681254"
     },
     {
       "claim_id": "c4_2",
@@ -59,7 +59,7 @@
       "predicted_direction": "금리상승",
       "threshold_bullish": "10년 금리 > 4.5% (5% 돌파 시 강력 확인)",
       "threshold_bearish": "10년 금리 < 3.5% (하향 안정)",
-      "verified_at": "2026-12-12T20:44:55.971024"
+      "verified_at": "2026-12-12T23:05:48.681254"
     },
     {
       "claim_id": "c4_3",
@@ -87,7 +87,7 @@
       "predicted_direction": "엔화변동성",
       "threshold_bullish": "USD/JPY < 140 (엔 강세/캐리 청산 가시화)",
       "threshold_bearish": "USD/JPY > 155 (엔 약세 고착)",
-      "verified_at": "2026-12-12T20:44:55.971024"
+      "verified_at": "2026-12-12T23:05:48.681254"
     }
   ]
 }

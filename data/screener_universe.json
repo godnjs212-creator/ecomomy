@@ -1,0 +1,33 @@
+{
+  "description": "박종훈 소장 '아마존 3대 기준(고객·매출 증가, 겨울 버틸 현금, 가격 결정력)' 점검 대상 기업 유니버스",
+  "updated_at": "2026-12-12",
+  "companies": [
+    { "ticker": "AMZN", "name": "아마존", "group": "ai_platform", "group_label": "AI 플랫폼·빅테크", "role_note": "클라우드(AWS)+이커머스 압도적 고객 기반·레터 대표 사례" },
+    { "ticker": "MSFT", "name": "마이크로소프트", "group": "ai_platform", "group_label": "AI 플랫폼·빅테크", "role_note": "기업용 OS·클라우드(Azure)·AI 코파일럿 구독 독점" },
+    { "ticker": "GOOGL", "name": "알파벳(구글)", "group": "ai_platform", "group_label": "AI 플랫폼·빅테크", "role_note": "검색·유튜브·클라우드·자체 TPU 수직계열화" },
+    { "ticker": "META", "name": "메타", "group": "ai_platform", "group_label": "AI 플랫폼·빅테크", "role_note": "글로벌 30억+ 이용자 네트워크 및 AI 광고 타게팅" },
+    { "ticker": "AAPL", "name": "애플", "group": "ai_platform", "group_label": "AI 플랫폼·빅테크", "role_note": "강력한 생태계 락인과 서비스 부문 가격 결정력" },
+    { "ticker": "NFLX", "name": "넷플릭스", "group": "ai_platform", "group_label": "AI 플랫폼·빅테크", "role_note": "글로벌 스트리밍 1위 구독료 인상(가격 결정력) 입증" },
+
+    { "ticker": "PLTR", "name": "팔란티어", "group": "software_moat", "group_label": "소프트웨어·결제 해자", "role_note": "국방·기업 AI 운영체제(AIP) 높은 전환비용" },
+    { "ticker": "NOW", "name": "서비스나우", "group": "software_moat", "group_label": "소프트웨어·결제 해자", "role_note": "대기업 워크플로우 구독 유지율 최상위" },
+    { "ticker": "CRM", "name": "세일즈포스", "group": "software_moat", "group_label": "소프트웨어·결제 해자", "role_note": "글로벌 CRM 1위·AI 에이전트 전환 점검" },
+    { "ticker": "CRWD", "name": "크라우드스트라이크", "group": "software_moat", "group_label": "소프트웨어·결제 해자", "role_note": "AI 시대 필수 사이버보안 클라우드 플랫폼" },
+    { "ticker": "V", "name": "비자", "group": "software_moat", "group_label": "소프트웨어·결제 해자", "role_note": "글로벌 결제망 통행세·인플레 연동 수수료 복리" },
+    { "ticker": "MA", "name": "마스터카드", "group": "software_moat", "group_label": "소프트웨어·결제 해자", "role_note": "결제 네트워크 복점·초고마진 현금창출력" },
+    { "ticker": "COST", "name": "코스트코", "group": "software_moat", "group_label": "소프트웨어·결제 해자", "role_note": "고물가 시대 멤버십 갱신율 90%+ 고객 충성도" },
+    { "ticker": "LLY", "name": "일라이릴리", "group": "software_moat", "group_label": "소프트웨어·결제 해자", "role_note": "비만·대사질환 신약 독점 및 높은 가격 결정력" },
+
+    { "ticker": "CEG", "name": "컨스텔레이션 에너지", "group": "infra_power", "group_label": "전력·원자재 인프라", "role_note": "미국 최대 원전 발전·AI 데이터센터 전력 공급" },
+    { "ticker": "VST", "name": "비스트라", "group": "infra_power", "group_label": "전력·원자재 인프라", "role_note": "AI 전력 병목 수혜 민자 발전·원전/가스 포트폴리오" },
+    { "ticker": "GEV", "name": "GE 버노바", "group": "infra_power", "group_label": "전력·원자재 인프라", "role_note": "가스터빈·전력망(그리드) 인프라 핵심 공급사" },
+    { "ticker": "ETN", "name": "이튼", "group": "infra_power", "group_label": "전력·원자재 인프라", "role_note": "데이터센터 변압기·전력관리 장비 과점 기업" },
+    { "ticker": "FCX", "name": "프리포트맥모란", "group": "infra_power", "group_label": "전력·원자재 인프라", "role_note": "세계 최대급 구리 광산·AI 전기화 실물 병목" },
+    { "ticker": "XOM", "name": "엑슨모빌", "group": "infra_power", "group_label": "전력·원자재 인프라", "role_note": "초대형 에너지 현금흐름·인플레 헷지 인프라" },
+
+    { "ticker": "NVDA", "name": "엔비디아", "group": "semi_capex", "group_label": "반도체·곡괭이 (비교군)", "role_note": "AI GPU 독점이나 고객사 CAPEX 사이클 민감도 점검" },
+    { "ticker": "AVGO", "name": "브로드컴", "group": "semi_capex", "group_label": "반도체·곡괭이 (비교군)", "role_note": "맞춤형 AI 칩(ASIC) + 인프라 소프트웨어 결합" },
+    { "ticker": "TSM", "name": "TSMC", "group": "semi_capex", "group_label": "반도체·곡괭이 (비교군)", "role_note": "첨단 파운드리 사실상 독점·대규모 설비투자 병행" },
+    { "ticker": "ASML", "name": "ASML", "group": "semi_capex", "group_label": "반도체·곡괭이 (비교군)", "role_note": "EUV 노광장비 100% 독점·반도체 슈퍼을" }
+  ]
+}
