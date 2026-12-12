@@ -1,12 +1,62 @@
 {
-  "run_timestamp": "20261212_194519",
-  "run_date": "2026-12-12 19:45:19",
+  "run_timestamp": "20261212_201344",
+  "run_date": "2026-12-12 20:13:44",
   "total_claims": 32,
-  "confirmed": 17,
-  "partial": 6,
-  "refuted": 8,
+  "mature_claims": 25,
+  "maturing": 7,
+  "confirmed": 7,
+  "partial": 8,
+  "refuted": 9,
   "warning": 1,
-  "average_score": 65.7,
+  "average_score": 55.5,
+  "mature_average_score": 55.5,
+  "raw_average_score": 62.0,
+  "maturity_min_days": 14,
+  "data_health": {
+    "is_healthy": true,
+    "total_yf": 33,
+    "ok_yf": 33,
+    "total_fred": 11,
+    "ok_fred": 11,
+    "yfinance_failed": [],
+    "fred_fallback": [],
+    "warning_message": "모든 실시간 시장·FRED 지표가 정상 수집되었습니다."
+  },
+  "horizon_breakdown": {
+    "short_mid": {
+      "label": "단기~중기 (2026~2027)",
+      "total": 4,
+      "mature_count": 2,
+      "maturing_count": 2,
+      "confirmed": 1,
+      "partial": 1,
+      "warning": 0,
+      "refuted": 0,
+      "average_score": 71.0
+    },
+    "mid": {
+      "label": "중기 (2026~2027/28)",
+      "total": 7,
+      "mature_count": 6,
+      "maturing_count": 1,
+      "confirmed": 0,
+      "partial": 2,
+      "warning": 1,
+      "refuted": 3,
+      "average_score": 44.3
+    },
+    "long": {
+      "label": "중장기 · 장기 (2026~2028+)",
+      "total": 21,
+      "mature_count": 17,
+      "maturing_count": 4,
+      "confirmed": 6,
+      "partial": 5,
+      "warning": 0,
+      "refuted": 6,
+      "average_score": 57.6
+    }
+  },
   "market_snapshot": {
     "DXY": {
       "ticker": "DX-Y.NYB",
@@ -250,7 +300,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:41.242609"
+      "timestamp": "2026-12-12T20:11:41.041887"
     },
     "GOLD": {
       "ticker": "GC=F",
@@ -494,7 +544,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:41.563252"
+      "timestamp": "2026-12-12T20:11:41.602367"
     },
     "SILVER": {
       "ticker": "SI=F",
@@ -738,7 +788,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:41.883883"
+      "timestamp": "2026-12-12T20:11:42.034254"
     },
     "COPPER": {
       "ticker": "HG=F",
@@ -982,7 +1032,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:42.271703"
+      "timestamp": "2026-12-12T20:11:42.453808"
     },
     "CL": {
       "ticker": "CL=F",
@@ -1226,7 +1276,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:42.670498"
+      "timestamp": "2026-12-12T20:11:42.842779"
     },
     "NG": {
       "ticker": "NG=F",
@@ -1470,7 +1520,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:43.082508"
+      "timestamp": "2026-12-12T20:11:43.185372"
     },
     "NVDA": {
       "ticker": "NVDA",
@@ -1714,7 +1764,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:43.504774"
+      "timestamp": "2026-12-12T20:11:43.905169"
     },
     "SOXX": {
       "ticker": "SOXX",
@@ -1958,7 +2008,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:43.911318"
+      "timestamp": "2026-12-12T20:11:44.260692"
     },
     "MAGS": {
       "ticker": "MAGS",
@@ -2202,7 +2252,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:44.389629"
+      "timestamp": "2026-12-12T20:11:44.710463"
     },
     "RSP": {
       "ticker": "RSP",
@@ -2446,7 +2496,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:44.809663"
+      "timestamp": "2026-12-12T20:11:45.095510"
     },
     "KWEB": {
       "ticker": "KWEB",
@@ -2690,7 +2740,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:45.223095"
+      "timestamp": "2026-12-12T20:11:45.503076"
     },
     "SPY": {
       "ticker": "SPY",
@@ -2934,7 +2984,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:45.668209"
+      "timestamp": "2026-12-12T20:11:46.110888"
     },
     "QQQ": {
       "ticker": "QQQ",
@@ -3178,7 +3228,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:46.072507"
+      "timestamp": "2026-12-12T20:11:46.540456"
     },
     "XLI": {
       "ticker": "XLI",
@@ -3422,7 +3472,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:46.457784"
+      "timestamp": "2026-12-12T20:11:46.931042"
     },
     "XLU": {
       "ticker": "XLU",
@@ -3666,7 +3716,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:46.879891"
+      "timestamp": "2026-12-12T20:11:47.358777"
     },
     "KOSPI": {
       "ticker": "^KS11",
@@ -3910,7 +3960,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:47.283296"
+      "timestamp": "2026-12-12T20:11:47.760455"
     },
     "USD_KRW": {
       "ticker": "KRW=X",
@@ -4154,7 +4204,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:47.700807"
+      "timestamp": "2026-12-12T20:11:48.117067"
     },
     "USD_JPY": {
       "ticker": "JPY=X",
@@ -4398,251 +4448,251 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:48.021258"
+      "timestamp": "2026-12-12T20:11:48.568427"
     },
     "BTC": {
       "ticker": "BTC-USD",
-      "current": 47642.1,
+      "current": 47750.61,
       "latest_date": "2026-12-12",
       "1y_ago": 68981.9,
-      "change_pct_3m": -43.07,
-      "change_pct_6m": -26.53,
-      "change_pct_1y": -30.94,
-      "ma200": 69836.13,
-      "vs_ma200_pct": -31.78,
+      "change_pct_3m": -42.94,
+      "change_pct_6m": -26.36,
+      "change_pct_1y": -30.78,
+      "ma200": 69836.67,
+      "vs_ma200_pct": -31.63,
       "baselines": {
         "2026-01-09": {
           "matched_date": "2026-01-09",
           "price": 90513.1,
-          "change_pct": -47.36
+          "change_pct": -47.24
         },
         "2026-01-16": {
           "matched_date": "2026-01-16",
           "price": 95525.12,
-          "change_pct": -50.13
+          "change_pct": -50.01
         },
         "2026-01-23": {
           "matched_date": "2026-01-23",
           "price": 89503.88,
-          "change_pct": -46.77
+          "change_pct": -46.65
         },
         "2026-01-30": {
           "matched_date": "2026-01-30",
           "price": 84128.66,
-          "change_pct": -43.37
+          "change_pct": -43.24
         },
         "2026-02-06": {
           "matched_date": "2026-02-06",
           "price": 70555.39,
-          "change_pct": -32.48
+          "change_pct": -32.32
         },
         "2026-02-13": {
           "matched_date": "2026-02-13",
           "price": 68857.84,
-          "change_pct": -30.81
+          "change_pct": -30.65
         },
         "2026-02-27": {
           "matched_date": "2026-02-27",
           "price": 65881.8,
-          "change_pct": -27.69
+          "change_pct": -27.52
         },
         "2026-03-06": {
           "matched_date": "2026-03-06",
           "price": 68136.49,
-          "change_pct": -30.08
+          "change_pct": -29.92
         },
         "2026-03-13": {
           "matched_date": "2026-03-13",
           "price": 70968.27,
-          "change_pct": -32.87
+          "change_pct": -32.72
         },
         "2026-03-20": {
           "matched_date": "2026-03-20",
           "price": 70522.59,
-          "change_pct": -32.44
+          "change_pct": -32.29
         },
         "2026-04-10": {
           "matched_date": "2026-04-10",
           "price": 72979.05,
-          "change_pct": -34.72
+          "change_pct": -34.57
         },
         "2026-04-17": {
           "matched_date": "2026-04-17",
           "price": 77126.88,
-          "change_pct": -38.23
+          "change_pct": -38.09
         },
         "2026-05-08": {
           "matched_date": "2026-05-08",
           "price": 80186.77,
-          "change_pct": -40.59
+          "change_pct": -40.45
         },
         "2026-05-15": {
           "matched_date": "2026-05-15",
           "price": 79065.68,
-          "change_pct": -39.74
+          "change_pct": -39.61
         },
         "2026-06-12": {
           "matched_date": "2026-06-12",
           "price": 63543.2,
-          "change_pct": -25.02
+          "change_pct": -24.85
         },
         "2026-06-26": {
           "matched_date": "2026-06-26",
           "price": 60016.43,
-          "change_pct": -20.62
+          "change_pct": -20.44
         },
         "2026-07-24": {
           "matched_date": "2026-07-24",
           "price": 64098.5,
-          "change_pct": -25.67
+          "change_pct": -25.5
         },
         "2026-08-07": {
           "matched_date": "2026-08-07",
           "price": 64880.19,
-          "change_pct": -26.57
+          "change_pct": -26.4
         },
         "2026-08-21": {
           "matched_date": "2026-08-21",
           "price": 78335.19,
-          "change_pct": -39.18
+          "change_pct": -39.04
         },
         "2026-09-04": {
           "matched_date": "2026-09-04",
           "price": 79671.97,
-          "change_pct": -40.2
+          "change_pct": -40.07
         },
         "2026-09-11": {
           "matched_date": "2026-09-11",
           "price": 77173.8,
-          "change_pct": -38.27
+          "change_pct": -38.13
         },
         "2026-09-25": {
           "matched_date": "2026-09-25",
           "price": 84034.92,
-          "change_pct": -43.31
+          "change_pct": -43.18
         },
         "2026-10-02": {
           "matched_date": "2026-10-02",
           "price": 84497.21,
-          "change_pct": -43.62
+          "change_pct": -43.49
         },
         "2026-10-08": {
           "matched_date": "2026-10-08",
           "price": 81676.34,
-          "change_pct": -41.67
+          "change_pct": -41.54
         },
         "2026-10-09": {
           "matched_date": "2026-10-09",
           "price": 82546.32,
-          "change_pct": -42.28
+          "change_pct": -42.15
         },
         "2026-10-10": {
           "matched_date": "2026-10-10",
           "price": 82912.23,
-          "change_pct": -42.54
+          "change_pct": -42.41
         },
         "2026-10-12": {
           "matched_date": "2026-10-12",
           "price": 81762.56,
-          "change_pct": -41.73
+          "change_pct": -41.6
         },
         "2026-10-14": {
           "matched_date": "2026-10-14",
           "price": 81562.49,
-          "change_pct": -41.59
+          "change_pct": -41.46
         },
         "2026-10-17": {
           "matched_date": "2026-10-17",
           "price": 81382.15,
-          "change_pct": -41.46
+          "change_pct": -41.33
         },
         "2026-10-18": {
           "matched_date": "2026-10-18",
           "price": 82017.6,
-          "change_pct": -41.91
+          "change_pct": -41.78
         },
         "2026-10-30": {
           "matched_date": "2026-10-30",
           "price": 77198.21,
-          "change_pct": -38.29
+          "change_pct": -38.15
         },
         "2026-10-31": {
           "matched_date": "2026-10-31",
           "price": 77434.75,
-          "change_pct": -38.47
+          "change_pct": -38.33
         },
         "2026-11-07": {
           "matched_date": "2026-11-07",
           "price": 75747.58,
-          "change_pct": -37.1
+          "change_pct": -36.96
         },
         "2026-11-13": {
           "matched_date": "2026-11-13",
           "price": 68249.27,
-          "change_pct": -30.19
+          "change_pct": -30.03
         },
         "2026-11-21": {
           "matched_date": "2026-11-21",
           "price": 60094.09,
-          "change_pct": -20.72
+          "change_pct": -20.54
         },
         "2026-11-27": {
           "matched_date": "2026-11-27",
           "price": 59866.37,
-          "change_pct": -20.42
+          "change_pct": -20.24
         },
         "2026-11-28": {
           "matched_date": "2026-11-28",
           "price": 59321.42,
-          "change_pct": -19.69
+          "change_pct": -19.51
         },
         "2026-11-30": {
           "matched_date": "2026-11-30",
           "price": 59535.66,
-          "change_pct": -19.98
+          "change_pct": -19.79
         },
         "2026-12-01": {
           "matched_date": "2026-12-01",
           "price": 59621.58,
-          "change_pct": -20.09
+          "change_pct": -19.91
         },
         "2026-12-03": {
           "matched_date": "2026-12-03",
           "price": 52760.89,
-          "change_pct": -9.7
+          "change_pct": -9.5
         },
         "2026-12-04": {
           "matched_date": "2026-12-04",
           "price": 45358.29,
-          "change_pct": 5.04
+          "change_pct": 5.27
         },
         "2026-12-05": {
           "matched_date": "2026-12-05",
           "price": 43018.34,
-          "change_pct": 10.75
+          "change_pct": 11.0
         },
         "2026-12-07": {
           "matched_date": "2026-12-07",
           "price": 47403.43,
-          "change_pct": 0.5
+          "change_pct": 0.73
         },
         "2026-12-09": {
           "matched_date": "2026-12-09",
           "price": 50420.13,
-          "change_pct": -5.51
+          "change_pct": -5.29
         },
         "2026-12-11": {
           "matched_date": "2026-12-11",
           "price": 46930.45,
-          "change_pct": 1.52
+          "change_pct": 1.75
         },
         "2026-12-12": {
           "matched_date": "2026-12-12",
-          "price": 47642.1,
+          "price": 47750.61,
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:48.378925"
+      "timestamp": "2026-12-12T20:11:48.946812"
     },
     "VIX": {
       "ticker": "^VIX",
@@ -4886,7 +4936,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:48.805483"
+      "timestamp": "2026-12-12T20:11:49.362973"
     },
     "URA": {
       "ticker": "URA",
@@ -5130,7 +5180,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:49.244384"
+      "timestamp": "2026-12-12T20:11:50.023037"
     },
     "LIT": {
       "ticker": "LIT",
@@ -5374,7 +5424,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:49.627791"
+      "timestamp": "2026-12-12T20:11:50.454492"
     },
     "REMX": {
       "ticker": "REMX",
@@ -5618,7 +5668,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:50.067525"
+      "timestamp": "2026-12-12T20:11:50.884874"
     },
     "US10Y": {
       "ticker": "^TNX",
@@ -5862,7 +5912,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:50.387547"
+      "timestamp": "2026-12-12T20:11:51.205742"
     },
     "TLT": {
       "ticker": "TLT",
@@ -6106,7 +6156,7 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:50.886424"
+      "timestamp": "2026-12-12T20:11:51.567464"
     },
     "HYG": {
       "ticker": "HYG",
@@ -6350,7 +6400,1715 @@
           "change_pct": 0.0
         }
       },
-      "timestamp": "2026-12-12T19:43:51.303063"
+      "timestamp": "2026-12-12T20:11:51.915889"
+    },
+    "SGOV": {
+      "ticker": "SGOV",
+      "current": 100.55,
+      "latest_date": "2026-12-11",
+      "1y_ago": 96.9,
+      "change_pct_3m": 0.97,
+      "change_pct_6m": 1.89,
+      "change_pct_1y": 3.77,
+      "ma200": 99.06,
+      "vs_ma200_pct": 1.5,
+      "baselines": {
+        "2026-01-09": {
+          "matched_date": "2026-01-09",
+          "price": 97.19,
+          "change_pct": 3.46
+        },
+        "2026-01-16": {
+          "matched_date": "2026-01-16",
+          "price": 97.28,
+          "change_pct": 3.36
+        },
+        "2026-01-23": {
+          "matched_date": "2026-01-23",
+          "price": 97.33,
+          "change_pct": 3.31
+        },
+        "2026-01-30": {
+          "matched_date": "2026-01-30",
+          "price": 97.39,
+          "change_pct": 3.25
+        },
+        "2026-02-06": {
+          "matched_date": "2026-02-06",
+          "price": 97.45,
+          "change_pct": 3.18
+        },
+        "2026-02-13": {
+          "matched_date": "2026-02-13",
+          "price": 97.54,
+          "change_pct": 3.09
+        },
+        "2026-02-27": {
+          "matched_date": "2026-02-27",
+          "price": 97.66,
+          "change_pct": 2.96
+        },
+        "2026-03-06": {
+          "matched_date": "2026-03-06",
+          "price": 97.74,
+          "change_pct": 2.88
+        },
+        "2026-03-13": {
+          "matched_date": "2026-03-13",
+          "price": 97.8,
+          "change_pct": 2.81
+        },
+        "2026-03-20": {
+          "matched_date": "2026-03-20",
+          "price": 97.86,
+          "change_pct": 2.75
+        },
+        "2026-04-10": {
+          "matched_date": "2026-04-10",
+          "price": 98.07,
+          "change_pct": 2.53
+        },
+        "2026-04-17": {
+          "matched_date": "2026-04-17",
+          "price": 98.13,
+          "change_pct": 2.47
+        },
+        "2026-05-08": {
+          "matched_date": "2026-05-08",
+          "price": 98.34,
+          "change_pct": 2.25
+        },
+        "2026-05-15": {
+          "matched_date": "2026-05-15",
+          "price": 98.41,
+          "change_pct": 2.17
+        },
+        "2026-06-12": {
+          "matched_date": "2026-06-12",
+          "price": 98.66,
+          "change_pct": 1.91
+        },
+        "2026-06-26": {
+          "matched_date": "2026-06-26",
+          "price": 98.8,
+          "change_pct": 1.77
+        },
+        "2026-07-24": {
+          "matched_date": "2026-07-24",
+          "price": 99.08,
+          "change_pct": 1.48
+        },
+        "2026-08-07": {
+          "matched_date": "2026-08-07",
+          "price": 99.23,
+          "change_pct": 1.33
+        },
+        "2026-08-21": {
+          "matched_date": "2026-08-21",
+          "price": 99.38,
+          "change_pct": 1.18
+        },
+        "2026-09-04": {
+          "matched_date": "2026-09-04",
+          "price": 99.52,
+          "change_pct": 1.03
+        },
+        "2026-09-11": {
+          "matched_date": "2026-09-11",
+          "price": 99.57,
+          "change_pct": 0.98
+        },
+        "2026-09-25": {
+          "matched_date": "2026-09-25",
+          "price": 99.71,
+          "change_pct": 0.84
+        },
+        "2026-10-02": {
+          "matched_date": "2026-10-02",
+          "price": 99.79,
+          "change_pct": 0.76
+        },
+        "2026-10-08": {
+          "matched_date": "2026-10-08",
+          "price": 99.82,
+          "change_pct": 0.73
+        },
+        "2026-10-09": {
+          "matched_date": "2026-10-09",
+          "price": 99.86,
+          "change_pct": 0.69
+        },
+        "2026-10-10": {
+          "matched_date": "2026-10-12",
+          "price": 99.87,
+          "change_pct": 0.68
+        },
+        "2026-10-12": {
+          "matched_date": "2026-10-12",
+          "price": 99.87,
+          "change_pct": 0.68
+        },
+        "2026-10-14": {
+          "matched_date": "2026-10-14",
+          "price": 99.89,
+          "change_pct": 0.66
+        },
+        "2026-10-17": {
+          "matched_date": "2026-10-19",
+          "price": 99.94,
+          "change_pct": 0.61
+        },
+        "2026-10-18": {
+          "matched_date": "2026-10-19",
+          "price": 99.94,
+          "change_pct": 0.61
+        },
+        "2026-10-30": {
+          "matched_date": "2026-10-30",
+          "price": 100.08,
+          "change_pct": 0.47
+        },
+        "2026-10-31": {
+          "matched_date": "2026-11-02",
+          "price": 100.11,
+          "change_pct": 0.44
+        },
+        "2026-11-07": {
+          "matched_date": "2026-11-09",
+          "price": 100.18,
+          "change_pct": 0.37
+        },
+        "2026-11-13": {
+          "matched_date": "2026-11-13",
+          "price": 100.24,
+          "change_pct": 0.31
+        },
+        "2026-11-21": {
+          "matched_date": "2026-11-23",
+          "price": 100.32,
+          "change_pct": 0.23
+        },
+        "2026-11-27": {
+          "matched_date": "2026-11-27",
+          "price": 100.39,
+          "change_pct": 0.16
+        },
+        "2026-11-28": {
+          "matched_date": "2026-11-30",
+          "price": 100.39,
+          "change_pct": 0.16
+        },
+        "2026-11-30": {
+          "matched_date": "2026-11-30",
+          "price": 100.39,
+          "change_pct": 0.16
+        },
+        "2026-12-01": {
+          "matched_date": "2026-12-01",
+          "price": 100.4,
+          "change_pct": 0.15
+        },
+        "2026-12-03": {
+          "matched_date": "2026-12-03",
+          "price": 100.44,
+          "change_pct": 0.11
+        },
+        "2026-12-04": {
+          "matched_date": "2026-12-04",
+          "price": 100.47,
+          "change_pct": 0.08
+        },
+        "2026-12-05": {
+          "matched_date": "2026-12-07",
+          "price": 100.47,
+          "change_pct": 0.08
+        },
+        "2026-12-07": {
+          "matched_date": "2026-12-07",
+          "price": 100.47,
+          "change_pct": 0.08
+        },
+        "2026-12-09": {
+          "matched_date": "2026-12-09",
+          "price": 100.49,
+          "change_pct": 0.06
+        },
+        "2026-12-11": {
+          "matched_date": "2026-12-11",
+          "price": 100.55,
+          "change_pct": 0.0
+        },
+        "2026-12-12": {
+          "matched_date": "2026-12-11",
+          "price": 100.55,
+          "change_pct": 0.0
+        }
+      },
+      "timestamp": "2026-12-12T20:11:52.272791"
+    },
+    "SAMSUNG": {
+      "ticker": "005930.KS",
+      "current": 175900.0,
+      "latest_date": "2026-12-11",
+      "1y_ago": 100826.18,
+      "change_pct_3m": -33.48,
+      "change_pct_6m": -40.08,
+      "change_pct_1y": 74.46,
+      "ma200": 239650.9,
+      "vs_ma200_pct": -26.6,
+      "baselines": {
+        "2026-01-09": {
+          "matched_date": "2026-01-09",
+          "price": 136198.92,
+          "change_pct": 29.15
+        },
+        "2026-01-16": {
+          "matched_date": "2026-01-16",
+          "price": 145899.42,
+          "change_pct": 20.56
+        },
+        "2026-01-23": {
+          "matched_date": "2026-01-23",
+          "price": 149034.94,
+          "change_pct": 18.03
+        },
+        "2026-01-30": {
+          "matched_date": "2026-01-30",
+          "price": 157265.66,
+          "change_pct": 11.85
+        },
+        "2026-02-06": {
+          "matched_date": "2026-02-06",
+          "price": 155403.95,
+          "change_pct": 13.19
+        },
+        "2026-02-13": {
+          "matched_date": "2026-02-13",
+          "price": 177548.52,
+          "change_pct": -0.93
+        },
+        "2026-02-27": {
+          "matched_date": "2026-02-27",
+          "price": 212137.17,
+          "change_pct": -17.08
+        },
+        "2026-03-06": {
+          "matched_date": "2026-03-06",
+          "price": 184407.45,
+          "change_pct": -4.61
+        },
+        "2026-03-13": {
+          "matched_date": "2026-03-13",
+          "price": 179802.17,
+          "change_pct": -2.17
+        },
+        "2026-03-20": {
+          "matched_date": "2026-03-20",
+          "price": 195381.75,
+          "change_pct": -9.97
+        },
+        "2026-04-10": {
+          "matched_date": "2026-04-10",
+          "price": 202266.55,
+          "change_pct": -13.04
+        },
+        "2026-04-17": {
+          "matched_date": "2026-04-17",
+          "price": 212085.31,
+          "change_pct": -17.06
+        },
+        "2026-05-08": {
+          "matched_date": "2026-05-08",
+          "price": 263633.81,
+          "change_pct": -33.28
+        },
+        "2026-05-15": {
+          "matched_date": "2026-05-15",
+          "price": 265597.56,
+          "change_pct": -33.77
+        },
+        "2026-06-12": {
+          "matched_date": "2026-06-12",
+          "price": 316655.16,
+          "change_pct": -44.45
+        },
+        "2026-06-26": {
+          "matched_date": "2026-06-26",
+          "price": 333347.06,
+          "change_pct": -47.23
+        },
+        "2026-07-24": {
+          "matched_date": "2026-07-24",
+          "price": 245248.34,
+          "change_pct": -28.28
+        },
+        "2026-08-07": {
+          "matched_date": "2026-08-07",
+          "price": 227063.59,
+          "change_pct": -22.53
+        },
+        "2026-08-21": {
+          "matched_date": "2026-08-21",
+          "price": 276703.03,
+          "change_pct": -36.43
+        },
+        "2026-09-04": {
+          "matched_date": "2026-09-04",
+          "price": 251146.09,
+          "change_pct": -29.96
+        },
+        "2026-09-11": {
+          "matched_date": "2026-09-11",
+          "price": 255077.94,
+          "change_pct": -31.04
+        },
+        "2026-09-25": {
+          "matched_date": "2026-09-28",
+          "price": 265399.0,
+          "change_pct": -33.72
+        },
+        "2026-10-02": {
+          "matched_date": "2026-10-02",
+          "price": 276000.0,
+          "change_pct": -36.27
+        },
+        "2026-10-08": {
+          "matched_date": "2026-10-08",
+          "price": 262000.0,
+          "change_pct": -32.86
+        },
+        "2026-10-09": {
+          "matched_date": "2026-10-12",
+          "price": 250500.0,
+          "change_pct": -29.78
+        },
+        "2026-10-10": {
+          "matched_date": "2026-10-12",
+          "price": 250500.0,
+          "change_pct": -29.78
+        },
+        "2026-10-12": {
+          "matched_date": "2026-10-12",
+          "price": 250500.0,
+          "change_pct": -29.78
+        },
+        "2026-10-14": {
+          "matched_date": "2026-10-14",
+          "price": 232000.0,
+          "change_pct": -24.18
+        },
+        "2026-10-17": {
+          "matched_date": "2026-10-19",
+          "price": 218000.0,
+          "change_pct": -19.31
+        },
+        "2026-10-18": {
+          "matched_date": "2026-10-19",
+          "price": 218000.0,
+          "change_pct": -19.31
+        },
+        "2026-10-30": {
+          "matched_date": "2026-10-30",
+          "price": 225000.0,
+          "change_pct": -21.82
+        },
+        "2026-10-31": {
+          "matched_date": "2026-11-02",
+          "price": 229000.0,
+          "change_pct": -23.19
+        },
+        "2026-11-07": {
+          "matched_date": "2026-11-09",
+          "price": 189900.0,
+          "change_pct": -7.37
+        },
+        "2026-11-13": {
+          "matched_date": "2026-11-13",
+          "price": 206000.0,
+          "change_pct": -14.61
+        },
+        "2026-11-21": {
+          "matched_date": "2026-11-23",
+          "price": 177500.0,
+          "change_pct": -0.9
+        },
+        "2026-11-27": {
+          "matched_date": "2026-11-27",
+          "price": 179100.0,
+          "change_pct": -1.79
+        },
+        "2026-11-28": {
+          "matched_date": "2026-11-30",
+          "price": 191700.0,
+          "change_pct": -8.24
+        },
+        "2026-11-30": {
+          "matched_date": "2026-11-30",
+          "price": 191700.0,
+          "change_pct": -8.24
+        },
+        "2026-12-01": {
+          "matched_date": "2026-12-01",
+          "price": 193200.0,
+          "change_pct": -8.95
+        },
+        "2026-12-03": {
+          "matched_date": "2026-12-03",
+          "price": 201000.0,
+          "change_pct": -12.49
+        },
+        "2026-12-04": {
+          "matched_date": "2026-12-04",
+          "price": 188800.0,
+          "change_pct": -6.83
+        },
+        "2026-12-05": {
+          "matched_date": "2026-12-07",
+          "price": 185500.0,
+          "change_pct": -5.18
+        },
+        "2026-12-07": {
+          "matched_date": "2026-12-07",
+          "price": 185500.0,
+          "change_pct": -5.18
+        },
+        "2026-12-09": {
+          "matched_date": "2026-12-09",
+          "price": 182400.0,
+          "change_pct": -3.56
+        },
+        "2026-12-11": {
+          "matched_date": "2026-12-11",
+          "price": 175900.0,
+          "change_pct": 0.0
+        },
+        "2026-12-12": {
+          "matched_date": "2026-12-11",
+          "price": 175900.0,
+          "change_pct": 0.0
+        }
+      },
+      "timestamp": "2026-12-12T20:11:52.670150"
+    },
+    "HYNIX": {
+      "ticker": "000660.KS",
+      "current": 1165000.0,
+      "latest_date": "2026-12-11",
+      "1y_ago": 546183.69,
+      "change_pct_3m": -35.91,
+      "change_pct_6m": -43.46,
+      "change_pct_1y": 113.3,
+      "ma200": 1525289.09,
+      "vs_ma200_pct": -23.62,
+      "baselines": {
+        "2026-01-09": {
+          "matched_date": "2026-01-09",
+          "price": 728244.88,
+          "change_pct": 59.97
+        },
+        "2026-01-16": {
+          "matched_date": "2026-01-16",
+          "price": 739990.81,
+          "change_pct": 57.43
+        },
+        "2026-01-23": {
+          "matched_date": "2026-01-23",
+          "price": 750757.88,
+          "change_pct": 55.18
+        },
+        "2026-01-30": {
+          "matched_date": "2026-01-30",
+          "price": 889750.81,
+          "change_pct": 30.94
+        },
+        "2026-02-06": {
+          "matched_date": "2026-02-06",
+          "price": 821233.19,
+          "change_pct": 41.86
+        },
+        "2026-02-13": {
+          "matched_date": "2026-02-13",
+          "price": 861364.94,
+          "change_pct": 35.25
+        },
+        "2026-02-27": {
+          "matched_date": "2026-02-27",
+          "price": 1040448.38,
+          "change_pct": 11.97
+        },
+        "2026-03-06": {
+          "matched_date": "2026-03-06",
+          "price": 906102.12,
+          "change_pct": 28.57
+        },
+        "2026-03-13": {
+          "matched_date": "2026-03-13",
+          "price": 892373.25,
+          "change_pct": 30.55
+        },
+        "2026-03-20": {
+          "matched_date": "2026-03-20",
+          "price": 987494.44,
+          "change_pct": 17.98
+        },
+        "2026-04-10": {
+          "matched_date": "2026-04-10",
+          "price": 1007106.94,
+          "change_pct": 15.68
+        },
+        "2026-04-17": {
+          "matched_date": "2026-04-17",
+          "price": 1106150.62,
+          "change_pct": 5.32
+        },
+        "2026-05-08": {
+          "matched_date": "2026-05-08",
+          "price": 1653342.12,
+          "change_pct": -29.54
+        },
+        "2026-05-15": {
+          "matched_date": "2026-05-15",
+          "price": 1783765.88,
+          "change_pct": -34.69
+        },
+        "2026-06-12": {
+          "matched_date": "2026-06-12",
+          "price": 2108707.0,
+          "change_pct": -44.75
+        },
+        "2026-06-26": {
+          "matched_date": "2026-06-26",
+          "price": 2621662.25,
+          "change_pct": -55.56
+        },
+        "2026-07-24": {
+          "matched_date": "2026-07-24",
+          "price": 1725216.5,
+          "change_pct": -32.47
+        },
+        "2026-08-07": {
+          "matched_date": "2026-08-07",
+          "price": 1394689.0,
+          "change_pct": -16.47
+        },
+        "2026-08-21": {
+          "matched_date": "2026-08-21",
+          "price": 1696773.62,
+          "change_pct": -31.34
+        },
+        "2026-09-04": {
+          "matched_date": "2026-09-04",
+          "price": 1615717.88,
+          "change_pct": -27.9
+        },
+        "2026-09-11": {
+          "matched_date": "2026-09-11",
+          "price": 1777584.0,
+          "change_pct": -34.46
+        },
+        "2026-09-25": {
+          "matched_date": "2026-09-28",
+          "price": 1734419.75,
+          "change_pct": -32.83
+        },
+        "2026-10-02": {
+          "matched_date": "2026-10-02",
+          "price": 1806033.25,
+          "change_pct": -35.49
+        },
+        "2026-10-08": {
+          "matched_date": "2026-10-08",
+          "price": 1649072.12,
+          "change_pct": -29.35
+        },
+        "2026-10-09": {
+          "matched_date": "2026-10-12",
+          "price": 1574515.62,
+          "change_pct": -26.01
+        },
+        "2026-10-10": {
+          "matched_date": "2026-10-12",
+          "price": 1574515.62,
+          "change_pct": -26.01
+        },
+        "2026-10-12": {
+          "matched_date": "2026-10-12",
+          "price": 1574515.62,
+          "change_pct": -26.01
+        },
+        "2026-10-14": {
+          "matched_date": "2026-10-14",
+          "price": 1392048.38,
+          "change_pct": -16.31
+        },
+        "2026-10-17": {
+          "matched_date": "2026-10-19",
+          "price": 1252745.5,
+          "change_pct": -7.0
+        },
+        "2026-10-18": {
+          "matched_date": "2026-10-19",
+          "price": 1252745.5,
+          "change_pct": -7.0
+        },
+        "2026-10-30": {
+          "matched_date": "2026-10-30",
+          "price": 1391067.38,
+          "change_pct": -16.25
+        },
+        "2026-10-31": {
+          "matched_date": "2026-11-02",
+          "price": 1444041.75,
+          "change_pct": -19.32
+        },
+        "2026-11-07": {
+          "matched_date": "2026-11-09",
+          "price": 1114423.5,
+          "change_pct": 4.54
+        },
+        "2026-11-13": {
+          "matched_date": "2026-11-13",
+          "price": 1192904.0,
+          "change_pct": -2.34
+        },
+        "2026-11-21": {
+          "matched_date": "2026-11-23",
+          "price": 1064392.12,
+          "change_pct": 9.45
+        },
+        "2026-11-27": {
+          "matched_date": "2026-11-27",
+          "price": 1110000.0,
+          "change_pct": 4.95
+        },
+        "2026-11-28": {
+          "matched_date": "2026-11-30",
+          "price": 1237000.0,
+          "change_pct": -5.82
+        },
+        "2026-11-30": {
+          "matched_date": "2026-11-30",
+          "price": 1237000.0,
+          "change_pct": -5.82
+        },
+        "2026-12-01": {
+          "matched_date": "2026-12-01",
+          "price": 1260000.0,
+          "change_pct": -7.54
+        },
+        "2026-12-03": {
+          "matched_date": "2026-12-03",
+          "price": 1337000.0,
+          "change_pct": -12.86
+        },
+        "2026-12-04": {
+          "matched_date": "2026-12-04",
+          "price": 1253000.0,
+          "change_pct": -7.02
+        },
+        "2026-12-05": {
+          "matched_date": "2026-12-07",
+          "price": 1234000.0,
+          "change_pct": -5.59
+        },
+        "2026-12-07": {
+          "matched_date": "2026-12-07",
+          "price": 1234000.0,
+          "change_pct": -5.59
+        },
+        "2026-12-09": {
+          "matched_date": "2026-12-09",
+          "price": 1229000.0,
+          "change_pct": -5.21
+        },
+        "2026-12-11": {
+          "matched_date": "2026-12-11",
+          "price": 1165000.0,
+          "change_pct": 0.0
+        },
+        "2026-12-12": {
+          "matched_date": "2026-12-11",
+          "price": 1165000.0,
+          "change_pct": 0.0
+        }
+      },
+      "timestamp": "2026-12-12T20:11:53.113533"
+    },
+    "KRX_GOLD_ETF": {
+      "ticker": "411060.KS",
+      "current": 21785.0,
+      "latest_date": "2026-12-11",
+      "1y_ago": 28089.07,
+      "change_pct_3m": -18.71,
+      "change_pct_6m": -21.21,
+      "change_pct_1y": -22.44,
+      "ma200": 27879.75,
+      "vs_ma200_pct": -21.86,
+      "baselines": {
+        "2026-01-09": {
+          "matched_date": "2026-01-09",
+          "price": 29425.0,
+          "change_pct": -25.96
+        },
+        "2026-01-16": {
+          "matched_date": "2026-01-16",
+          "price": 30695.0,
+          "change_pct": -29.03
+        },
+        "2026-01-23": {
+          "matched_date": "2026-01-23",
+          "price": 32875.0,
+          "change_pct": -33.73
+        },
+        "2026-01-30": {
+          "matched_date": "2026-01-30",
+          "price": 35440.0,
+          "change_pct": -38.53
+        },
+        "2026-02-06": {
+          "matched_date": "2026-02-06",
+          "price": 32530.0,
+          "change_pct": -33.03
+        },
+        "2026-02-13": {
+          "matched_date": "2026-02-13",
+          "price": 32420.0,
+          "change_pct": -32.8
+        },
+        "2026-02-27": {
+          "matched_date": "2026-02-27",
+          "price": 33530.0,
+          "change_pct": -35.03
+        },
+        "2026-03-06": {
+          "matched_date": "2026-03-06",
+          "price": 33830.0,
+          "change_pct": -35.6
+        },
+        "2026-03-13": {
+          "matched_date": "2026-03-13",
+          "price": 33950.0,
+          "change_pct": -35.83
+        },
+        "2026-03-20": {
+          "matched_date": "2026-03-20",
+          "price": 31670.0,
+          "change_pct": -31.21
+        },
+        "2026-04-10": {
+          "matched_date": "2026-04-10",
+          "price": 31705.0,
+          "change_pct": -31.29
+        },
+        "2026-04-17": {
+          "matched_date": "2026-04-17",
+          "price": 31850.0,
+          "change_pct": -31.6
+        },
+        "2026-05-08": {
+          "matched_date": "2026-05-08",
+          "price": 31150.0,
+          "change_pct": -30.06
+        },
+        "2026-05-15": {
+          "matched_date": "2026-05-15",
+          "price": 30495.0,
+          "change_pct": -28.56
+        },
+        "2026-06-12": {
+          "matched_date": "2026-06-12",
+          "price": 28210.0,
+          "change_pct": -22.78
+        },
+        "2026-06-26": {
+          "matched_date": "2026-06-26",
+          "price": 27120.0,
+          "change_pct": -19.67
+        },
+        "2026-07-24": {
+          "matched_date": "2026-07-24",
+          "price": 26325.0,
+          "change_pct": -17.25
+        },
+        "2026-08-07": {
+          "matched_date": "2026-08-07",
+          "price": 27330.0,
+          "change_pct": -20.29
+        },
+        "2026-08-21": {
+          "matched_date": "2026-08-21",
+          "price": 28450.0,
+          "change_pct": -23.43
+        },
+        "2026-09-04": {
+          "matched_date": "2026-09-04",
+          "price": 27280.0,
+          "change_pct": -20.14
+        },
+        "2026-09-11": {
+          "matched_date": "2026-09-11",
+          "price": 26490.0,
+          "change_pct": -17.76
+        },
+        "2026-09-25": {
+          "matched_date": "2026-09-28",
+          "price": 25775.0,
+          "change_pct": -15.48
+        },
+        "2026-10-02": {
+          "matched_date": "2026-10-02",
+          "price": 25515.0,
+          "change_pct": -14.62
+        },
+        "2026-10-08": {
+          "matched_date": "2026-10-08",
+          "price": 24770.0,
+          "change_pct": -12.05
+        },
+        "2026-10-09": {
+          "matched_date": "2026-10-12",
+          "price": 25120.0,
+          "change_pct": -13.28
+        },
+        "2026-10-10": {
+          "matched_date": "2026-10-12",
+          "price": 25120.0,
+          "change_pct": -13.28
+        },
+        "2026-10-12": {
+          "matched_date": "2026-10-12",
+          "price": 25120.0,
+          "change_pct": -13.28
+        },
+        "2026-10-14": {
+          "matched_date": "2026-10-14",
+          "price": 24975.0,
+          "change_pct": -12.77
+        },
+        "2026-10-17": {
+          "matched_date": "2026-10-19",
+          "price": 24930.0,
+          "change_pct": -12.62
+        },
+        "2026-10-18": {
+          "matched_date": "2026-10-19",
+          "price": 24930.0,
+          "change_pct": -12.62
+        },
+        "2026-10-30": {
+          "matched_date": "2026-10-30",
+          "price": 23840.0,
+          "change_pct": -8.62
+        },
+        "2026-10-31": {
+          "matched_date": "2026-11-02",
+          "price": 23530.0,
+          "change_pct": -7.42
+        },
+        "2026-11-07": {
+          "matched_date": "2026-11-09",
+          "price": 24875.0,
+          "change_pct": -12.42
+        },
+        "2026-11-13": {
+          "matched_date": "2026-11-13",
+          "price": 23450.0,
+          "change_pct": -7.1
+        },
+        "2026-11-21": {
+          "matched_date": "2026-11-23",
+          "price": 21810.0,
+          "change_pct": -0.11
+        },
+        "2026-11-27": {
+          "matched_date": "2026-11-27",
+          "price": 21905.0,
+          "change_pct": -0.55
+        },
+        "2026-11-28": {
+          "matched_date": "2026-11-30",
+          "price": 21770.0,
+          "change_pct": 0.07
+        },
+        "2026-11-30": {
+          "matched_date": "2026-11-30",
+          "price": 21770.0,
+          "change_pct": 0.07
+        },
+        "2026-12-01": {
+          "matched_date": "2026-12-01",
+          "price": 21605.0,
+          "change_pct": 0.83
+        },
+        "2026-12-03": {
+          "matched_date": "2026-12-03",
+          "price": 21725.0,
+          "change_pct": 0.28
+        },
+        "2026-12-04": {
+          "matched_date": "2026-12-04",
+          "price": 21565.0,
+          "change_pct": 1.02
+        },
+        "2026-12-05": {
+          "matched_date": "2026-12-07",
+          "price": 22200.0,
+          "change_pct": -1.87
+        },
+        "2026-12-07": {
+          "matched_date": "2026-12-07",
+          "price": 22200.0,
+          "change_pct": -1.87
+        },
+        "2026-12-09": {
+          "matched_date": "2026-12-09",
+          "price": 22280.0,
+          "change_pct": -2.22
+        },
+        "2026-12-11": {
+          "matched_date": "2026-12-11",
+          "price": 21785.0,
+          "change_pct": 0.0
+        },
+        "2026-12-12": {
+          "matched_date": "2026-12-11",
+          "price": 21785.0,
+          "change_pct": 0.0
+        }
+      },
+      "timestamp": "2026-12-12T20:11:53.510546"
+    },
+    "KODEX200": {
+      "ticker": "069500.KS",
+      "current": 78885.0,
+      "latest_date": "2026-12-11",
+      "1y_ago": 56169.63,
+      "change_pct_3m": -29.38,
+      "change_pct_6m": -36.08,
+      "change_pct_1y": 40.44,
+      "ma200": 101799.85,
+      "vs_ma200_pct": -22.51,
+      "baselines": {
+        "2026-01-09": {
+          "matched_date": "2026-01-09",
+          "price": 66580.97,
+          "change_pct": 18.48
+        },
+        "2026-01-16": {
+          "matched_date": "2026-01-16",
+          "price": 70124.08,
+          "change_pct": 12.49
+        },
+        "2026-01-23": {
+          "matched_date": "2026-01-23",
+          "price": 72373.84,
+          "change_pct": 9.0
+        },
+        "2026-01-30": {
+          "matched_date": "2026-01-30",
+          "price": 76696.23,
+          "change_pct": 2.85
+        },
+        "2026-02-06": {
+          "matched_date": "2026-02-06",
+          "price": 74602.85,
+          "change_pct": 5.74
+        },
+        "2026-02-13": {
+          "matched_date": "2026-02-13",
+          "price": 81215.36,
+          "change_pct": -2.87
+        },
+        "2026-02-27": {
+          "matched_date": "2026-02-27",
+          "price": 93378.81,
+          "change_pct": -15.52
+        },
+        "2026-03-06": {
+          "matched_date": "2026-03-06",
+          "price": 82901.97,
+          "change_pct": -4.85
+        },
+        "2026-03-13": {
+          "matched_date": "2026-03-13",
+          "price": 80897.88,
+          "change_pct": -2.49
+        },
+        "2026-03-20": {
+          "matched_date": "2026-03-20",
+          "price": 85977.56,
+          "change_pct": -8.25
+        },
+        "2026-04-10": {
+          "matched_date": "2026-04-10",
+          "price": 87956.85,
+          "change_pct": -10.31
+        },
+        "2026-04-17": {
+          "matched_date": "2026-04-17",
+          "price": 93309.37,
+          "change_pct": -15.46
+        },
+        "2026-05-08": {
+          "matched_date": "2026-05-08",
+          "price": 115409.16,
+          "change_pct": -31.65
+        },
+        "2026-05-15": {
+          "matched_date": "2026-05-15",
+          "price": 116794.34,
+          "change_pct": -32.46
+        },
+        "2026-06-12": {
+          "matched_date": "2026-06-12",
+          "price": 128822.56,
+          "change_pct": -38.76
+        },
+        "2026-06-26": {
+          "matched_date": "2026-06-26",
+          "price": 136904.5,
+          "change_pct": -42.38
+        },
+        "2026-07-24": {
+          "matched_date": "2026-07-24",
+          "price": 105996.84,
+          "change_pct": -25.58
+        },
+        "2026-08-07": {
+          "matched_date": "2026-08-07",
+          "price": 97950.53,
+          "change_pct": -19.46
+        },
+        "2026-08-21": {
+          "matched_date": "2026-08-21",
+          "price": 109823.62,
+          "change_pct": -28.17
+        },
+        "2026-09-04": {
+          "matched_date": "2026-09-04",
+          "price": 105569.68,
+          "change_pct": -25.28
+        },
+        "2026-09-11": {
+          "matched_date": "2026-09-11",
+          "price": 109344.3,
+          "change_pct": -27.86
+        },
+        "2026-09-25": {
+          "matched_date": "2026-09-28",
+          "price": 109344.3,
+          "change_pct": -27.86
+        },
+        "2026-10-02": {
+          "matched_date": "2026-10-02",
+          "price": 111900.66,
+          "change_pct": -29.5
+        },
+        "2026-10-08": {
+          "matched_date": "2026-10-08",
+          "price": 105499.78,
+          "change_pct": -25.23
+        },
+        "2026-10-09": {
+          "matched_date": "2026-10-12",
+          "price": 101460.53,
+          "change_pct": -22.25
+        },
+        "2026-10-10": {
+          "matched_date": "2026-10-12",
+          "price": 101460.53,
+          "change_pct": -22.25
+        },
+        "2026-10-12": {
+          "matched_date": "2026-10-12",
+          "price": 101460.53,
+          "change_pct": -22.25
+        },
+        "2026-10-14": {
+          "matched_date": "2026-10-14",
+          "price": 94670.2,
+          "change_pct": -16.67
+        },
+        "2026-10-17": {
+          "matched_date": "2026-10-19",
+          "price": 89802.13,
+          "change_pct": -12.16
+        },
+        "2026-10-18": {
+          "matched_date": "2026-10-19",
+          "price": 89802.13,
+          "change_pct": -12.16
+        },
+        "2026-10-30": {
+          "matched_date": "2026-10-30",
+          "price": 90800.0,
+          "change_pct": -13.12
+        },
+        "2026-10-31": {
+          "matched_date": "2026-11-02",
+          "price": 92945.0,
+          "change_pct": -15.13
+        },
+        "2026-11-07": {
+          "matched_date": "2026-11-09",
+          "price": 78490.0,
+          "change_pct": 0.5
+        },
+        "2026-11-13": {
+          "matched_date": "2026-11-13",
+          "price": 83115.0,
+          "change_pct": -5.09
+        },
+        "2026-11-21": {
+          "matched_date": "2026-11-23",
+          "price": 73770.0,
+          "change_pct": 6.93
+        },
+        "2026-11-27": {
+          "matched_date": "2026-11-27",
+          "price": 76705.0,
+          "change_pct": 2.84
+        },
+        "2026-11-28": {
+          "matched_date": "2026-11-30",
+          "price": 81665.0,
+          "change_pct": -3.4
+        },
+        "2026-11-30": {
+          "matched_date": "2026-11-30",
+          "price": 81665.0,
+          "change_pct": -3.4
+        },
+        "2026-12-01": {
+          "matched_date": "2026-12-01",
+          "price": 83095.0,
+          "change_pct": -5.07
+        },
+        "2026-12-03": {
+          "matched_date": "2026-12-03",
+          "price": 86900.0,
+          "change_pct": -9.22
+        },
+        "2026-12-04": {
+          "matched_date": "2026-12-04",
+          "price": 82330.0,
+          "change_pct": -4.18
+        },
+        "2026-12-05": {
+          "matched_date": "2026-12-07",
+          "price": 81760.0,
+          "change_pct": -3.52
+        },
+        "2026-12-07": {
+          "matched_date": "2026-12-07",
+          "price": 81760.0,
+          "change_pct": -3.52
+        },
+        "2026-12-09": {
+          "matched_date": "2026-12-09",
+          "price": 82025.0,
+          "change_pct": -3.83
+        },
+        "2026-12-11": {
+          "matched_date": "2026-12-11",
+          "price": 78885.0,
+          "change_pct": 0.0
+        },
+        "2026-12-12": {
+          "matched_date": "2026-12-11",
+          "price": 78885.0,
+          "change_pct": 0.0
+        }
+      },
+      "timestamp": "2026-12-12T20:11:54.146246"
+    },
+    "TIGER_SP500": {
+      "ticker": "360750.KS",
+      "current": 23095.0,
+      "latest_date": "2026-12-11",
+      "1y_ago": 24572.71,
+      "change_pct_3m": -8.95,
+      "change_pct_6m": -16.21,
+      "change_pct_1y": -6.01,
+      "ma200": 25994.02,
+      "vs_ma200_pct": -11.15,
+      "baselines": {
+        "2026-01-09": {
+          "matched_date": "2026-01-09",
+          "price": 24835.12,
+          "change_pct": -7.01
+        },
+        "2026-01-16": {
+          "matched_date": "2026-01-16",
+          "price": 25255.97,
+          "change_pct": -8.56
+        },
+        "2026-01-23": {
+          "matched_date": "2026-01-23",
+          "price": 24998.51,
+          "change_pct": -7.61
+        },
+        "2026-01-30": {
+          "matched_date": "2026-01-30",
+          "price": 24498.36,
+          "change_pct": -5.73
+        },
+        "2026-02-06": {
+          "matched_date": "2026-02-06",
+          "price": 24572.82,
+          "change_pct": -6.01
+        },
+        "2026-02-13": {
+          "matched_date": "2026-02-13",
+          "price": 24260.08,
+          "change_pct": -4.8
+        },
+        "2026-02-27": {
+          "matched_date": "2026-02-27",
+          "price": 24389.15,
+          "change_pct": -5.31
+        },
+        "2026-03-06": {
+          "matched_date": "2026-03-06",
+          "price": 24860.75,
+          "change_pct": -7.1
+        },
+        "2026-03-13": {
+          "matched_date": "2026-03-13",
+          "price": 24582.75,
+          "change_pct": -6.05
+        },
+        "2026-03-20": {
+          "matched_date": "2026-03-20",
+          "price": 24443.75,
+          "change_pct": -5.52
+        },
+        "2026-04-10": {
+          "matched_date": "2026-04-10",
+          "price": 24925.28,
+          "change_pct": -7.34
+        },
+        "2026-04-17": {
+          "matched_date": "2026-04-17",
+          "price": 25754.3,
+          "change_pct": -10.33
+        },
+        "2026-05-08": {
+          "matched_date": "2026-05-08",
+          "price": 26691.02,
+          "change_pct": -13.47
+        },
+        "2026-05-15": {
+          "matched_date": "2026-05-15",
+          "price": 27631.48,
+          "change_pct": -16.42
+        },
+        "2026-06-12": {
+          "matched_date": "2026-06-12",
+          "price": 27745.93,
+          "change_pct": -16.76
+        },
+        "2026-06-26": {
+          "matched_date": "2026-06-26",
+          "price": 27755.88,
+          "change_pct": -16.79
+        },
+        "2026-07-24": {
+          "matched_date": "2026-07-24",
+          "price": 26835.33,
+          "change_pct": -13.94
+        },
+        "2026-08-07": {
+          "matched_date": "2026-08-07",
+          "price": 27011.68,
+          "change_pct": -14.5
+        },
+        "2026-08-21": {
+          "matched_date": "2026-08-21",
+          "price": 26233.5,
+          "change_pct": -11.96
+        },
+        "2026-09-04": {
+          "matched_date": "2026-09-04",
+          "price": 25919.24,
+          "change_pct": -10.9
+        },
+        "2026-09-11": {
+          "matched_date": "2026-09-11",
+          "price": 25380.5,
+          "change_pct": -9.0
+        },
+        "2026-09-25": {
+          "matched_date": "2026-09-28",
+          "price": 26043.95,
+          "change_pct": -11.32
+        },
+        "2026-10-02": {
+          "matched_date": "2026-10-02",
+          "price": 25719.71,
+          "change_pct": -10.21
+        },
+        "2026-10-08": {
+          "matched_date": "2026-10-08",
+          "price": 25804.51,
+          "change_pct": -10.5
+        },
+        "2026-10-09": {
+          "matched_date": "2026-10-12",
+          "price": 25884.32,
+          "change_pct": -10.78
+        },
+        "2026-10-10": {
+          "matched_date": "2026-10-12",
+          "price": 25884.32,
+          "change_pct": -10.78
+        },
+        "2026-10-12": {
+          "matched_date": "2026-10-12",
+          "price": 25884.32,
+          "change_pct": -10.78
+        },
+        "2026-10-14": {
+          "matched_date": "2026-10-14",
+          "price": 25909.26,
+          "change_pct": -10.86
+        },
+        "2026-10-17": {
+          "matched_date": "2026-10-19",
+          "price": 25445.35,
+          "change_pct": -9.24
+        },
+        "2026-10-18": {
+          "matched_date": "2026-10-19",
+          "price": 25445.35,
+          "change_pct": -9.24
+        },
+        "2026-10-30": {
+          "matched_date": "2026-10-30",
+          "price": 25310.0,
+          "change_pct": -8.75
+        },
+        "2026-10-31": {
+          "matched_date": "2026-11-02",
+          "price": 25355.0,
+          "change_pct": -8.91
+        },
+        "2026-11-07": {
+          "matched_date": "2026-11-09",
+          "price": 24750.0,
+          "change_pct": -6.69
+        },
+        "2026-11-13": {
+          "matched_date": "2026-11-13",
+          "price": 25120.0,
+          "change_pct": -8.06
+        },
+        "2026-11-21": {
+          "matched_date": "2026-11-23",
+          "price": 23585.0,
+          "change_pct": -2.08
+        },
+        "2026-11-27": {
+          "matched_date": "2026-11-27",
+          "price": 24265.0,
+          "change_pct": -4.82
+        },
+        "2026-11-28": {
+          "matched_date": "2026-11-30",
+          "price": 24185.0,
+          "change_pct": -4.51
+        },
+        "2026-11-30": {
+          "matched_date": "2026-11-30",
+          "price": 24185.0,
+          "change_pct": -4.51
+        },
+        "2026-12-01": {
+          "matched_date": "2026-12-01",
+          "price": 24130.0,
+          "change_pct": -4.29
+        },
+        "2026-12-03": {
+          "matched_date": "2026-12-03",
+          "price": 24240.0,
+          "change_pct": -4.72
+        },
+        "2026-12-04": {
+          "matched_date": "2026-12-04",
+          "price": 23990.0,
+          "change_pct": -3.73
+        },
+        "2026-12-05": {
+          "matched_date": "2026-12-07",
+          "price": 23700.0,
+          "change_pct": -2.55
+        },
+        "2026-12-07": {
+          "matched_date": "2026-12-07",
+          "price": 23700.0,
+          "change_pct": -2.55
+        },
+        "2026-12-09": {
+          "matched_date": "2026-12-09",
+          "price": 23590.0,
+          "change_pct": -2.1
+        },
+        "2026-12-11": {
+          "matched_date": "2026-12-11",
+          "price": 23095.0,
+          "change_pct": 0.0
+        },
+        "2026-12-12": {
+          "matched_date": "2026-12-11",
+          "price": 23095.0,
+          "change_pct": 0.0
+        }
+      },
+      "timestamp": "2026-12-12T20:11:54.732150"
+    },
+    "TIGER_NDX": {
+      "ticker": "133690.KS",
+      "current": 151275.0,
+      "latest_date": "2026-12-11",
+      "1y_ago": 163822.34,
+      "change_pct_3m": -13.22,
+      "change_pct_6m": -22.03,
+      "change_pct_1y": -7.66,
+      "ma200": 177386.62,
+      "vs_ma200_pct": -14.72,
+      "baselines": {
+        "2026-01-09": {
+          "matched_date": "2026-01-09",
+          "price": 164130.69,
+          "change_pct": -7.83
+        },
+        "2026-01-16": {
+          "matched_date": "2026-01-16",
+          "price": 166791.34,
+          "change_pct": -9.3
+        },
+        "2026-01-23": {
+          "matched_date": "2026-01-23",
+          "price": 165433.67,
+          "change_pct": -8.56
+        },
+        "2026-01-30": {
+          "matched_date": "2026-01-30",
+          "price": 162930.47,
+          "change_pct": -7.15
+        },
+        "2026-02-06": {
+          "matched_date": "2026-02-06",
+          "price": 158787.11,
+          "change_pct": -4.73
+        },
+        "2026-02-13": {
+          "matched_date": "2026-02-13",
+          "price": 157074.0,
+          "change_pct": -3.69
+        },
+        "2026-02-27": {
+          "matched_date": "2026-02-27",
+          "price": 158413.61,
+          "change_pct": -4.51
+        },
+        "2026-03-06": {
+          "matched_date": "2026-03-06",
+          "price": 163363.73,
+          "change_pct": -7.4
+        },
+        "2026-03-13": {
+          "matched_date": "2026-03-13",
+          "price": 161740.25,
+          "change_pct": -6.47
+        },
+        "2026-03-20": {
+          "matched_date": "2026-03-20",
+          "price": 161197.42,
+          "change_pct": -6.16
+        },
+        "2026-04-10": {
+          "matched_date": "2026-04-10",
+          "price": 164090.81,
+          "change_pct": -7.81
+        },
+        "2026-04-17": {
+          "matched_date": "2026-04-17",
+          "price": 172223.14,
+          "change_pct": -12.16
+        },
+        "2026-05-08": {
+          "matched_date": "2026-05-08",
+          "price": 186438.25,
+          "change_pct": -18.86
+        },
+        "2026-05-15": {
+          "matched_date": "2026-05-15",
+          "price": 193778.48,
+          "change_pct": -21.93
+        },
+        "2026-06-12": {
+          "matched_date": "2026-06-12",
+          "price": 197358.86,
+          "change_pct": -23.35
+        },
+        "2026-06-26": {
+          "matched_date": "2026-06-26",
+          "price": 197194.3,
+          "change_pct": -23.29
+        },
+        "2026-07-24": {
+          "matched_date": "2026-07-24",
+          "price": 183860.19,
+          "change_pct": -17.72
+        },
+        "2026-08-07": {
+          "matched_date": "2026-08-07",
+          "price": 184429.64,
+          "change_pct": -17.98
+        },
+        "2026-08-21": {
+          "matched_date": "2026-08-21",
+          "price": 179490.81,
+          "change_pct": -15.72
+        },
+        "2026-09-04": {
+          "matched_date": "2026-09-04",
+          "price": 176769.22,
+          "change_pct": -14.42
+        },
+        "2026-09-11": {
+          "matched_date": "2026-09-11",
+          "price": 173787.94,
+          "change_pct": -12.95
+        },
+        "2026-09-25": {
+          "matched_date": "2026-09-28",
+          "price": 182911.55,
+          "change_pct": -17.3
+        },
+        "2026-10-02": {
+          "matched_date": "2026-10-02",
+          "price": 182826.64,
+          "change_pct": -17.26
+        },
+        "2026-10-08": {
+          "matched_date": "2026-10-08",
+          "price": 183860.36,
+          "change_pct": -17.72
+        },
+        "2026-10-09": {
+          "matched_date": "2026-10-12",
+          "price": 182731.77,
+          "change_pct": -17.21
+        },
+        "2026-10-10": {
+          "matched_date": "2026-10-12",
+          "price": 182731.77,
+          "change_pct": -17.21
+        },
+        "2026-10-12": {
+          "matched_date": "2026-10-12",
+          "price": 182731.77,
+          "change_pct": -17.21
+        },
+        "2026-10-14": {
+          "matched_date": "2026-10-14",
+          "price": 180774.2,
+          "change_pct": -16.32
+        },
+        "2026-10-17": {
+          "matched_date": "2026-10-19",
+          "price": 174232.38,
+          "change_pct": -13.18
+        },
+        "2026-10-18": {
+          "matched_date": "2026-10-19",
+          "price": 174232.38,
+          "change_pct": -13.18
+        },
+        "2026-10-30": {
+          "matched_date": "2026-10-30",
+          "price": 170475.0,
+          "change_pct": -11.26
+        },
+        "2026-10-31": {
+          "matched_date": "2026-11-02",
+          "price": 170205.0,
+          "change_pct": -11.12
+        },
+        "2026-11-07": {
+          "matched_date": "2026-11-09",
+          "price": 160940.0,
+          "change_pct": -6.01
+        },
+        "2026-11-13": {
+          "matched_date": "2026-11-13",
+          "price": 166720.0,
+          "change_pct": -9.26
+        },
+        "2026-11-21": {
+          "matched_date": "2026-11-23",
+          "price": 153575.0,
+          "change_pct": -1.5
+        },
+        "2026-11-27": {
+          "matched_date": "2026-11-27",
+          "price": 158625.0,
+          "change_pct": -4.63
+        },
+        "2026-11-28": {
+          "matched_date": "2026-11-30",
+          "price": 158870.0,
+          "change_pct": -4.78
+        },
+        "2026-11-30": {
+          "matched_date": "2026-11-30",
+          "price": 158870.0,
+          "change_pct": -4.78
+        },
+        "2026-12-01": {
+          "matched_date": "2026-12-01",
+          "price": 158430.0,
+          "change_pct": -4.52
+        },
+        "2026-12-03": {
+          "matched_date": "2026-12-03",
+          "price": 160615.0,
+          "change_pct": -5.82
+        },
+        "2026-12-04": {
+          "matched_date": "2026-12-04",
+          "price": 157740.0,
+          "change_pct": -4.1
+        },
+        "2026-12-05": {
+          "matched_date": "2026-12-07",
+          "price": 155225.0,
+          "change_pct": -2.54
+        },
+        "2026-12-07": {
+          "matched_date": "2026-12-07",
+          "price": 155225.0,
+          "change_pct": -2.54
+        },
+        "2026-12-09": {
+          "matched_date": "2026-12-09",
+          "price": 154115.0,
+          "change_pct": -1.84
+        },
+        "2026-12-11": {
+          "matched_date": "2026-12-11",
+          "price": 151275.0,
+          "change_pct": 0.0
+        },
+        "2026-12-12": {
+          "matched_date": "2026-12-11",
+          "price": 151275.0,
+          "change_pct": 0.0
+        }
+      },
+      "timestamp": "2026-12-12T20:11:55.258668"
     },
     "FRED_FEDFUNDS": {
       "series_id": "FEDFUNDS",
@@ -6362,7 +8120,8 @@
       "yoy_pct": 0.0,
       "diff_1y": 0.0,
       "date": "2026-11-01",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
     },
     "FRED_CPIAUCSL": {
       "series_id": "CPIAUCSL",
@@ -6374,7 +8133,8 @@
       "yoy_pct": 3.73,
       "diff_1y": 12.13,
       "date": "2026-11-01",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
     },
     "FRED_T10Y2Y": {
       "series_id": "T10Y2Y",
@@ -6386,7 +8146,8 @@
       "yoy_pct": -77.42,
       "diff_1y": -0.48,
       "date": "2026-12-11",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
     },
     "FRED_UNRATE": {
       "series_id": "UNRATE",
@@ -6398,7 +8159,8 @@
       "yoy_pct": -11.11,
       "diff_1y": -0.5,
       "date": "2026-11-01",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
     },
     "FRED_WALCL": {
       "series_id": "WALCL",
@@ -6410,7 +8172,8 @@
       "yoy_pct": 3.12,
       "diff_1y": 203804.0,
       "date": "2026-12-09",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
     },
     "FRED_M2SL": {
       "series_id": "M2SL",
@@ -6422,7 +8185,8 @@
       "yoy_pct": 5.89,
       "diff_1y": 1309.7,
       "date": "2026-10-01",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
     },
     "FRED_T5YIFR": {
       "series_id": "T5YIFR",
@@ -6434,7 +8198,8 @@
       "yoy_pct": -4.13,
       "diff_1y": -0.09,
       "date": "2026-12-11",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
     },
     "FRED_BAMLH0A0HYM2": {
       "series_id": "BAMLH0A0HYM2",
@@ -6446,7 +8211,8 @@
       "yoy_pct": 29.21,
       "diff_1y": 0.85,
       "date": "2026-12-10",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
     },
     "FRED_GFDEGDQ188S": {
       "series_id": "GFDEGDQ188S",
@@ -6458,7 +8224,42 @@
       "yoy_pct": 2.51,
       "diff_1y": 2.97,
       "date": "2026-04-01",
-      "source": "FRED 실시간 CSV"
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
+    },
+    "FRED_IRSTCI01KRM156N": {
+      "series_id": "IRSTCI01KRM156N",
+      "name": "한국 단기금리(%)",
+      "unit": "%",
+      "value": 3.03,
+      "raw_latest": 3.029,
+      "prev_value": 3.04,
+      "yoy_pct": 20.39,
+      "diff_1y": 0.51,
+      "date": "2026-10-01",
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
+    },
+    "FRED_IRLTLT01KRM156N": {
+      "series_id": "IRLTLT01KRM156N",
+      "name": "한국 10년 국채금리(%)",
+      "unit": "%",
+      "value": 4.21,
+      "raw_latest": 4.21,
+      "prev_value": 4.45,
+      "yoy_pct": 43.54,
+      "diff_1y": 1.28,
+      "date": "2026-10-01",
+      "source": "FRED 실시간 CSV",
+      "is_fallback": false
+    },
+    "KRX_GOLD_KP": {
+      "krx_krw_per_g": 156960,
+      "intl_krw_per_g": 159324,
+      "kimchi_premium_pct": -1.48,
+      "signal": "🟢 정상 괴리 (KRX 금 매수 적합)",
+      "traded_at": "2026-12-11 15:19",
+      "source": "네이버 금융 KRX 금현물"
     }
   },
   "outlook_2027_2028": [
@@ -6517,7 +8318,7 @@
     }
   ],
   "allocation_proposal": {
-    "generated_at": "2026-12-12 19:45",
+    "generated_at": "2026-12-12 20:13",
     "framework_name": "닻(안전자산)과 돛(공격자산) 동적 바벨 포트폴리오",
     "fx_signal": "🟢 달러 환전 우호 구간",
     "fx_action": "현재 환율 1,324원 (200일선 대비 -7.4%). 장기 평균 대비 내려온 구간이므로 매달 정액 환전 외 여윳돈 분할 환전 유리.",
@@ -6525,6 +8326,48 @@
     "tilt_reasons": [
       "고금리+반도체 200일선 하회(2027 매수대기)로 단기채 +3%p",
       "금 200일선 하회 조정 구간으로 금 +2%p (원화 -2%p)"
+    ],
+    "lecture_trust_score": 55.5,
+    "refuted_mature_count": 9,
+    "counter_thesis_alerts": [
+      {
+        "id": "ct_korea_vs_us",
+        "severity": "high",
+        "title": "한국 증시 vs 미국 증시 상대 성과 반증 중",
+        "related_claims": [
+          "c7_1"
+        ],
+        "message": "강의 원론은 '미국 증시 우위 · 한국 비중 최소화'이나, 강의 기준일 이후 한국 증시(KOSPI)가 미국(SPY)을 아웃퍼폼 중입니다. 원화·한국주 일괄 축소 전 국내 반도체/수출 실적 사이클의 지속성을 함께 점검하세요."
+      },
+      {
+        "id": "ct_dollar_strong",
+        "severity": "medium",
+        "title": "달러 패권 약화(약달러) 논리 단기 반증 중",
+        "related_claims": [
+          "c1_2"
+        ],
+        "message": "달러인덱스(DXY)가 105 이상 강달러를 유지 중입니다. 달러 단기채(닻) 보유는 유리하나 금·비달러 자산의 추격 매수는 속도 조절이 필요합니다."
+      },
+      {
+        "id": "ct_ai_concentration",
+        "severity": "high",
+        "title": "AI 인프라·빅테크 독점 논리 약화/조정 중",
+        "related_claims": [
+          "c5_1",
+          "c5_4"
+        ],
+        "message": "AI 반도체 또는 빅테크 독점(MAGS vs RSP) 우위가 현재 데이터에서 반증되고 있습니다. 미국 주식(돛) 내 SOXX·QQQ 편중을 줄이고 동일가중(RSP)·전력/실물 인프라로 분산하는 반대 시나리오를 병행 검토하세요."
+      },
+      {
+        "id": "ct_commodities",
+        "severity": "medium",
+        "title": "원자재·에너지 상승 논리 다수 반증 (2건)",
+        "related_claims": [
+          "c6_1",
+          "c6_3"
+        ],
+        "message": "에너지·전략광물 일부가 강의 예상과 달리 약세입니다. 원자재/인프라 주식 편입 시 200일선 회복 여부를 확인하며 분할 접근하세요."
+      }
     ],
     "key_rules": [
       "전통적 주식 60 : 장기채 40 폐기 → 미국 3개월 이하 단기채(SGOV 등) + 금을 '닻'으로 대체",
@@ -6560,7 +8403,7 @@
             "vehicles": "KRX 금시장(비과세) 12% + 현물 은 ETF(SLV 등) 3%",
             "role": "닻 (통화가치 하락 헷지)",
             "basis": "Part 6-7강: 금 약 10~12% 중심, 은은 악마의 금속이므로 소액 보조",
-            "action": "국제 금 $3,744/oz (200일선 대비 -13.9% 조정 구간). KRX 금시장 김치프리미엄 확인 후 목표 비중(10~12%)까지 분할 매수 적기.",
+            "action": "국제 금 $3,744/oz (200일선 -13.9% 조정 구간) · 실시간 KRX 김프 -1.48% (🟢 정상 괴리 (KRX 금 매수 적합)). KRX 금시장 비과세 계좌로 목표 비중(10~12%)까지 분할 매수 적기.",
             "base_pct": 15,
             "delta_pct": 2
           },
@@ -6617,7 +8460,7 @@
             "vehicles": "KRX 금시장(김프 확인) 11~12% + 현물 은 3~4%",
             "role": "닻 (달러 약세·인플레 헷지)",
             "basis": "Part 6-7강: 금 10% 내외 장기 구조 배분 + 은 소액",
-            "action": "국제 금 $3,744/oz (200일선 대비 -13.9% 조정 구간). KRX 금시장 김치프리미엄 확인 후 목표 비중(10~12%)까지 분할 매수 적기.",
+            "action": "국제 금 $3,744/oz (200일선 -13.9% 조정 구간) · 실시간 KRX 김프 -1.48% (🟢 정상 괴리 (KRX 금 매수 적합)). KRX 금시장 비과세 계좌로 목표 비중(10~12%)까지 분할 매수 적기.",
             "base_pct": 15,
             "delta_pct": 2
           },
@@ -6674,7 +8517,7 @@
             "vehicles": "KRX 금시장 7% + 현물 은 3%",
             "role": "닻 (필수 통화 헷지)",
             "basis": "Part 6-7강: 금 최소 10% 내외 구조 보유",
-            "action": "국제 금 $3,744/oz (200일선 대비 -13.9% 조정 구간). KRX 금시장 김치프리미엄 확인 후 목표 비중(10~12%)까지 분할 매수 적기.",
+            "action": "국제 금 $3,744/oz (200일선 -13.9% 조정 구간) · 실시간 KRX 김프 -1.48% (🟢 정상 괴리 (KRX 금 매수 적합)). KRX 금시장 비과세 계좌로 목표 비중(10~12%)까지 분할 매수 적기.",
             "base_pct": 10,
             "delta_pct": 2
           },
@@ -6713,12 +8556,16 @@
       "title": "본전 기다리는 사이 주도주가 바뀝니다 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=K1tGT9FFGlQ",
       "published_date": "2026-12-12",
+      "days_elapsed": 0,
+      "is_maturing": true,
       "topic": "거시경제 종합",
+      "direction": "caution",
       "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
       "primary_key": "SPY",
       "pct_since_publish": 0.0,
-      "verdict": "✅ 변동성 경계 부합",
-      "score": 80,
+      "verdict": "⏳ 관찰중 (🟡 주시·혼조)",
+      "raw_verdict": "🟡 주시·혼조",
+      "score": 58,
       "evidence": [
         "SPY 현재 705.29 (영상일 2026-12-11 대비 +0.0% · 200일선 -3.8%)",
         "보조지표 US10Y 현재 4.88 (영상일 대비 +0.0%)"
@@ -6733,12 +8580,16 @@
       "title": "반토막 난 주식, 지금 사면 부자될까? (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=6VNVFXXpGe8",
       "published_date": "2026-12-05",
+      "days_elapsed": 7,
+      "is_maturing": true,
       "topic": "AI · 반도체 · 미국주식",
+      "direction": "caution",
       "hypothesis": "단기 변동성·조정 경계(바닥 확인 후 분할 대응)",
       "primary_key": "QQQ",
       "pct_since_publish": -0.56,
-      "verdict": "✅ 변동성 경계 부합",
-      "score": 80,
+      "verdict": "⏳ 관찰중 (✅ 조정·변동성 경계 부합)",
+      "raw_verdict": "✅ 조정·변동성 경계 부합",
+      "score": 82,
       "evidence": [
         "QQQ 현재 640.57 (영상일 2026-12-07 대비 -0.6% · 200일선 -6.5%)",
         "보조지표 SOXX 현재 133.75 (영상일 대비 +1.4%)"
@@ -6755,11 +8606,15 @@
       "title": "데드캣 바운스였나? 주가 급락의 진짜 이유 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=TUmMu6NK7tg",
       "published_date": "2026-12-03",
+      "days_elapsed": 9,
+      "is_maturing": true,
       "topic": "한국 증시 · 코스피",
+      "direction": "bearish",
       "hypothesis": "코스피 변동성·데드캣 바운스 경계(추세 전환 확인 필요)",
       "primary_key": "KOSPI",
       "pct_since_publish": -8.23,
-      "verdict": "✅ 예측 부합",
+      "verdict": "⏳ 관찰중 (✅ 예측 부합)",
+      "raw_verdict": "✅ 예측 부합",
       "score": 85,
       "evidence": [
         "KOSPI 현재 5,064.32 (영상일 2026-12-03 대비 -8.2% · 200일선 -22.2%)",
@@ -6777,11 +8632,15 @@
       "title": "20조로 증시 떠받치면 대출 금리 오르는 이유 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=wGrJtQzNjOo",
       "published_date": "2026-11-30",
+      "days_elapsed": 12,
+      "is_maturing": true,
       "topic": "한국 증시 · 코스피",
+      "direction": "bearish",
       "hypothesis": "코스피 변동성·데드캣 바운스 경계(추세 전환 확인 필요)",
       "primary_key": "KOSPI",
       "pct_since_publish": -3.0,
-      "verdict": "✅ 예측 부합",
+      "verdict": "⏳ 관찰중 (✅ 예측 부합)",
+      "raw_verdict": "✅ 예측 부합",
       "score": 85,
       "evidence": [
         "KOSPI 현재 5,064.32 (영상일 2026-11-30 대비 -3.0% · 200일선 -22.2%)",
@@ -6799,12 +8658,16 @@
       "title": "연준의 도박, 금리 올려 금리 잡겠다고? (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=jSM8ynU4sw0",
       "published_date": "2026-11-28",
+      "days_elapsed": 14,
+      "is_maturing": false,
       "topic": "금리 · 연준 · 물가",
+      "direction": "low_rate",
       "hypothesis": "금리 하향 안정 기대",
       "primary_key": "US10Y",
       "pct_since_publish": -0.81,
-      "verdict": "🟡 주시·혼조",
-      "score": 55,
+      "verdict": "❌ 엇갈림",
+      "raw_verdict": "❌ 엇갈림",
+      "score": 34,
       "evidence": [
         "US10Y 현재 4.88 (영상일 2026-11-30 대비 -0.8% · 200일선 +4.7%)",
         "보조지표 TLT 현재 81.78 (영상일 대비 +0.7%)"
@@ -6821,12 +8684,16 @@
       "title": "다들 바닥이라더니 주가는 왜 또 폭락했나? (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=Q0bSxAG_pTI",
       "published_date": "2026-11-21",
+      "days_elapsed": 21,
+      "is_maturing": false,
       "topic": "거시경제 종합",
+      "direction": "caution",
       "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
       "primary_key": "SPY",
       "pct_since_publish": -2.35,
-      "verdict": "✅ 변동성 경계 부합",
-      "score": 80,
+      "verdict": "🟡 주시·혼조",
+      "raw_verdict": "🟡 주시·혼조",
+      "score": 58,
       "evidence": [
         "SPY 현재 705.29 (영상일 2026-11-23 대비 -2.4% · 200일선 -3.8%)",
         "보조지표 US10Y 현재 4.88 (영상일 대비 -0.7%)"
@@ -6843,12 +8710,16 @@
       "title": "젠슨황 스캔들, 단기 호재, 장기 악재 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=BiF09T7Lq9g",
       "published_date": "2026-11-13",
+      "days_elapsed": 29,
+      "is_maturing": false,
       "topic": "AI · 반도체 · 미국주식",
+      "direction": "caution",
       "hypothesis": "단기 변동성·조정 경계(바닥 확인 후 분할 대응)",
       "primary_key": "NVDA",
       "pct_since_publish": -21.56,
-      "verdict": "✅ 변동성 경계 부합",
-      "score": 80,
+      "verdict": "✅ 조정·변동성 경계 부합",
+      "raw_verdict": "✅ 조정·변동성 경계 부합",
+      "score": 82,
       "evidence": [
         "NVDA 현재 127.53 (영상일 2026-11-13 대비 -21.6% · 200일선 -36.1%)",
         "보조지표 SOXX 현재 133.75 (영상일 대비 -10.4%)"
@@ -6865,11 +8736,15 @@
       "title": "코스피 45% 폭락, 이제 주가는 어떻게 되나 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=vNeSr5ZRIc8",
       "published_date": "2026-11-07",
+      "days_elapsed": 35,
+      "is_maturing": false,
       "topic": "한국 증시 · 코스피",
+      "direction": "bearish",
       "hypothesis": "코스피 변동성·데드캣 바운스 경계(추세 전환 확인 필요)",
       "primary_key": "KOSPI",
       "pct_since_publish": 0.91,
       "verdict": "✅ 예측 부합",
+      "raw_verdict": "✅ 예측 부합",
       "score": 85,
       "evidence": [
         "KOSPI 현재 5,064.32 (영상일 2026-11-09 대비 +0.9% · 200일선 -22.2%)",
@@ -6887,12 +8762,16 @@
       "title": "최악의 폭락장에서도 내 돈을 지키는 방법 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=QePWyuBAS9E",
       "published_date": "2026-10-31",
+      "days_elapsed": 42,
+      "is_maturing": false,
       "topic": "거시경제 종합",
+      "direction": "caution",
       "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
       "primary_key": "SPY",
       "pct_since_publish": -6.22,
-      "verdict": "✅ 변동성 경계 부합",
-      "score": 80,
+      "verdict": "✅ 조정·변동성 경계 부합",
+      "raw_verdict": "✅ 조정·변동성 경계 부합",
+      "score": 82,
       "evidence": [
         "SPY 현재 705.29 (영상일 2026-11-02 대비 -6.2% · 200일선 -3.8%)",
         "보조지표 US10Y 현재 4.88 (영상일 대비 -0.2%)"
@@ -6909,12 +8788,16 @@
       "title": "빚더미에 중독된 나라, 결국 이렇게 무너진다 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=uiG6TJFKmvY",
       "published_date": "2026-10-18",
+      "days_elapsed": 55,
+      "is_maturing": false,
       "topic": "거시경제 종합",
+      "direction": "caution",
       "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
       "primary_key": "SPY",
       "pct_since_publish": -7.98,
-      "verdict": "✅ 변동성 경계 부합",
-      "score": 80,
+      "verdict": "✅ 조정·변동성 경계 부합",
+      "raw_verdict": "✅ 조정·변동성 경계 부합",
+      "score": 82,
       "evidence": [
         "SPY 현재 705.29 (영상일 2026-10-19 대비 -8.0% · 200일선 -3.8%)",
         "보조지표 US10Y 현재 4.88 (영상일 대비 -4.9%)"
@@ -6931,12 +8814,16 @@
       "title": "부동산 불패의 비밀, 값싼 돈이 끝났다 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=R4K0qIgCK9Y",
       "published_date": "2026-10-17",
+      "days_elapsed": 56,
+      "is_maturing": false,
       "topic": "거시경제 종합",
+      "direction": "caution",
       "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
       "primary_key": "SPY",
       "pct_since_publish": -7.98,
-      "verdict": "✅ 변동성 경계 부합",
-      "score": 80,
+      "verdict": "✅ 조정·변동성 경계 부합",
+      "raw_verdict": "✅ 조정·변동성 경계 부합",
+      "score": 82,
       "evidence": [
         "SPY 현재 705.29 (영상일 2026-10-19 대비 -8.0% · 200일선 -3.8%)",
         "보조지표 US10Y 현재 4.88 (영상일 대비 -4.9%)"
@@ -6953,12 +8840,16 @@
       "title": "AI 큰손들의 경고, 이제는 반도체보다 돈이 문제다 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=idn71TczNok",
       "published_date": "2026-10-14",
+      "days_elapsed": 59,
+      "is_maturing": false,
       "topic": "AI · 반도체 · 미국주식",
+      "direction": "caution",
       "hypothesis": "밸류에이션·사이클 조정 경계",
       "primary_key": "QQQ",
       "pct_since_publish": -12.12,
-      "verdict": "✅ 변동성 경계 부합",
-      "score": 80,
+      "verdict": "✅ 조정·변동성 경계 부합",
+      "raw_verdict": "✅ 조정·변동성 경계 부합",
+      "score": 82,
       "evidence": [
         "QQQ 현재 640.57 (영상일 2026-10-14 대비 -12.1% · 200일선 -6.5%)",
         "보조지표 SOXX 현재 133.75 (영상일 대비 -22.8%)"
@@ -6975,11 +8866,15 @@
       "title": "한국 증시 또 급락, 언제 반등할까? (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=hTRG4ehA6NU",
       "published_date": "2026-10-12",
+      "days_elapsed": 61,
+      "is_maturing": false,
       "topic": "한국 증시 · 코스피",
+      "direction": "bullish",
       "hypothesis": "한국 증시 반등 및 저점 통과 모색",
       "primary_key": "KOSPI",
       "pct_since_publish": -20.67,
       "verdict": "❌ 엇갈림",
+      "raw_verdict": "❌ 엇갈림",
       "score": 32,
       "evidence": [
         "KOSPI 현재 5,064.32 (영상일 2026-10-12 대비 -20.7% · 200일선 -22.2%)",
@@ -6997,11 +8892,15 @@
       "title": "금락한 금값, 연준이 항복할 때 오른다 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=6M3_5AFWPXk",
       "published_date": "2026-10-10",
+      "days_elapsed": 63,
+      "is_maturing": false,
       "topic": "금리 · 연준 · 물가",
+      "direction": "high_rate",
       "hypothesis": "고금리·장기금리 상승 압력 지속(장기채 주의)",
       "primary_key": "US10Y",
       "pct_since_publish": -6.81,
       "verdict": "✅ 예측 부합",
+      "raw_verdict": "✅ 예측 부합",
       "score": 84,
       "evidence": [
         "US10Y 현재 4.88 (영상일 2026-10-12 대비 -6.8% · 200일선 +4.7%)",
@@ -7019,11 +8918,15 @@
       "title": "사상 최고 찍은 미국 증시, 한국은 왜 먼저 꺾였나? (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=HguDflS-lkE",
       "published_date": "2026-10-09",
+      "days_elapsed": 64,
+      "is_maturing": false,
       "topic": "한국 증시 · 코스피",
+      "direction": "bearish",
       "hypothesis": "코스피 변동성·데드캣 바운스 경계(추세 전환 확인 필요)",
       "primary_key": "KOSPI",
       "pct_since_publish": -20.67,
       "verdict": "✅ 예측 부합",
+      "raw_verdict": "✅ 예측 부합",
       "score": 85,
       "evidence": [
         "KOSPI 현재 5,064.32 (영상일 2026-10-12 대비 -20.7% · 200일선 -22.2%)",
@@ -7041,11 +8944,15 @@
       "title": "돈은 당신을 두번 배신했다...뒤집힌 40년 부의 법칙 (박종훈의 지식한방)",
       "url": "https://www.youtube.com/watch?v=YgMO4F-o37U",
       "published_date": "2026-10-08",
+      "days_elapsed": 65,
+      "is_maturing": false,
       "topic": "금 · 원자재 · 에너지",
+      "direction": "bullish",
       "hypothesis": "실물·원자재 구조적 가치 방어 및 수급 중요성",
       "primary_key": "SILVER",
       "pct_since_publish": -26.7,
       "verdict": "❌ 엇갈림",
+      "raw_verdict": "❌ 엇갈림",
       "score": 32,
       "evidence": [
         "SILVER 현재 43.29 (영상일 2026-10-08 대비 -26.7% · 200일선 -33.3%)",
@@ -7065,9 +8972,13 @@
       "claim_text": "고물가는 일시적이 아닌 구조적 현상(뉴노멀)으로 고착화된다",
       "category": "물가",
       "claim_date": "2026-01-16",
+      "days_elapsed": 330,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": null,
       "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
       "score": 85,
       "evidence": [
         "미국 CPI YoY = 3.73% (2026-11-01, FRED 실시간 CSV)",
@@ -7079,16 +8990,20 @@
       "predicted_direction": "상승지속",
       "threshold_bullish": "CPI YoY > 3.0% 또는 기대인플레 > 2.5%",
       "threshold_bearish": "CPI YoY < 2.0% 안착",
-      "verified_at": "2026-12-12T19:45:19.718576"
+      "verified_at": "2026-12-12T20:13:44.008217"
     },
     {
       "claim_id": "c1_2",
       "claim_text": "달러 패권이 흔들리고 대안 통화(금, 위안, CBDC)가 부상한다",
       "category": "달러/패권",
       "claim_date": "2026-01-23",
+      "days_elapsed": 323,
+      "is_maturing": false,
       "horizon": "장기(2026~2028+)",
+      "horizon_bucket": "long",
       "baseline_change_pct": 8.1,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 28,
       "evidence": [
         "DXY 달러인덱스 현재 105.51 (강의일(2026-01-23) 대비 +8.1% · 최근 3개월 +5.9% · 200일선 대비 +5.0%)",
@@ -7100,54 +9015,66 @@
       "predicted_direction": "달러약세",
       "threshold_bullish": "DXY < 100 (달러 약세 확인)",
       "threshold_bearish": "DXY > 108 (달러 독주 재확인)",
-      "verified_at": "2026-12-12T19:45:19.718576"
+      "verified_at": "2026-12-12T20:13:44.008217"
     },
     {
       "claim_id": "c1_3",
       "claim_text": "금은 달러 패권 약화 시대의 최후 화폐로 가치가 올라간다",
       "category": "금",
       "claim_date": "2026-01-30",
+      "days_elapsed": 316,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -21.1,
-      "verdict": "✅ 확인됨",
-      "score": 78,
+      "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
+      "score": 28,
       "evidence": [
         "금 선물(GC=F) 현재 3,743.7 (강의일(2026-01-30) 대비 -21.1% · 최근 3개월 -13.6% · 200일선 대비 -13.9%)"
       ],
       "notes": [
-        "절대 가격 고공행진 중이나 강의일 대비 단기 조정 여부 점검"
+        "금 가격 급락 또는 강의일 대비 -15% 초과 하락"
       ],
       "predicted_direction": "상승",
       "threshold_bullish": "금 > $2,500/oz 및 강의일 대비 상승",
       "threshold_bearish": "금 < $2,000/oz 또는 고점 대비 추세 붕괴",
-      "verified_at": "2026-12-12T19:45:19.718576"
+      "verified_at": "2026-12-12T20:13:44.008217"
     },
     {
       "claim_id": "c1_4",
       "claim_text": "스테이블코인·디지털 자산이 기존 화폐 질서를 흔들며 성장한다",
       "category": "디지털화폐",
       "claim_date": "2026-01-30",
+      "days_elapsed": 316,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
-      "baseline_change_pct": -43.37,
+      "horizon_bucket": "long",
+      "baseline_change_pct": -43.24,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 30,
       "evidence": [
-        "비트코인(BTC-USD) 현재 47,642.1 (강의일(2026-01-30) 대비 -43.4% · 최근 3개월 -43.1% · 200일선 대비 -31.8%)"
+        "비트코인(BTC-USD) 현재 47,750.61 (강의일(2026-01-30) 대비 -43.2% · 최근 3개월 -42.9% · 200일선 대비 -31.6%)"
       ],
       "notes": [],
       "predicted_direction": "성장",
       "threshold_bullish": "BTC 강의일 대비 상승 및 200일선 상회",
       "threshold_bearish": "강의일 대비 -20% 이상 하락",
-      "verified_at": "2026-12-12T19:45:19.718576"
+      "verified_at": "2026-12-12T20:13:44.008217"
     },
     {
       "claim_id": "c2_1",
       "claim_text": "연준의 금리 인하가 쉽게 이루어지지 않는다(끈적한 물가와 고금리 지속)",
       "category": "금리/연준",
       "claim_date": "2026-02-13",
+      "days_elapsed": 302,
+      "is_maturing": false,
       "horizon": "단기~중기(2026~2027)",
+      "horizon_bucket": "short_mid",
       "baseline_change_pct": null,
       "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
       "score": 84,
       "evidence": [
         "미 기준금리(FEDFUNDS) = 3.88% (2026-11-01, 1년 전 대비 +0.0%p)",
@@ -7159,36 +9086,44 @@
       "predicted_direction": "고금리지속",
       "threshold_bullish": "기준금리 >= 4.0% 유지",
       "threshold_bearish": "기준금리 < 3.0% 급격 인하",
-      "verified_at": "2026-12-12T19:45:19.721577"
+      "verified_at": "2026-12-12T20:13:44.011455"
     },
     {
       "claim_id": "c2_2",
       "claim_text": "원화는 구조적으로 약세 흐름을 보인다(1,300원 이상 상시화)",
       "category": "원화/환율",
       "claim_date": "2026-02-27",
+      "days_elapsed": 288,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -7.58,
-      "verdict": "✅ 확인됨",
-      "score": 78,
+      "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
+      "score": 56,
       "evidence": [
         "USD/KRW 환율 현재 1,323.7 (강의일(2026-02-27) 대비 -7.6% · 최근 3개월 -3.8% · 200일선 대비 -7.4%)"
       ],
       "notes": [
-        "1,300원대 이상 고환율 고착화 확인"
+        "절대 환율은 1,300원대이나 강의일 대비 원화 강세(환율 하락) 진행 중"
       ],
       "predicted_direction": "원화약세",
       "threshold_bullish": "USD/KRW > 1,300원 (고환율 고착)",
       "threshold_bearish": "USD/KRW < 1,220원 (원화 강세 복귀)",
-      "verified_at": "2026-12-12T19:45:19.721577"
+      "verified_at": "2026-12-12T20:13:44.011455"
     },
     {
       "claim_id": "c2_3",
       "claim_text": "달러 자산(미국 주식)이 원화 자산보다 우월한 성과를 낸다",
       "category": "투자전략",
       "claim_date": "2026-02-27",
+      "days_elapsed": 288,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": 22.51,
       "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
       "score": 85,
       "evidence": [
         "SPY(미국 S&P500) 현재 705.29 (강의일(2026-02-27) 대비 +3.6% · 최근 3개월 -6.7% · 200일선 대비 -3.8%)",
@@ -7199,16 +9134,20 @@
       "predicted_direction": "달러자산우위",
       "threshold_bullish": "SPY 수익률 > KOSPI 수익률",
       "threshold_bearish": "KOSPI 초과 수익 지속",
-      "verified_at": "2026-12-12T19:45:19.721577"
+      "verified_at": "2026-12-12T20:13:44.011455"
     },
     {
       "claim_id": "c3_1",
       "claim_text": "장단기 금리 역전(역커브) 정상화 이후 시차를 두고 경기침체 리스크가 온다",
       "category": "경기침체",
       "claim_date": "2026-03-20",
+      "days_elapsed": 267,
+      "is_maturing": false,
       "horizon": "중기(2026~2027)",
+      "horizon_bucket": "mid",
       "baseline_change_pct": null,
       "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
       "score": 58,
       "evidence": [
         "10년-2년 금리 스프레드 = +0.14% (2026-12-11)",
@@ -7220,16 +9159,20 @@
       "predicted_direction": "침체경고",
       "threshold_bullish": "금리차 정상화 후 실업률 상승(+0.5%p 이상)",
       "threshold_bearish": "실업률 안정 + 확장 유지(연착륙)",
-      "verified_at": "2026-12-12T19:45:19.722580"
+      "verified_at": "2026-12-12T20:13:44.012874"
     },
     {
       "claim_id": "c3_2",
       "claim_text": "경제 및 산업 사이클은 비선형(J커브)으로 굴곡을 그리며 변동한다",
       "category": "경기사이클",
       "claim_date": "2026-03-13",
+      "days_elapsed": 274,
+      "is_maturing": false,
       "horizon": "중기(2026~2028)",
+      "horizon_bucket": "mid",
       "baseline_change_pct": 0.11,
       "verdict": "⚠️ 경고 진행중",
+      "raw_verdict": "⚠️ 경고 진행중",
       "score": 68,
       "evidence": [
         "XLI(미국 산업재) 현재 163.53 (강의일(2026-03-13) 대비 +0.1% · 최근 3개월 -2.9% · 200일선 대비 -5.0%)",
@@ -7241,16 +9184,20 @@
       "predicted_direction": "비선형변동",
       "threshold_bullish": "XLI 200일선 상회 및 경기 확장 지속",
       "threshold_bearish": "XLI 200일선 하회(실물 경기 둔화)",
-      "verified_at": "2026-12-12T19:45:19.722580"
+      "verified_at": "2026-12-12T20:13:44.012874"
     },
     {
       "claim_id": "c3_3",
       "claim_text": "현 시점은 신용·변동성 측면에서 위기 전조 신호를 주시해야 하는 국면이다",
       "category": "시장위험",
       "claim_date": "2026-04-10",
+      "days_elapsed": 246,
+      "is_maturing": false,
       "horizon": "단기~중기(2026~2027)",
+      "horizon_bucket": "short_mid",
       "baseline_change_pct": null,
       "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
       "score": 58,
       "evidence": [
         "VIX 공포지수 = 23.25 (200일선 대비 23.0%)",
@@ -7263,16 +9210,20 @@
       "predicted_direction": "위험주시",
       "threshold_bullish": "VIX > 25 또는 하이일드 스프레드 > 4.5%",
       "threshold_bearish": "VIX < 16 및 스프레드 < 3.2% (안정)",
-      "verified_at": "2026-12-12T19:45:19.723579"
+      "verified_at": "2026-12-12T20:13:44.012874"
     },
     {
       "claim_id": "c4_1",
       "claim_text": "미국 부채/GDP 비율이 위험 임계치(120%+)에 도달해 장기채 불안을 야기한다",
       "category": "미국부채",
       "claim_date": "2026-04-17",
+      "days_elapsed": 239,
+      "is_maturing": false,
       "horizon": "장기(2026~2028+)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -3.08,
       "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
       "score": 88,
       "evidence": [
         "미국 연방부채/GDP = 121.19% (2026-04-01)",
@@ -7284,34 +9235,44 @@
       "predicted_direction": "부채불안",
       "threshold_bullish": "부채/GDP > 120% 및 TLT 약세(금리 상승)",
       "threshold_bearish": "재정 안정화 및 장기채 강세 전환",
-      "verified_at": "2026-12-12T19:45:19.724580"
+      "verified_at": "2026-12-12T20:13:44.014892"
     },
     {
       "claim_id": "c4_2",
       "claim_text": "장기 채권 금리가 추세적 상승 압력(금리 반란)을 보인다",
       "category": "장기금리",
       "claim_date": "2026-05-08",
+      "days_elapsed": 218,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": 11.89,
-      "verdict": "🟡 부분확인",
-      "score": 68,
+      "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
+      "score": 80,
       "evidence": [
         "미 10년 국채금리(^TNX) 현재 4.88 (강의일(2026-05-08) 대비 +11.9% · 최근 3개월 -2.3% · 200일선 대비 +4.7%)"
       ],
-      "notes": [],
+      "notes": [
+        "10년물 4.5% 이상 고금리 유지 및 강의일 대비 상승"
+      ],
       "predicted_direction": "금리상승",
       "threshold_bullish": "10년 금리 > 4.5% (5% 돌파 시 강력 확인)",
       "threshold_bearish": "10년 금리 < 3.5% (하향 안정)",
-      "verified_at": "2026-12-12T19:45:19.724580"
+      "verified_at": "2026-12-12T20:13:44.014892"
     },
     {
       "claim_id": "c4_3",
       "claim_text": "일본 엔화와 BOJ 정책 변화가 글로벌 금리·캐리 충격을 촉발한다",
       "category": "일본/엔화",
       "claim_date": "2026-05-15",
+      "days_elapsed": 211,
+      "is_maturing": false,
       "horizon": "중기(2026~2027)",
+      "horizon_bucket": "mid",
       "baseline_change_pct": 2.01,
       "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
       "score": 52,
       "evidence": [
         "USD/JPY 환율 현재 161.56 (강의일(2026-05-15) 대비 +2.0% · 최근 3개월 +4.0% · 200일선 대비 +1.5%)"
@@ -7322,16 +9283,20 @@
       "predicted_direction": "엔화변동성",
       "threshold_bullish": "USD/JPY < 140 (엔 강세/캐리 청산 가시화)",
       "threshold_bearish": "USD/JPY > 155 (엔 약세 고착)",
-      "verified_at": "2026-12-12T19:45:19.724580"
+      "verified_at": "2026-12-12T20:13:44.014892"
     },
     {
       "claim_id": "c5_1",
       "claim_text": "AI 인프라(반도체, 데이터센터, 전력)가 AI 서비스보다 먼저 수혜를 받는다(곡괭이 전략)",
       "category": "AI투자",
       "claim_date": "2026-06-26",
+      "days_elapsed": 169,
+      "is_maturing": false,
       "horizon": "중기(2026~2027)",
+      "horizon_bucket": "mid",
       "baseline_change_pct": -33.58,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 30,
       "evidence": [
         "NVDA 현재 127.53 (강의일(2026-06-26) 대비 -33.6% · 최근 3개월 -39.8% · 200일선 대비 -36.1%)",
@@ -7344,16 +9309,20 @@
       "predicted_direction": "인프라우위",
       "threshold_bullish": "SOXX/NVDA 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "NVDA·SOXX 동반 하락 및 추세 이탈",
-      "verified_at": "2026-12-12T19:45:19.726578"
+      "verified_at": "2026-12-12T20:13:44.016892"
     },
     {
       "claim_id": "c5_2",
       "claim_text": "미국이 AI·반도체 패권을 유지하고 중국 테크는 규제 압박을 받는다",
       "category": "미중AI패권",
       "claim_date": "2026-07-24",
+      "days_elapsed": 141,
+      "is_maturing": false,
       "horizon": "장기(2026~2028+)",
+      "horizon_bucket": "long",
       "baseline_change_pct": 8.55,
       "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
       "score": 65,
       "evidence": [
         "QQQ(미국 나스닥100) 현재 640.57 (강의일(2026-07-24) 대비 -6.3% · 최근 3개월 -9.0% · 200일선 대비 -6.5%)",
@@ -7364,16 +9333,20 @@
       "predicted_direction": "미국우위",
       "threshold_bullish": "미국 테크(QQQ/SOXX) 수익률 > 중국 테크(KWEB)",
       "threshold_bearish": "중국 테크(KWEB)의 급격한 초과 수익",
-      "verified_at": "2026-12-12T19:45:19.726578"
+      "verified_at": "2026-12-12T20:13:44.016892"
     },
     {
       "claim_id": "c5_3",
       "claim_text": "AI 확산에 따라 고용 구조 재편 및 일자리 양극화가 심화된다",
       "category": "고용/양극화",
       "claim_date": "2026-08-21",
+      "days_elapsed": 113,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": null,
       "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
       "score": 54,
       "evidence": [
         "미국 실업률 = 4.0% (1년 변화: -0.50%p)",
@@ -7385,16 +9358,20 @@
       "predicted_direction": "양극화심화",
       "threshold_bullish": "실업률 상승세 전환(+0.5%p 이상) + 빅테크 고수익",
       "threshold_bearish": "실업률 하락 및 광범위 고용 호황",
-      "verified_at": "2026-12-12T19:45:19.726578"
+      "verified_at": "2026-12-12T20:13:44.016892"
     },
     {
       "claim_id": "c5_4",
       "claim_text": "AI 한계비용 하락으로 소수 빅테크 플랫폼의 시장 독점이 심화된다",
       "category": "AI독점",
       "claim_date": "2026-08-07",
+      "days_elapsed": 127,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -5.68,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 32,
       "evidence": [
         "MAGS(빅테크7) 현재 62.9 (강의일(2026-08-07) 대비 -9.0% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)",
@@ -7407,16 +9384,20 @@
       "predicted_direction": "독점심화",
       "threshold_bullish": "MAGS 수익률 > RSP (초대형 기술주 쏠림 지속)",
       "threshold_bearish": "RSP > MAGS (독점 완화·시장 확산)",
-      "verified_at": "2026-12-12T19:45:19.727581"
+      "verified_at": "2026-12-12T20:13:44.016892"
     },
     {
       "claim_id": "c6_1",
       "claim_text": "광물(리튬, 희토류)이 전략 무기가 되어 관련 자산과 공급망 긴장이 지속된다",
       "category": "광물무기화",
       "claim_date": "2026-09-25",
+      "days_elapsed": 78,
+      "is_maturing": false,
       "horizon": "장기(2026~2028+)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -33.51,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 32,
       "evidence": [
         "REMX(희토류/전략광물) 현재 44.32 (강의일(2026-09-25) 대비 -33.5% · 최근 3개월 -35.1% · 200일선 대비 -42.7%)",
@@ -7426,35 +9407,45 @@
       "predicted_direction": "공급불안",
       "threshold_bullish": "REMX·LIT 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "공급 과잉으로 동반 하락",
-      "verified_at": "2026-12-12T19:45:19.731586"
+      "verified_at": "2026-12-12T20:13:44.019096"
     },
     {
       "claim_id": "c6_2",
       "claim_text": "구리 수요가 AI·전기화로 급증해 공급 부족과 가격 강세가 지속된다",
       "category": "구리",
       "claim_date": "2026-10-02",
+      "days_elapsed": 71,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -16.99,
-      "verdict": "✅ 확인됨",
-      "score": 90,
+      "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
+      "score": 62,
       "evidence": [
         "구리 선물(HG=F) 현재 5.39 (강의일(2026-10-02) 대비 -17.0% · 최근 3개월 -15.4% · 200일선 대비 -13.1%)",
         "톤당 환산 가격 ≈ $11,883/t (기준 $10,000/t)"
       ],
-      "notes": [],
+      "notes": [
+        "톤당 $10,000 이상이나 강의일 대비 -5% 초과 조정"
+      ],
       "predicted_direction": "상승",
       "threshold_bullish": "구리 > $10,000/t",
       "threshold_bearish": "구리 < $8,000/t",
-      "verified_at": "2026-12-12T19:45:19.731586"
+      "verified_at": "2026-12-12T20:13:44.019096"
     },
     {
       "claim_id": "c6_3",
       "claim_text": "우라늄과 원전 산업이 AI 전력 수요로 장기 상승 추세다",
       "category": "우라늄",
       "claim_date": "2026-10-02",
+      "days_elapsed": 71,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -27.95,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 30,
       "evidence": [
         "우라늄 ETF(URA) 현재 28.67 (강의일(2026-10-02) 대비 -27.9% · 최근 3개월 -31.4% · 200일선 대비 -34.3%)"
@@ -7463,37 +9454,46 @@
       "predicted_direction": "상승",
       "threshold_bullish": "URA 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "URA 지속 하락 및 추세 이탈",
-      "verified_at": "2026-12-12T19:45:19.731586"
+      "verified_at": "2026-12-12T20:13:44.019096"
     },
     {
       "claim_id": "c6_4",
       "claim_text": "은(Silver)이 금보다 높은 변동성을 가지며 산업·AI 수요로 강세를 보인다",
       "category": "은",
       "claim_date": "2026-10-02",
+      "days_elapsed": 71,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -27.82,
-      "verdict": "✅ 확인됨",
-      "score": 88,
+      "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
+      "score": 58,
       "evidence": [
         "은 선물(SI=F) 현재 43.29 (강의일(2026-10-02) 대비 -27.8% · 최근 3개월 -31.5% · 200일선 대비 -33.3%)",
         "금은비 = 86.5 (Gold $3743.7 / Silver $43.29)"
       ],
       "notes": [
+        "은 절대 가격은 $35 이상이나 강의일 대비 -5% 초과 하락",
         "금은비 85 이상 → 금 대비 은 저평가 구간"
       ],
       "predicted_direction": "상승",
       "threshold_bullish": "은 > $35/oz 및 금은비 하락 추세",
       "threshold_bearish": "은 < $22/oz",
-      "verified_at": "2026-12-12T19:45:19.731586"
+      "verified_at": "2026-12-12T20:13:44.019096"
     },
     {
       "claim_id": "c6_5",
       "claim_text": "에너지 비용의 구조적 상승(비용의 바닥 상승)이 인플레 압력을 지지한다",
       "category": "에너지비용",
       "claim_date": "2026-09-11",
+      "days_elapsed": 92,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -22.84,
       "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
       "score": 82,
       "evidence": [
         "WTI 원유(CL=F) 현재 77.2 (강의일(2026-09-11) 대비 -22.8% · 최근 3개월 -27.1% · 200일선 대비 -13.8%)",
@@ -7506,16 +9506,20 @@
       "predicted_direction": "상승",
       "threshold_bullish": "WTI > $75 또는 천연가스/전력 상승",
       "threshold_bearish": "WTI < $60 및 에너지 전반 디플레",
-      "verified_at": "2026-12-12T19:45:19.731586"
+      "verified_at": "2026-12-12T20:13:44.019096"
     },
     {
       "claim_id": "c7_1",
       "claim_text": "한국 증시·경제는 반도체 쏠림과 구조적 취약성으로 미국 대비 상대 리스크가 크다",
       "category": "한국경제",
       "claim_date": "2026-11-27",
+      "days_elapsed": 15,
+      "is_maturing": false,
       "horizon": "중기(2026~2028)",
+      "horizon_bucket": "mid",
       "baseline_change_pct": 6.18,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 28,
       "evidence": [
         "KOSPI 현재 5,064.32 (강의일(2026-11-27) 대비 +3.0% · 최근 3개월 -28.0% · 200일선 대비 -22.2%)",
@@ -7529,16 +9533,20 @@
       "predicted_direction": "취약성",
       "threshold_bullish": "KOSPI가 SPY 대비 부진 또는 반도체 조정 시 급락",
       "threshold_bearish": "KOSPI가 SPY를 크게 상회",
-      "verified_at": "2026-12-12T19:45:19.733582"
+      "verified_at": "2026-12-12T20:13:44.020262"
     },
     {
       "claim_id": "c7_2",
       "claim_text": "유동성 재확대(돈 풀기) 재개 시 달러 약세와 실물자산·인플레 반격이 나타난다",
       "category": "연준/달러",
       "claim_date": "2026-11-13",
+      "days_elapsed": 29,
+      "is_maturing": false,
       "horizon": "중장기(2027~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": null,
       "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
       "score": 85,
       "evidence": [
         "연준 대차대조표(WALCL) = $6,743.1십억 (1년 변화: +3.12%)",
@@ -7551,16 +9559,20 @@
       "predicted_direction": "인플레재점화",
       "threshold_bullish": "M2 YoY > 5% 또는 연준 자산 재확대 전환 + 기대인플레 > 2.5%",
       "threshold_bearish": "QT(자산 축소) 지속 및 M2 증가 둔화",
-      "verified_at": "2026-12-12T19:45:19.733582"
+      "verified_at": "2026-12-12T20:13:44.020262"
     },
     {
       "claim_id": "c7_3",
       "claim_text": "AI 주가가 밸류에이션 조정으로 흔들려도 AI 인프라 투자는 지속된다",
       "category": "AI주가",
       "claim_date": "2026-10-30",
+      "days_elapsed": 43,
+      "is_maturing": false,
       "horizon": "중기(2026~2027)",
+      "horizon_bucket": "mid",
       "baseline_change_pct": -7.23,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 30,
       "evidence": [
         "QQQ(나스닥100) 현재 640.57 (강의일(2026-10-30) 대비 -7.2% · 최근 3개월 -9.0% · 200일선 대비 -6.5%)",
@@ -7572,39 +9584,50 @@
       "predicted_direction": "조정후지속",
       "threshold_bullish": "주가 변동성 속에서도 SOXX·구리·전력 200일선 방어",
       "threshold_bearish": "인프라·원자재·반도체 동반 200일선 붕괴",
-      "verified_at": "2026-12-12T19:45:19.733582"
+      "verified_at": "2026-12-12T20:13:44.020262"
     },
     {
       "claim_id": "c7_4",
       "claim_text": "물가·공사비 상승으로 재건축 분담금이 폭등하며 2027년 하반기~2028년 부동산 구조 변화가 온다",
       "category": "부동산/물가",
       "claim_date": "2026-12-04",
+      "days_elapsed": 8,
+      "is_maturing": true,
       "horizon": "중장기(2027~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": null,
-      "verdict": "✅ 확인됨",
+      "verdict": "⏳ 관찰중 (✅ 확인됨)",
+      "raw_verdict": "✅ 확인됨",
       "score": 84,
       "evidence": [
+        "한국 10년 국채금리 = 4.21% (주담대·PF 조달금리 기준)",
+        "한국 단기금리 = 3.03%",
         "미국 CPI YoY = 3.73% (글로벌 인플레 압력)",
         "구리(건축·전기 원자재) ≈ $11,883/t",
         "USD/KRW = 1,324원 (수입 원자재·공사비 환율 변수)",
         "미 10년 국채금리 = 4.88%"
       ],
       "notes": [
-        "고물가·고환율·고금리 동반 유지 → 재건축 공사비·분담금 압박 지속"
+        "한국 고금리·고환율·글로벌 인플레 동반 유지 → 재건축 공사비·분담금 압박 지속",
+        "작성 후 8일 경과(14일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리"
       ],
       "predicted_direction": "구조변화",
       "threshold_bullish": "물가(CPI > 3%) + 원자재/금리 부담 지속 → 재건축·공사비 압박 현실화",
       "threshold_bearish": "물가·금리·원자재 동반 급락으로 공사비 안정",
-      "verified_at": "2026-12-12T19:45:19.733582"
+      "verified_at": "2026-12-12T20:13:44.020262"
     },
     {
       "claim_id": "c7_5",
       "claim_text": "설비투자(CAPEX) 중심 반도체 기업은 호실적에도 주가가 선행 하락하는 사이클을 타며, 복리 기업(미국 플랫폼)과 분리 대응해야 한다",
       "category": "설비투자vs복리",
       "claim_date": "2026-12-11",
+      "days_elapsed": 1,
+      "is_maturing": true,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": null,
-      "verdict": "✅ 확인됨",
+      "verdict": "⏳ 관찰중 (✅ 확인됨)",
+      "raw_verdict": "✅ 확인됨",
       "score": 88,
       "evidence": [
         "KOSPI(설비투자 비중↑) 현재 5,064.32 (강의일(2026-12-11) 대비 +0.0% · 최근 3개월 -28.0% · 200일선 대비 -22.2%)",
@@ -7613,42 +9636,52 @@
         "QQQ(나스닥100) 현재 640.57 (강의일(2026-12-11) 대비 +0.0% · 최근 3개월 -9.0% · 200일선 대비 -6.5%)"
       ],
       "notes": [
-        "반도체·코스피가 200일선을 크게 하회하는 사이클 조정 중이며 복리 플랫폼(MAGS)이 상대 방어"
+        "반도체·코스피가 200일선을 크게 하회하는 사이클 조정 중이며 복리 플랫폼(MAGS)이 상대 방어",
+        "작성 후 1일 경과(14일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리"
       ],
       "predicted_direction": "사이클분리",
       "threshold_bullish": "SOXX·KOSPI 200일선 하회 또는 MAGS/QQQ 대비 약세(사이클 선행 하락)",
       "threshold_bearish": "SOXX·KOSPI가 복리 플랫폼을 압도하며 200일선 강세 유지",
-      "verified_at": "2026-12-12T19:45:19.734579"
+      "verified_at": "2026-12-12T20:13:44.021543"
     },
     {
       "claim_id": "c8_1",
       "claim_text": "코스피 반등(5,500~6,300선)은 증안펀드 기대의 단기 반등(데드캣 바운스)일 수 있어 6,800+ 안착·외국인 순매수 확인 전까지 경계해야 한다",
       "category": "코스피반등",
       "claim_date": "2026-12-04",
+      "days_elapsed": 8,
+      "is_maturing": true,
       "horizon": "단기~중기(2026~2027)",
+      "horizon_bucket": "short_mid",
       "baseline_change_pct": -3.38,
-      "verdict": "✅ 확인됨",
+      "verdict": "⏳ 관찰중 (✅ 확인됨)",
+      "raw_verdict": "✅ 확인됨",
       "score": 84,
       "evidence": [
         "KOSPI 현재 5,064.32 (강의일(2026-12-04) 대비 -3.4% · 최근 3개월 -28.0% · 200일선 대비 -22.2%)",
         "VIX 변동성 = 23.25"
       ],
       "notes": [
-        "KOSPI 5,064 (12월 칼럼 기준선 6,300 및 200일선 하회 → 데드캣 바운스 경계 유효)"
+        "KOSPI 5,064 (12월 칼럼 기준선 6,300 및 200일선 하회 → 데드캣 바운스 경계 유효)",
+        "작성 후 8일 경과(14일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리"
       ],
       "predicted_direction": "변동성경계",
       "threshold_bullish": "KOSPI 6,300 미만 박스권/재하락 또는 200일선 하회(데드캣 경계 유효)",
       "threshold_bearish": "KOSPI 6,800+ 돌파 및 200일선 안착(추세 전환 확인)",
-      "verified_at": "2026-12-12T19:45:19.735581"
+      "verified_at": "2026-12-12T20:13:44.022063"
     },
     {
       "claim_id": "c8_2",
       "claim_text": "AI 곡괭이(GPU·범용 메모리) 가격이 꺾이면 이익의 중심이 AI 플랫폼·희소성 기업(차세대 구글·아마존)으로 이동한다",
       "category": "AI흐름이동",
       "claim_date": "2026-12-07",
+      "days_elapsed": 5,
+      "is_maturing": true,
       "horizon": "중장기(2027~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -2.55,
-      "verdict": "✅ 확인됨",
+      "verdict": "⏳ 관찰중 (✅ 확인됨)",
+      "raw_verdict": "✅ 확인됨",
       "score": 86,
       "evidence": [
         "MAGS(AI 플랫폼/빅테크7) 현재 62.9 (강의일(2026-12-07) 대비 -2.5% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)",
@@ -7658,21 +9691,26 @@
         "200일선 상대 강도(MAGS - NVDA): +30.4%p"
       ],
       "notes": [
-        "곡괭이(NVDA) 조정 속 플랫폼(MAGS) 상대 방어 → 이익 이동 흐름 포착"
+        "곡괭이(NVDA) 조정 속 플랫폼(MAGS) 상대 방어 → 이익 이동 흐름 포착",
+        "작성 후 5일 경과(14일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리"
       ],
       "predicted_direction": "플랫폼이동",
       "threshold_bullish": "MAGS/QQQ가 NVDA/SOXX 대비 초과 성과(이익 이동 현실화)",
       "threshold_bearish": "NVDA/SOXX(곡괭이)의 압도적 재독주 지속",
-      "verified_at": "2026-12-12T19:45:19.735581"
+      "verified_at": "2026-12-12T20:13:44.022063"
     },
     {
       "claim_id": "c8_3",
       "claim_text": "2027년 AI '환멸의 계곡' 진짜 매수 기회는 금리가 낮아지고 기업 이익이 확인될 때 찾아온다",
       "category": "2027매수신호",
       "claim_date": "2026-12-09",
+      "days_elapsed": 3,
+      "is_maturing": true,
       "horizon": "중기(2027~2028)",
+      "horizon_bucket": "mid",
       "baseline_change_pct": null,
-      "verdict": "✅ 확인됨",
+      "verdict": "⏳ 관찰중 (✅ 확인됨)",
+      "raw_verdict": "✅ 확인됨",
       "score": 82,
       "evidence": [
         "미 10년 국채금리(^TNX) 현재 4.88 (강의일(2026-12-09) 대비 -1.1% · 최근 3개월 -2.3% · 200일선 대비 +4.7%)",
@@ -7680,21 +9718,26 @@
         "QQQ(나스닥100) 현재 640.57 (강의일(2026-12-09) 대비 -2.0% · 최근 3개월 -9.0% · 200일선 대비 -6.5%)"
       ],
       "notes": [
-        "미 10년 금리 4.88% 고공행진 → 아직 '그날' 전, 단기채로 실탄을 지키는 대기 구간"
+        "미 10년 금리 4.88% 고공행진 → 아직 '그날' 전, 단기채로 실탄을 지키는 대기 구간",
+        "작성 후 3일 경과(14일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리"
       ],
       "predicted_direction": "금리하락대기",
       "threshold_bullish": "고금리 지속(^TNX > 4.3%) → 아직 실탄(단기채) 지키며 기회 대기 구간",
       "threshold_bearish": "금리 하락(^TNX < 4.0%) + QQQ 200일선 돌파 → '그날' 매수 신호 점등",
-      "verified_at": "2026-12-12T19:45:19.736581"
+      "verified_at": "2026-12-12T20:13:44.023081"
     },
     {
       "claim_id": "c8_4",
       "claim_text": "11/30 코스피 급등의 절반은 정해진 돈(MSCI·자사주)으로, 미국 금리 하락 등 '와야 할 돈' 유입 전까지 추세 전환이 어렵다",
       "category": "급등영수증",
       "claim_date": "2026-12-01",
+      "days_elapsed": 11,
+      "is_maturing": true,
       "horizon": "단기~중기(2026.12~2027.04)",
+      "horizon_bucket": "short_mid",
       "baseline_change_pct": -4.17,
-      "verdict": "✅ 확인됨",
+      "verdict": "⏳ 관찰중 (✅ 확인됨)",
+      "raw_verdict": "✅ 확인됨",
       "score": 85,
       "evidence": [
         "KOSPI 현재 5,064.32 (강의일(2026-12-01) 대비 -4.2% · 최근 3개월 -28.0% · 200일선 대비 -22.2%)",
@@ -7702,21 +9745,26 @@
         "USD/KRW = 1,324원"
       ],
       "notes": [
-        "12/1 레터 이후 코스피 정체/하락 + 미 금리 고공행진 → 정해진 돈 소진 후 새 돈 대기 구간"
+        "12/1 레터 이후 코스피 정체/하락 + 미 금리 고공행진 → 정해진 돈 소진 후 새 돈 대기 구간",
+        "작성 후 11일 경과(14일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리"
       ],
       "predicted_direction": "수급경계",
       "threshold_bullish": "KOSPI 레터일 대비 하락/횡보 + 미 금리 4.3% 이상(외국인 새 돈 대기)",
       "threshold_bearish": "KOSPI +10% 이상 돌파 및 미 금리 4.0% 하회(진짜 새 돈 유입)",
-      "verified_at": "2026-12-12T19:45:19.736581"
+      "verified_at": "2026-12-12T20:13:44.023081"
     },
     {
       "claim_id": "c8_5",
       "claim_text": "폭락·조정장에서는 매수가가 아닌 '고객 증가·겨울 버틸 현금·가격 결정력' 3가지 기준의 독점 기업이 살아남는다",
       "category": "아마존3기준",
       "claim_date": "2026-12-12",
+      "days_elapsed": 0,
+      "is_maturing": true,
       "horizon": "중장기(2027~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": null,
-      "verdict": "✅ 확인됨",
+      "verdict": "⏳ 관찰중 (✅ 확인됨)",
+      "raw_verdict": "✅ 확인됨",
       "score": 86,
       "evidence": [
         "MAGS(독점 대형) 현재 62.9 (강의일(2026-12-11) 대비 +0.0% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)",
@@ -7726,12 +9774,13 @@
         "200일선 방어 격차(독점대형 - 고변동테마): +23.9%p"
       ],
       "notes": [
-        "조정장에서 고객·현금·가격결정력이 강한 대형 독점주가 압도적 방어력 입증"
+        "조정장에서 고객·현금·가격결정력이 강한 대형 독점주가 압도적 방어력 입증",
+        "작성 후 0일 경과(14일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리"
       ],
       "predicted_direction": "질적차별화",
       "threshold_bullish": "독점 대형(MAGS/SPY)이 고위험·약세 테마 대비 200일선 상대 강세",
       "threshold_bearish": "고위험 테마가 대형 우량 독점주를 크게 초과 수익",
-      "verified_at": "2026-12-12T19:45:19.736581"
+      "verified_at": "2026-12-12T20:13:44.023081"
     }
   ]
 }

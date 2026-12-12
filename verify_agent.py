@@ -1,11 +1,11 @@
 """
-박종훈 지식한방 강의 검증 에이전트 (v2.0)
+박종훈 지식한방 강의 검증 에이전트 (v2.2)
 =========================================
 1. 정규강의 정리본 서두의 실제 작성 일자(Baseline) 대비 변화 추적
-2. 최근 추세(3개월 / 6개월 / 1년 / 200일 이동평균선) 분리 평가
-3. FRED 공개 CSV 실시간 지표 + yfinance 전체 25개 주장 정량 검증
-4. 2027~2028년 중기 방향성 · 선행지표 패널 산출
-5. 실행 누적 히스토리 인덱스(history_index.json / history_data.js) 생성
+2. 최근 추세(3개월 / 6개월 / 1년 / 200일 이동평균선) + 14일 최소 숙성 분리 평가
+3. FRED 공개 CSV(미국+한국) + yfinance + KRX 금 김치프리미엄 실시간 정량 검증
+4. 2027~2028년 중기 방향성 · 선행지표 · 반대 시나리오(Counter-thesis) 연동
+5. 실행 누적 히스토리 영구 보존(history_index.json) 및 오래된 결과 파일 자동 정리
 
 사용법:
     python verify_agent.py              # 전체 주제 검증
@@ -119,6 +119,8 @@ def get_fred_csv(series_id: str, meta: dict) -> dict:
         "T5YIFR": {"value": 2.13, "date": "2026-12-02", "name": "5년뒤 5년 기대인플레(%)", "unit": "%"},
         "BAMLH0A0HYM2": {"value": 3.51, "date": "2026-12-01", "name": "하이일드 신용스프레드(%)", "unit": "%"},
         "GFDEGDQ188S": {"value": 121.19, "date": "2026-04-01", "name": "미 연방부채/GDP(%)", "unit": "%"},
+        "IRSTCI01KRM156N": {"value": 3.03, "date": "2026-10-01", "name": "한국 단기금리(%)", "unit": "%"},
+        "IRLTLT01KRM156N": {"value": 4.21, "date": "2026-10-01", "name": "한국 10년 국채금리(%)", "unit": "%"},
     }
 
     try:
@@ -178,11 +180,13 @@ def get_fred_csv(series_id: str, meta: dict) -> dict:
             "diff_1y": diff_1y,
             "date": latest_date,
             "source": "FRED 실시간 CSV",
+            "is_fallback": False,
         }
     except Exception as e:
         fb = fallback.get(series_id, {"value": None, "date": "N/A", "name": series_id, "unit": ""}).copy()
         fb["series_id"] = series_id
         fb["source"] = f"기준값 폴백 ({str(e)[:40]})"
+        fb["is_fallback"] = True
         return fb
 
 
@@ -218,6 +222,13 @@ def get_market_snapshot(baseline_dates: list) -> dict:
         "US10Y": "^TNX",          # 미 10년 국채금리
         "TLT": "TLT",             # 미 20년+ 장기국채 ETF
         "HYG": "HYG",             # 하이일드 채권 ETF
+        "SGOV": "SGOV",           # 미국 초단기국채 ETF (수량 자동평가)
+        "SAMSUNG": "005930.KS",   # 삼성전자 (한국 반도체·수량 자동평가)
+        "HYNIX": "000660.KS",     # SK하이닉스 (한국 반도체·수량 자동평가)
+        "KRX_GOLD_ETF": "411060.KS",  # ACE KRX금현물 ETF
+        "KODEX200": "069500.KS",      # KODEX 200 ETF
+        "TIGER_SP500": "360750.KS",   # TIGER 미국S&P500 ETF
+        "TIGER_NDX": "133690.KS",     # TIGER 미국나스닥100 ETF
     }
 
     for name, ticker in tickers.items():
@@ -240,6 +251,8 @@ def get_market_snapshot(baseline_dates: list) -> dict:
         "T5YIFR": {"name": "5년뒤 5년 기대인플레(%)", "unit": "%"},
         "BAMLH0A0HYM2": {"name": "하이일드 신용스프레드(%)", "unit": "%"},
         "GFDEGDQ188S": {"name": "미 연방부채/GDP(%)", "unit": "%"},
+        "IRSTCI01KRM156N": {"name": "한국 단기금리(%)", "unit": "%"},
+        "IRLTLT01KRM156N": {"name": "한국 10년 국채금리(%)", "unit": "%"},
     }
 
     print("  🏛️ FRED 거시경제 지표 수집 중...")
@@ -248,12 +261,138 @@ def get_market_snapshot(baseline_dates: list) -> dict:
         snapshot[f"FRED_{series_id}"] = res
         print(f"    └─ {meta['name']}: {res.get('value')}{meta.get('unit','')} ({res.get('date')})")
 
+    # KRX 금현물 실시간 시세 및 김치프리미엄(괴리율) 계산
+    snapshot["KRX_GOLD_KP"] = get_krx_gold_kimchi_premium(snapshot)
+    kp = snapshot["KRX_GOLD_KP"]
+    if kp.get("kimchi_premium_pct") is not None:
+        print(f"  🥇 KRX 금 김치프리미엄: 국내 {kp['krx_krw_per_g']:,}원/g vs 국제환산 {kp['intl_krw_per_g']:,}원/g → {kp['kimchi_premium_pct']:+.2f}% ({kp['signal']})")
+    else:
+        print(f"  ⚠️ KRX 금 김치프리미엄 계산 불가: {kp.get('error', '데이터 부족')}")
+
     return snapshot
 
 
+def get_krx_gold_kimchi_premium(snapshot: dict) -> dict:
+    """네이버 금융 KRX 금현물 시세(원/g)와 국제 금(GC=F)×환율 환산가를 비교해 실시간 김치프리미엄 산출"""
+    gold_usd = (snapshot.get("GOLD") or {}).get("current")
+    usd_krw = (snapshot.get("USD_KRW") or {}).get("current")
+    if not gold_usd or not usd_krw:
+        return {"error": "국제 금 또는 환율 데이터 누락"}
+
+    intl_krw_per_g = round((gold_usd * usd_krw) / 31.1034768)
+    try:
+        import requests
+        url = "https://m.stock.naver.com/front-api/marketIndex/productDetail?category=metals&reutersCode=M04020000"
+        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+        resp.raise_for_status()
+        res = resp.json().get("result", {})
+        raw_price = str(res.get("closePrice", "")).replace(",", "").strip()
+        krx_krw_per_g = int(round(float(raw_price)))
+        traded_at = str(res.get("localTradedAt", ""))[:16].replace("T", " ")
+        kp_pct = round(((krx_krw_per_g - intl_krw_per_g) / intl_krw_per_g) * 100, 2)
+
+        if kp_pct >= 5.0:
+            signal = "🔴 김프 과열 (추격 매수 주의)"
+        elif kp_pct >= 2.0:
+            signal = "🟡 김프 다소 높음 (분할 접근)"
+        elif kp_pct >= -2.0:
+            signal = "🟢 정상 괴리 (KRX 금 매수 적합)"
+        else:
+            signal = "🟢 역프리미엄 (KRX 금 매수 유리)"
+
+        return {
+            "krx_krw_per_g": krx_krw_per_g,
+            "intl_krw_per_g": intl_krw_per_g,
+            "kimchi_premium_pct": kp_pct,
+            "signal": signal,
+            "traded_at": traded_at,
+            "source": "네이버 금융 KRX 금현물",
+        }
+    except Exception as e:
+        return {
+            "intl_krw_per_g": intl_krw_per_g,
+            "error": f"KRX 금현물 조회 실패 ({str(e)[:40]})",
+        }
+
+
 # ─────────────────────────────────────────
-# 기준일/추세 헬퍼
+# 기준일/추세 · 시계 분류 · 데이터 건전성 헬퍼
 # ─────────────────────────────────────────
+
+MATURITY_MIN_DAYS = 14
+
+
+def _days_elapsed(date_str: str, ref_date: datetime.date = None):
+    """기준일로부터 경과 일수 계산"""
+    if not date_str:
+        return None
+    try:
+        dt = datetime.datetime.strptime(date_str[:10], "%Y-%m-%d").date()
+        ref = ref_date or datetime.date.today()
+        return (ref - dt).days
+    except Exception:
+        return None
+
+
+def _classify_horizon(horizon: str) -> str:
+    """예측 시계 문자열을 short_mid / mid / long 3개 버킷으로 분류"""
+    h = (horizon or "").strip()
+    if h.startswith("단기"):
+        return "short_mid"
+    if h.startswith("장기") or h.startswith("중장기"):
+        return "long"
+    return "mid"
+
+
+def build_data_health(snapshot: dict) -> dict:
+    """yfinance 수집 실패 및 FRED 폴백 발생 여부를 점검해 대시보드 경고용 메타데이터 생성"""
+    yf_failed = []
+    fred_fallback = []
+    total_yf = 0
+    total_fred = 0
+
+    for k, v in snapshot.items():
+        if not isinstance(v, dict) or k == "KRX_GOLD_KP":
+            continue
+        if k.startswith("FRED_"):
+            total_fred += 1
+            if v.get("is_fallback") or "폴백" in str(v.get("source", "")):
+                fred_fallback.append({
+                    "key": k,
+                    "name": v.get("name", k),
+                    "date": v.get("date", "N/A"),
+                    "source": v.get("source", "폴백"),
+                })
+        else:
+            total_yf += 1
+            if "error" in v or v.get("current") is None:
+                yf_failed.append({
+                    "key": k,
+                    "error": v.get("error", "종가 없음"),
+                })
+
+    is_healthy = (len(yf_failed) == 0 and len(fred_fallback) == 0)
+    warnings_list = []
+    if fred_fallback:
+        names = ", ".join(x["name"] for x in fred_fallback[:4])
+        extra = f" 외 {len(fred_fallback) - 4}건" if len(fred_fallback) > 4 else ""
+        warnings_list.append(f"FRED 거시지표 {len(fred_fallback)}건이 실시간이 아닌 기준값 폴백으로 대체됨 ({names}{extra})")
+    if yf_failed:
+        names = ", ".join(x["key"] for x in yf_failed[:5])
+        extra = f" 외 {len(yf_failed) - 5}건" if len(yf_failed) > 5 else ""
+        warnings_list.append(f"시장 티커 {len(yf_failed)}건 수집 실패 ({names}{extra})")
+
+    return {
+        "is_healthy": is_healthy,
+        "total_yf": total_yf,
+        "ok_yf": total_yf - len(yf_failed),
+        "total_fred": total_fred,
+        "ok_fred": total_fred - len(fred_fallback),
+        "yfinance_failed": yf_failed,
+        "fred_fallback": fred_fallback,
+        "warning_message": " · ".join(warnings_list) if warnings_list else "모든 실시간 시장·FRED 지표가 정상 수집되었습니다.",
+    }
+
 
 def _base_info(snap_item: dict, claim_date: str):
     """특정 자산의 강의 기준일 대비 수익률 반환"""
@@ -329,21 +468,30 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
         if "current" in gold:
             evidence.append(_fmt_trend("금 선물(GC=F)", gold, claim_date))
 
-    elif cid == "c1_3":  # 금 가격 상승
+    elif cid == "c1_3":  # 금 가격 상승 (절대 레벨 편향 제거: 방향성 + 레벨 병행)
         gold = snapshot.get("GOLD", {})
         if "current" in gold:
             b = _base_info(gold, claim_date)
             baseline_change_pct = b["change_pct"] if b else None
             evidence.append(_fmt_trend("금 선물(GC=F)", gold, claim_date))
-            if gold["current"] > 2500 and (baseline_change_pct is None or baseline_change_pct >= 0):
-                verdict, score = "✅ 확인됨", 92
-            elif gold["current"] > 2500:
-                verdict, score = "✅ 확인됨", 78
-                notes.append("절대 가격 고공행진 중이나 강의일 대비 단기 조정 여부 점검")
-            elif gold["current"] > 2000:
-                verdict, score = "🟡 부분확인", 60
+            g_cur = gold["current"]
+            if g_cur > 2500 and baseline_change_pct is not None and baseline_change_pct >= 5:
+                verdict, score = "✅ 확인됨", 90
+                notes.append("고가격대 유지 및 강의일 이후 뚜렷한 상승(+5% 이상) 모두 충족")
+            elif g_cur > 2500 and (baseline_change_pct is None or baseline_change_pct >= 0):
+                verdict, score = "✅ 확인됨", 80
+                notes.append("절대 가격 강세 및 강의일 대비 상승 유지")
+            elif g_cur > 2500 and baseline_change_pct >= -5:
+                verdict, score = "🟡 부분확인", 64
+                notes.append("절대 가격은 고점권($2,500+)이나 강의일 대비 보합·소폭 조정 구간")
+            elif g_cur > 2500 and baseline_change_pct >= -15:
+                verdict, score = "🟡 부분확인", 50
+                notes.append("절대 가격은 높으나 강의일 대비 하락(-5% 초과) — 방향성 모멘텀 약화")
+            elif g_cur > 2000 and (baseline_change_pct is None or baseline_change_pct >= -15):
+                verdict, score = "🟡 부분확인", 55
             else:
-                verdict, score = "❌ 반증됨", 25
+                verdict, score = "❌ 반증됨", 28
+                notes.append("금 가격 급락 또는 강의일 대비 -15% 초과 하락")
 
     elif cid == "c1_4":  # 디지털 화폐 성장
         btc = snapshot.get("BTC", {})
@@ -380,22 +528,30 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             else:
                 verdict, score = "❌ 반증됨", 25
 
-    elif cid == "c2_2":  # 원화 약세
+    elif cid == "c2_2":  # 원화 약세 (절대 환율 + 강의일 대비 방향성 병행)
         krw = snapshot.get("USD_KRW", {})
         if "current" in krw:
             b = _base_info(krw, claim_date)
             baseline_change_pct = b["change_pct"] if b else None
             evidence.append(_fmt_trend("USD/KRW 환율", krw, claim_date))
             r = krw["current"]
-            if r >= 1350:
-                verdict, score = "✅ 확인됨", 90
+            if r >= 1350 and (baseline_change_pct is None or baseline_change_pct >= -2.0):
+                verdict, score = "✅ 확인됨", 88
+                notes.append("1,350원 이상 고환율 및 강의일 대비 약세 기조 유지")
+            elif r >= 1300 and (baseline_change_pct is not None and baseline_change_pct >= 0):
+                verdict, score = "✅ 확인됨", 80
+                notes.append("1,300원대 고환율 고착 및 강의일 대비 추가 원화 약세")
+            elif r >= 1300 and (baseline_change_pct is not None and baseline_change_pct < -3.0):
+                verdict, score = "🟡 부분확인", 56
+                notes.append("절대 환율은 1,300원대이나 강의일 대비 원화 강세(환율 하락) 진행 중")
             elif r >= 1300:
-                verdict, score = "✅ 확인됨", 78
-                notes.append("1,300원대 이상 고환율 고착화 확인")
+                verdict, score = "🟡 부분확인", 64
+                notes.append("1,300원대 유지 중이나 강의일 대비 소폭 하락·박스권")
             elif r >= 1230:
-                verdict, score = "🟡 부분확인", 52
+                verdict, score = "🟡 부분확인", 50
             else:
                 verdict, score = "❌ 반증됨", 25
+                notes.append("환율 1,230원 하회 — 원화 약세 논리 반증")
 
     elif cid == "c2_3":  # 달러 자산 우위
         spy = snapshot.get("SPY", {})
@@ -504,7 +660,7 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             else:
                 verdict, score = "❌ 반증됨", 30
 
-    elif cid == "c4_2":  # 장기금리 상승 (금리 반란)
+    elif cid == "c4_2":  # 장기금리 상승 (금리 반란 — 레벨 + 방향성 병행)
         us10y = snapshot.get("US10Y", {})
         if "current" in us10y:
             b = _base_info(us10y, claim_date)
@@ -514,10 +670,15 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             if r >= 5.0:
                 verdict, score = "✅ 확인됨", 92
                 notes.append("10년물 5.0% 돌파 — 금리 반란 시나리오 현실화")
+            elif r >= 4.5 and (baseline_change_pct is None or baseline_change_pct >= 0):
+                verdict, score = "✅ 확인됨", 80
+                notes.append("10년물 4.5% 이상 고금리 유지 및 강의일 대비 상승")
             elif r >= 4.2:
-                verdict, score = "🟡 부분확인", 68
+                verdict, score = "🟡 부분확인", 62 if (baseline_change_pct is None or baseline_change_pct >= -3) else 54
+                notes.append("4.2% 이상 고금리 구간이나 5% 돌파 전 공방")
             else:
                 verdict, score = "❌ 반증됨", 25
+                notes.append("미 10년 금리 4.2% 하회 — 장기금리 안정화")
 
     elif cid == "c4_3":  # 일본 엔화 충격
         jpy = snapshot.get("USD_JPY", {})
@@ -644,7 +805,7 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
         else:
             verdict, score = "❌ 반증됨", 32
 
-    elif cid == "c6_2":  # 구리 수요 급증
+    elif cid == "c6_2":  # 구리 수요 급증 (레벨 + 강의일 대비 방향성 병행)
         copper = snapshot.get("COPPER", {})
         if "current" in copper:
             b = _base_info(copper, claim_date)
@@ -654,10 +815,17 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             c_ton = c_usd_lb * 2204.62
             evidence.append(_fmt_trend("구리 선물(HG=F)", copper, claim_date))
             evidence.append(f"톤당 환산 가격 ≈ ${c_ton:,.0f}/t (기준 $10,000/t)")
-            if c_ton > 10000:
-                verdict, score = "✅ 확인됨", 90
+            if c_ton > 10000 and (baseline_change_pct is None or baseline_change_pct >= 0):
+                verdict, score = "✅ 확인됨", 88
+                notes.append("톤당 $10,000 돌파 및 강의일 대비 상승세 유지")
+            elif c_ton > 10000 and baseline_change_pct >= -5:
+                verdict, score = "✅ 확인됨", 78
+                notes.append("톤당 $10,000 상회 유지 (강의일 대비 소폭 숨고르기)")
+            elif c_ton > 10000:
+                verdict, score = "🟡 부분확인", 62
+                notes.append("톤당 $10,000 이상이나 강의일 대비 -5% 초과 조정")
             elif c_ton > 8500:
-                verdict, score = "🟡 부분확인", 65
+                verdict, score = "🟡 부분확인", 60
             else:
                 verdict, score = "❌ 반증됨", 30
 
@@ -676,17 +844,23 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             else:
                 verdict, score = "❌ 반증됨", 30
 
-    elif cid == "c6_4":  # 은 가격 상승
+    elif cid == "c6_4":  # 은 가격 상승 (레벨 + 방향성 병행)
         silver = snapshot.get("SILVER", {})
         gold = snapshot.get("GOLD", {})
         if "current" in silver:
             b = _base_info(silver, claim_date)
             baseline_change_pct = b["change_pct"] if b else None
             evidence.append(_fmt_trend("은 선물(SI=F)", silver, claim_date))
-            if silver["current"] > 35:
+            if silver["current"] > 35 and (baseline_change_pct is None or baseline_change_pct >= 0):
                 verdict, score = "✅ 확인됨", 88
+            elif silver["current"] > 35 and baseline_change_pct >= -5:
+                verdict, score = "✅ 확인됨", 76
+                notes.append("은 $35 이상 유지 중 (강의일 대비 소폭 조정)")
+            elif silver["current"] > 35:
+                verdict, score = "🟡 부분확인", 58
+                notes.append("은 절대 가격은 $35 이상이나 강의일 대비 -5% 초과 하락")
             elif silver["current"] > 25:
-                verdict, score = "🟡 부분확인", 60
+                verdict, score = "🟡 부분확인", 56
             else:
                 verdict, score = "❌ 반증됨", 30
         if "current" in silver and "current" in gold and silver["current"] > 0:
@@ -794,11 +968,17 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
         else:
             verdict, score = "❌ 반증됨", 30
 
-    elif cid == "c7_4":  # 부동산·재건축 공사비 압박 & 2027 하반기 변화
+    elif cid == "c7_4":  # 부동산·재건축 공사비 압박 & 2027 하반기 변화 (한국 국채금리 직접 반영)
         cpi = snapshot.get("FRED_CPIAUCSL", {}).get("value")
         copper = snapshot.get("COPPER", {})
         krw = snapshot.get("USD_KRW", {})
         us10y = snapshot.get("US10Y", {})
+        kr10y = snapshot.get("FRED_IRLTLT01KRM156N", {}).get("value")
+        kr_short = snapshot.get("FRED_IRSTCI01KRM156N", {}).get("value")
+        if kr10y is not None:
+            evidence.append(f"한국 10년 국채금리 = {kr10y}% (주담대·PF 조달금리 기준)")
+        if kr_short is not None:
+            evidence.append(f"한국 단기금리 = {kr_short}%")
         if cpi is not None:
             evidence.append(f"미국 CPI YoY = {cpi}% (글로벌 인플레 압력)")
         if "current" in copper:
@@ -811,15 +991,15 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             evidence.append(f"미 10년 국채금리 = {us10y['current']}%")
 
         pressure = 0
-        if cpi is not None and cpi >= 3.0:
+        if (kr10y is not None and kr10y >= 3.5) or us10y.get("current", 0) >= 4.3:
             pressure += 1
         if krw.get("current", 0) >= 1300:
             pressure += 1
-        if us10y.get("current", 0) >= 4.3:
+        if cpi is not None and cpi >= 3.0:
             pressure += 1
         if pressure >= 2:
             verdict, score = "✅ 확인됨", 84
-            notes.append("고물가·고환율·고금리 동반 유지 → 재건축 공사비·분담금 압박 지속")
+            notes.append("한국 고금리·고환율·글로벌 인플레 동반 유지 → 재건축 공사비·분담금 압박 지속")
         elif pressure == 1:
             verdict, score = "🟡 부분확인", 60
         else:
@@ -983,14 +1163,27 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             else:
                 verdict, score = "❌ 반증됨", 32
 
+    days_elapsed = _days_elapsed(claim_date)
+    is_maturing = (days_elapsed is not None and days_elapsed < MATURITY_MIN_DAYS)
+    horizon_str = claim.get("horizon", "중기(2026~2028)")
+    horizon_bucket = _classify_horizon(horizon_str)
+    raw_verdict = verdict
+    if is_maturing:
+        verdict = f"⏳ 관찰중 ({raw_verdict})"
+        notes.append(f"작성 후 {days_elapsed}일 경과({MATURITY_MIN_DAYS}일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리")
+
     return {
         "claim_id": cid,
         "claim_text": claim["claim"],
         "category": category,
         "claim_date": claim_date,
-        "horizon": claim.get("horizon", "중기(2026~2028)"),
+        "days_elapsed": days_elapsed,
+        "is_maturing": is_maturing,
+        "horizon": horizon_str,
+        "horizon_bucket": horizon_bucket,
         "baseline_change_pct": baseline_change_pct,
         "verdict": verdict,
+        "raw_verdict": raw_verdict,
         "score": score,
         "evidence": evidence if evidence else ["해당 지표 수집 실패"],
         "notes": notes,
@@ -1146,11 +1339,100 @@ def build_outlook_2027_2028(snapshot: dict) -> list:
     return axes
 
 
+def build_counter_thesis_alerts(claim_results: list) -> list:
+    """성숙 주장 중 '반증됨' 상태인 항목을 자산배분 논리와 연결해 반대 시나리오 경고 생성"""
+    if not claim_results:
+        return []
+
+    by_id = {r["claim_id"]: r for r in claim_results if not r.get("is_maturing")}
+    is_refuted = lambda cid: cid in by_id and "❌" in (by_id[cid].get("raw_verdict") or by_id[cid].get("verdict") or "")
+
+    alerts = []
+
+    if is_refuted("c2_3") or is_refuted("c7_1"):
+        ref_ids = [c for c in ["c2_3", "c7_1"] if is_refuted(c)]
+        alerts.append({
+            "id": "ct_korea_vs_us",
+            "severity": "high",
+            "title": "한국 증시 vs 미국 증시 상대 성과 반증 중",
+            "related_claims": ref_ids,
+            "message": "강의 원론은 '미국 증시 우위 · 한국 비중 최소화'이나, 강의 기준일 이후 한국 증시(KOSPI)가 미국(SPY)을 아웃퍼폼 중입니다. 원화·한국주 일괄 축소 전 국내 반도체/수출 실적 사이클의 지속성을 함께 점검하세요.",
+        })
+
+    if is_refuted("c1_2"):
+        alerts.append({
+            "id": "ct_dollar_strong",
+            "severity": "medium",
+            "title": "달러 패권 약화(약달러) 논리 단기 반증 중",
+            "related_claims": ["c1_2"],
+            "message": "달러인덱스(DXY)가 105 이상 강달러를 유지 중입니다. 달러 단기채(닻) 보유는 유리하나 금·비달러 자산의 추격 매수는 속도 조절이 필요합니다.",
+        })
+
+    if is_refuted("c5_1") or is_refuted("c5_4"):
+        ref_ids = [c for c in ["c5_1", "c5_4"] if is_refuted(c)]
+        alerts.append({
+            "id": "ct_ai_concentration",
+            "severity": "high",
+            "title": "AI 인프라·빅테크 독점 논리 약화/조정 중",
+            "related_claims": ref_ids,
+            "message": "AI 반도체 또는 빅테크 독점(MAGS vs RSP) 우위가 현재 데이터에서 반증되고 있습니다. 미국 주식(돛) 내 SOXX·QQQ 편중을 줄이고 동일가중(RSP)·전력/실물 인프라로 분산하는 반대 시나리오를 병행 검토하세요.",
+        })
+
+    commodity_refs = [c for c in ["c6_1", "c6_2", "c6_3", "c6_4", "c6_5"] if is_refuted(c)]
+    if len(commodity_refs) >= 2:
+        alerts.append({
+            "id": "ct_commodities",
+            "severity": "medium",
+            "title": f"원자재·에너지 상승 논리 다수 반증 ({len(commodity_refs)}건)",
+            "related_claims": commodity_refs,
+            "message": "에너지·전략광물 일부가 강의 예상과 달리 약세입니다. 원자재/인프라 주식 편입 시 200일선 회복 여부를 확인하며 분할 접근하세요.",
+        })
+
+    if is_refuted("c1_1") or is_refuted("c2_1") or is_refuted("c4_2"):
+        ref_ids = [c for c in ["c1_1", "c2_1", "c4_2"] if is_refuted(c)]
+        alerts.append({
+            "id": "ct_disinflation",
+            "severity": "medium",
+            "title": "고물가·고금리 지속 논리 약화 신호",
+            "related_claims": ref_ids,
+            "message": "물가·금리가 예상보다 빠르게 안정될 경우, '장기채 전면 배제' 원칙을 재검토하고 중기채/성장주 비중 확대 시나리오를 열어둘 필요가 있습니다.",
+        })
+
+    return alerts
+
+
+def build_horizon_breakdown(claim_results: list) -> dict:
+    """예측 시계(단기~중기 / 중기 / 중장기·장기)별 성숙 주장 적중률 분리 집계"""
+    labels = {
+        "short_mid": "단기~중기 (2026~2027)",
+        "mid": "중기 (2026~2027/28)",
+        "long": "중장기 · 장기 (2026~2028+)",
+    }
+    out = {}
+    for key, label in labels.items():
+        subset = [r for r in claim_results if r.get("horizon_bucket") == key]
+        mature = [r for r in subset if not r.get("is_maturing")]
+        maturing = [r for r in subset if r.get("is_maturing")]
+        avg = round(sum(r["score"] for r in mature) / len(mature), 1) if mature else None
+        out[key] = {
+            "label": label,
+            "total": len(subset),
+            "mature_count": len(mature),
+            "maturing_count": len(maturing),
+            "confirmed": len([r for r in mature if "✅" in r.get("raw_verdict", r.get("verdict", ""))]),
+            "partial": len([r for r in mature if "🟡" in r.get("raw_verdict", r.get("verdict", ""))]),
+            "warning": len([r for r in mature if "⚠️" in r.get("raw_verdict", r.get("verdict", ""))]),
+            "refuted": len([r for r in mature if "❌" in r.get("raw_verdict", r.get("verdict", ""))]),
+            "average_score": avg,
+        }
+    return out
+
+
 # ─────────────────────────────────────────
 # 강의 원칙 + 현재 시장 연동 자산배분 종합 제안
 # ─────────────────────────────────────────
 
-def build_allocation_proposal(snapshot: dict) -> dict:
+def build_allocation_proposal(snapshot: dict, claim_results: list = None) -> dict:
     """Part 4-6강(닻과 돛), Part 6-7강(원칙 변화), Part 7-5강(환전/한국)을 현재 시장 지표와 결합"""
     krw = snapshot.get("USD_KRW", {}).get("current")
     krw_ma = snapshot.get("USD_KRW", {}).get("vs_ma200_pct")
@@ -1190,14 +1472,19 @@ def build_allocation_proposal(snapshot: dict) -> dict:
         f"(미 10년 국채금리 {us10y if us10y is not None else '--'}% — 장기채는 방패 역할 부적합)"
     )
 
-    # (C) 금·실물 닻 시그널 (Part 6-7강: 전체의 약 10% 기준, 단기채 > 금 유지, 김프 주의)
+    # (C) 금·실물 닻 시그널 (Part 6-7강: 전체의 약 10% 기준, 단기채 > 금 유지, 실시간 김프 반영)
+    kp_info = snapshot.get("KRX_GOLD_KP") or {}
+    kp_pct = kp_info.get("kimchi_premium_pct")
+    kp_str = f" · 실시간 KRX 김프 {kp_pct:+.2f}% ({kp_info.get('signal', '')})" if kp_pct is not None else ""
     if gold is not None and gold_ma is not None:
-        if gold_ma < -5.0:
-            gold_action = f"국제 금 ${gold:,.0f}/oz (200일선 대비 {gold_ma:+.1f}% 조정 구간). KRX 금시장 김치프리미엄 확인 후 목표 비중(10~12%)까지 분할 매수 적기."
+        if kp_pct is not None and kp_pct >= 5.0:
+            gold_action = f"국제 금 ${gold:,.0f}/oz (200일선 {gold_ma:+.1f}%){kp_str}. 김프가 과열 구간이므로 KRX 금 신규 추격 매수는 보류하고 괴리 축소 시 분할 매수 권장."
+        elif gold_ma < -5.0:
+            gold_action = f"국제 금 ${gold:,.0f}/oz (200일선 {gold_ma:+.1f}% 조정 구간){kp_str}. KRX 금시장 비과세 계좌로 목표 비중(10~12%)까지 분할 매수 적기."
         elif gold_ma > 10.0:
-            gold_action = f"국제 금 ${gold:,.0f}/oz (200일선 +{gold_ma:.1f}% 과열권). 신규 추격 매수는 자제하고 목표 비중 초과분 리밸런싱 검토."
+            gold_action = f"국제 금 ${gold:,.0f}/oz (200일선 +{gold_ma:.1f}% 과열권){kp_str}. 신규 추격 매수는 자제하고 목표 비중 초과분 리밸런싱 검토."
         else:
-            gold_action = f"국제 금 ${gold:,.0f}/oz (200일선 대비 {gold_ma:+.1f}%). KRX 금시장 비과세 계좌를 통해 분할 유지."
+            gold_action = f"국제 금 ${gold:,.0f}/oz (200일선 {gold_ma:+.1f}%){kp_str}. KRX 금시장 비과세 계좌를 통해 분할 유지."
     else:
         gold_action = "KRX 금시장(매매차익 비과세) 활용, 은은 금의 보조 비중으로 소액만 편입."
 
@@ -1425,6 +1712,11 @@ def build_allocation_proposal(snapshot: dict) -> dict:
         prof["base_name"] = prof["name"]
         prof["name"] = prof["name"].split("(")[0].strip() + f" (현재 닻 {prof['anchor_pct']}% : 돛 {prof['sail_pct']}%)"
 
+    counter_alerts = build_counter_thesis_alerts(claim_results or [])
+    mature_list = [r for r in (claim_results or []) if not r.get("is_maturing")]
+    lecture_trust_score = round(sum(r["score"] for r in mature_list) / len(mature_list), 1) if mature_list else None
+    refuted_mature_cnt = len([r for r in mature_list if "❌" in r.get("raw_verdict", r.get("verdict", ""))])
+
     return {
         "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "framework_name": "닻(안전자산)과 돛(공격자산) 동적 바벨 포트폴리오",
@@ -1432,6 +1724,9 @@ def build_allocation_proposal(snapshot: dict) -> dict:
         "fx_action": fx_action,
         "tilt_note": tilt_note,
         "tilt_reasons": tilt_reasons,
+        "lecture_trust_score": lecture_trust_score,
+        "refuted_mature_count": refuted_mature_cnt,
+        "counter_thesis_alerts": counter_alerts,
         "key_rules": [
             "전통적 주식 60 : 장기채 40 폐기 → 미국 3개월 이하 단기채(SGOV 등) + 금을 '닻'으로 대체",
             "이자 없는 일반 현금 보유 금지 → 달러 단기채·MMF로 이자를 받으며 폭락장 실탄(드라이파우더) 대기",
@@ -1444,27 +1739,46 @@ def build_allocation_proposal(snapshot: dict) -> dict:
 
 
 # ─────────────────────────────────────────
-# 히스토리 인덱스 갱신
+# 히스토리 인덱스 영구 보존 갱신 & 오래된 결과 파일 자동 경량화
 # ─────────────────────────────────────────
 
 def update_history_index():
-    """results/summary_*.json을 스캔해 날짜별 시계열 히스토리 생성"""
-    summary_files = sorted(glob.glob(os.path.join(RESULTS_DIR, "summary_*.json")))
-    history = []
+    """기존 history_index.json을 보존하면서 results/summary_*.json의 신규 이력을 병합"""
+    history_json = os.path.join(RESULTS_DIR, "history_index.json")
+    by_ts = {}
 
+    # 1. 기존 누적 히스토리 먼저 로드 (오래된 summary_*.json이 정리되어도 시계열 영구 보존)
+    if os.path.exists(history_json):
+        try:
+            with open(history_json, "r", encoding="utf-8") as f:
+                existing = json.load(f)
+            if isinstance(existing, list):
+                for item in existing:
+                    ts = item.get("run_timestamp")
+                    if ts:
+                        by_ts[ts] = item
+        except Exception:
+            pass
+
+    # 2. 남아있는 summary_*.json 스캔 및 최신 데이터 병합
+    summary_files = sorted(glob.glob(os.path.join(RESULTS_DIR, "summary_*.json")))
     for path in summary_files:
         try:
             with open(path, "r", encoding="utf-8") as f:
                 d = json.load(f)
+            ts = d.get("run_timestamp")
+            if not ts:
+                continue
             snap = d.get("market_snapshot", {})
-            history.append({
-                "run_timestamp": d.get("run_timestamp"),
+            by_ts[ts] = {
+                "run_timestamp": ts,
                 "run_date": d.get("run_date"),
                 "total_claims": d.get("total_claims", 0),
                 "confirmed": d.get("confirmed", 0),
                 "partial": d.get("partial", 0),
                 "warning": d.get("warning", 0),
                 "refuted": d.get("refuted", 0),
+                "maturing": d.get("maturing", 0),
                 "average_score": d.get("average_score", 0),
                 "key_markets": {
                     "DXY": snap.get("DXY", {}).get("current"),
@@ -1475,11 +1789,12 @@ def update_history_index():
                     "SPY": snap.get("SPY", {}).get("current"),
                     "KOSPI": snap.get("KOSPI", {}).get("current"),
                 },
-            })
+            }
         except Exception:
             continue
 
-    history_json = os.path.join(RESULTS_DIR, "history_index.json")
+    history = [by_ts[k] for k in sorted(by_ts.keys())]
+
     with open(history_json, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
@@ -1490,6 +1805,42 @@ def update_history_index():
         f.write(";\n")
 
     return history
+
+
+def prune_old_results(keep_summaries: int = 15, keep_theme_runs: int = 3) -> int:
+    """저장소 비대화 방지: 오래된 summary_*.json 및 result_theme_*.json 자동 정리 (히스토리는 history_index.json에 유지)"""
+    removed = 0
+    summary_files = sorted(glob.glob(os.path.join(RESULTS_DIR, "summary_*.json")))
+    if len(summary_files) > keep_summaries:
+        for old_path in summary_files[:-keep_summaries]:
+            try:
+                os.remove(old_path)
+                removed += 1
+            except OSError:
+                pass
+
+    # result_theme_X_YYYYMMDD_HHMMSS.json 은 타임스탬프 기준 최신 keep_theme_runs 회분만 유지
+    theme_files = sorted(glob.glob(os.path.join(RESULTS_DIR, "result_theme_*.json")))
+    ts_set = set()
+    for path in theme_files:
+        base = os.path.basename(path)
+        parts = base.replace(".json", "").split("_")
+        if len(parts) >= 5:
+            ts_set.add(f"{parts[-2]}_{parts[-1]}")
+    keep_ts = set(sorted(ts_set)[-keep_theme_runs:]) if ts_set else set()
+
+    for path in theme_files:
+        base = os.path.basename(path)
+        parts = base.replace(".json", "").split("_")
+        if len(parts) >= 5:
+            file_ts = f"{parts[-2]}_{parts[-1]}"
+            if file_ts not in keep_ts:
+                try:
+                    os.remove(path)
+                    removed += 1
+                except OSError:
+                    pass
+    return removed
 
 
 # ─────────────────────────────────────────
@@ -1576,8 +1927,18 @@ def run_verification(theme_filter: int = None):
             json.dump(theme_results, f, ensure_ascii=False, indent=2)
 
     outlook = build_outlook_2027_2028(snapshot)
-    allocation_proposal = build_allocation_proposal(snapshot)
+    allocation_proposal = build_allocation_proposal(snapshot, all_results)
     youtube_claims = youtube_tracker.evaluate_youtube_videos(snapshot) if youtube_tracker else []
+    data_health = build_data_health(snapshot)
+    horizon_breakdown = build_horizon_breakdown(all_results)
+
+    mature_results = [r for r in all_results if not r.get("is_maturing")]
+    maturing_results = [r for r in all_results if r.get("is_maturing")]
+    raw_avg = round(sum(r["score"] for r in all_results) / len(all_results), 1) if all_results else 0
+    mature_avg = round(sum(r["score"] for r in mature_results) / len(mature_results), 1) if mature_results else raw_avg
+
+    if not data_health["is_healthy"]:
+        print(f"\n  🚨 [데이터 건전성 경고] {data_health['warning_message']}")
 
     if youtube_claims:
         print("\n" + "=" * 64)
@@ -1605,11 +1966,18 @@ def run_verification(theme_filter: int = None):
         "run_timestamp": timestamp,
         "run_date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "total_claims": len(all_results),
-        "confirmed": len([r for r in all_results if "✅" in r["verdict"]]),
-        "partial": len([r for r in all_results if "🟡" in r["verdict"]]),
-        "refuted": len([r for r in all_results if "❌" in r["verdict"]]),
-        "warning": len([r for r in all_results if "⚠️" in r["verdict"]]),
-        "average_score": round(sum(r["score"] for r in all_results) / len(all_results), 1) if all_results else 0,
+        "mature_claims": len(mature_results),
+        "maturing": len(maturing_results),
+        "confirmed": len([r for r in mature_results if "✅" in r.get("raw_verdict", r["verdict"])]),
+        "partial": len([r for r in mature_results if "🟡" in r.get("raw_verdict", r["verdict"])]),
+        "refuted": len([r for r in mature_results if "❌" in r.get("raw_verdict", r["verdict"])]),
+        "warning": len([r for r in mature_results if "⚠️" in r.get("raw_verdict", r["verdict"])]),
+        "average_score": mature_avg,
+        "mature_average_score": mature_avg,
+        "raw_average_score": raw_avg,
+        "maturity_min_days": MATURITY_MIN_DAYS,
+        "data_health": data_health,
+        "horizon_breakdown": horizon_breakdown,
         "market_snapshot": snapshot,
         "outlook_2027_2028": outlook,
         "allocation_proposal": allocation_proposal,
@@ -1632,16 +2000,20 @@ def run_verification(theme_filter: int = None):
         f.write(";\n")
 
     history = update_history_index()
+    pruned = prune_old_results(keep_summaries=15, keep_theme_runs=3)
+    if pruned > 0:
+        print(f"  🧹 저장소 경량화: 오래된 결과 파일 {pruned}개 정리 (히스토리 {len(history)}건은 영구 보존)")
 
     print("\n" + "=" * 64)
     print("  📊 최종 요약")
     print("=" * 64)
-    print(f"  검증된 주장 수: {summary['total_claims']}개")
+    print(f"  검증된 주장 수: {summary['total_claims']}개 (성숙 {summary['mature_claims']}개 · ⏳ 관찰중 {summary['maturing']}개)")
     print(f"  ✅ 확인됨:   {summary['confirmed']}개")
     print(f"  🟡 부분확인: {summary['partial']}개")
     print(f"  ⚠️ 경고:     {summary['warning']}개")
     print(f"  ❌ 반증됨:   {summary['refuted']}개")
-    print(f"  📈 평균 점수: {summary['average_score']}/100점 (누적 이력 {len(history)}건)")
+    print(f"  📈 공정 평균 점수(성숙 기준): {summary['average_score']}/100점 (전체 단순평균 {summary['raw_average_score']}점 · 누적 이력 {len(history)}건)")
+    print(f"  🩺 데이터 건전성: {'정상' if data_health['is_healthy'] else '⚠️ ' + data_health['warning_message']}")
     print(f"\n  💾 결과 저장: results/summary_{timestamp}.json")
     print("  🌐 대시보드 열기: dashboard.html")
     print("=" * 64)
@@ -1664,7 +2036,7 @@ def list_themes():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="박종훈 지식한방 강의 검증 에이전트")
-    parser.add_argument("--theme", type=int, help="검증할 파트 번호 (1~7)")
+    parser.add_argument("--theme", type=int, help="검증할 파트 번호 (1~8)")
     parser.add_argument("--list", action="store_true", help="주제 목록 출력")
 
     args = parser.parse_args()

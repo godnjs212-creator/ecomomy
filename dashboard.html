@@ -590,6 +590,78 @@
   .align-caution { background: rgba(210,153,34,0.15); color: var(--yellow); }
   .align-diverge { background: rgba(248,81,73,0.15); color: var(--red); }
 
+  /* 1단계: 데이터 건전성 경고 배너 · 시계별 패널 · 반대 시나리오 경고 */
+  .data-health-banner {
+    margin: 12px 28px 0;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .data-health-warn {
+    background: rgba(248, 81, 73, 0.14);
+    border: 1px solid rgba(248, 81, 73, 0.55);
+    color: #ffa198;
+  }
+  .data-health-ok {
+    background: rgba(63, 185, 80, 0.08);
+    border: 1px solid rgba(63, 185, 80, 0.25);
+    color: var(--text2);
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+  .horizon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .horizon-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .horizon-title { font-size: 12px; color: var(--text2); font-weight: 600; margin-bottom: 4px; }
+  .horizon-score { font-size: 22px; font-weight: 800; }
+  .horizon-sub { font-size: 11.5px; color: var(--text2); margin-top: 4px; }
+  .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filter-chip {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    color: var(--text2);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-chip:hover { border-color: var(--accent); color: var(--text); }
+  .filter-chip.active { background: rgba(88, 166, 255, 0.16); border-color: var(--accent); color: var(--accent); }
+  .verdict-maturing { background: rgba(188, 140, 255, 0.16); color: #d2a8ff; border: 1px solid rgba(188, 140, 255, 0.35); }
+  .counter-thesis-box {
+    background: rgba(248, 81, 73, 0.08);
+    border: 1px solid rgba(248, 81, 73, 0.45);
+    border-left: 4px solid var(--red);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .counter-thesis-item {
+    background: rgba(13, 17, 23, 0.55);
+    border: 1px solid rgba(248, 81, 73, 0.25);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
   .disclaimer {
     margin-top: 14px;
     font-size: 12px;
@@ -621,13 +693,16 @@
   </div>
 </div>
 
+<div id="dataHealthBanner" style="display:none;"></div>
+
 <div class="summary-bar" id="summaryBar">
   <div class="stat-card stat-total"><div class="stat-value" id="totalCount">--</div><div class="stat-label">총 검증 항목</div></div>
-  <div class="stat-card stat-confirmed"><div class="stat-value" id="confirmedCount">--</div><div class="stat-label">✅ 확인됨</div></div>
+  <div class="stat-card stat-confirmed"><div class="stat-value" id="confirmedCount">--</div><div class="stat-label">✅ 확인됨(성숙)</div></div>
   <div class="stat-card stat-partial"><div class="stat-value" id="partialCount">--</div><div class="stat-label">🟡 부분확인</div></div>
   <div class="stat-card stat-warning"><div class="stat-value" id="warningCount">--</div><div class="stat-label">⚠️ 경고 진행중</div></div>
   <div class="stat-card stat-refuted"><div class="stat-value" id="refutedCount">--</div><div class="stat-label">❌ 반증됨</div></div>
-  <div class="stat-card stat-avg"><div class="stat-value" id="avgScore">--</div><div class="stat-label">📊 평균 신뢰도</div></div>
+  <div class="stat-card"><div class="stat-value" id="maturingCount" style="color:#d2a8ff;">--</div><div class="stat-label">⏳ 관찰중(14일↓)</div></div>
+  <div class="stat-card stat-avg"><div class="stat-value" id="avgScore">--</div><div class="stat-label" id="avgScoreLabel">📊 공정 신뢰도</div></div>
 </div>
 
 <div class="main">
@@ -769,13 +844,46 @@ async function loadLatestResults() {
   }
 }
 
+function renderDataHealthBanner(data) {
+  const banner = document.getElementById('dataHealthBanner');
+  if (!banner) return;
+  const dh = data && data.data_health;
+  if (!dh) {
+    banner.style.display = 'none';
+    return;
+  }
+  banner.style.display = 'flex';
+  if (!dh.is_healthy) {
+    banner.className = 'data-health-banner data-health-warn';
+    banner.innerHTML = `
+      <div><strong>🚨 데이터 건전성 경고:</strong> ${escHtml(dh.warning_message || '일부 지표가 실시간 수집되지 않았습니다.')}</div>
+      <div style="font-size:12px;">시장 ${dh.ok_yf ?? '-'}/${dh.total_yf ?? '-'} · FRED ${dh.ok_fred ?? '-'}/${dh.total_fred ?? '-'} (폴백 포함 점수 주의)</div>
+    `;
+  } else {
+    banner.className = 'data-health-banner data-health-ok';
+    banner.innerHTML = `
+      <div>🟢 <strong>실시간 데이터 정상:</strong> 시장 지표 ${dh.ok_yf}/${dh.total_yf} · FRED 거시지표 ${dh.ok_fred}/${dh.total_fred} 실시간 반영 (폴백 0건)</div>
+      <div>최소 숙성 기준: 작성 후 ${data.maturity_min_days || 14}일 경과 시 성숙 신뢰도 편입</div>
+    `;
+  }
+}
+
 function renderSummary(data) {
+  renderDataHealthBanner(data);
   document.getElementById('totalCount').textContent = data.total_claims ?? '--';
   document.getElementById('confirmedCount').textContent = data.confirmed ?? 0;
   document.getElementById('partialCount').textContent = data.partial ?? 0;
   document.getElementById('warningCount').textContent = data.warning ?? 0;
   document.getElementById('refutedCount').textContent = data.refuted ?? 0;
+  const matEl = document.getElementById('maturingCount');
+  if (matEl) matEl.textContent = data.maturing ?? 0;
   document.getElementById('avgScore').textContent = data.average_score != null ? data.average_score + '점' : '--';
+  const lbl = document.getElementById('avgScoreLabel');
+  if (lbl) {
+    lbl.textContent = data.maturing > 0
+      ? `📊 공정 신뢰도 (단순 ${data.raw_average_score ?? '--'}점)`
+      : '📊 공정 신뢰도';
+  }
 }
 
 function setActiveNav(navEl) {
@@ -787,6 +895,32 @@ function setActiveNav(navEl) {
 // ═══════════════════════════════════════════
 // 1. 주제별 뷰
 // ═══════════════════════════════════════════
+let currentClaimFilter = 'all';
+
+function setClaimFilter(f) {
+  currentClaimFilter = f;
+  showTheme(currentView);
+}
+
+function renderHorizonPanel(hb) {
+  if (!hb) return '';
+  const keys = ['short_mid', 'mid', 'long'];
+  const cards = keys.map(k => {
+    const item = hb[k];
+    if (!item) return '';
+    const avg = item.average_score;
+    const color = avg == null ? 'var(--text2)' : avg >= 75 ? '#3fb950' : avg >= 55 ? '#d29922' : '#f85149';
+    return `
+      <div class="horizon-card">
+        <div class="horizon-title">⏳ ${escHtml(item.label)}</div>
+        <div class="horizon-score" style="color:${color};">${avg != null ? avg + '점' : '관찰중'}</div>
+        <div class="horizon-sub">성숙 ${item.mature_count}건 (✅${item.confirmed} · 🟡${item.partial} · ⚠️${item.warning} · ❌${item.refuted}) · ⏳관찰 ${item.maturing_count}건</div>
+      </div>
+    `;
+  }).join('');
+  return `<div class="horizon-grid">${cards}</div>`;
+}
+
 function showTheme(themeId, navEl) {
   currentView = themeId;
   setActiveNav(navEl);
@@ -794,7 +928,7 @@ function showTheme(themeId, navEl) {
 
   let results = globalData.results || [];
   let title = '전체 검증 결과';
-  let desc = 'Part 1~8 (2026년 1월~12월 작성 기준일 대비 현재 성과 및 최근 추세)';
+  let desc = 'Part 1~8 (2026년 1월~12월 작성 기준일 대비 현재 성과 · 방향성+레벨 균형 검증)';
   let icon = '🏠';
 
   const themeMap = {
@@ -814,12 +948,31 @@ function showTheme(themeId, navEl) {
     title = cfg.title; desc = cfg.desc; icon = cfg.icon;
   }
 
+  const totalInTheme = results.length;
+  const filtered = results.filter(r => {
+    if (currentClaimFilter === 'mature') return !r.is_maturing;
+    if (currentClaimFilter === 'maturing') return !!r.is_maturing;
+    if (currentClaimFilter === 'refuted') return (r.raw_verdict || r.verdict || '').includes('❌');
+    return true;
+  });
+
   const content = document.getElementById('mainContent');
-  let html = `<div class="content-title">${icon} ${title}</div><div class="content-desc">${desc} · 총 ${results.length}개 항목</div>`;
-  if (!results.length) {
-    html += `<div class="empty-state"><h3>검증 결과 없음</h3><p>이 주제의 검증 데이터가 아직 없습니다.</p></div>`;
+  let html = `<div class="content-title">${icon} ${title}</div><div class="content-desc">${desc} · 총 ${totalInTheme}개 항목 (표시 ${filtered.length}개)</div>`;
+  if (themeId === 'all' && globalData.horizon_breakdown) {
+    html += renderHorizonPanel(globalData.horizon_breakdown);
+  }
+  html += `
+    <div class="filter-chips">
+      <button class="filter-chip ${currentClaimFilter === 'all' ? 'active' : ''}" onclick="setClaimFilter('all')">전체 (${totalInTheme})</button>
+      <button class="filter-chip ${currentClaimFilter === 'mature' ? 'active' : ''}" onclick="setClaimFilter('mature')">성숙 완료만 (${results.filter(r => !r.is_maturing).length})</button>
+      <button class="filter-chip ${currentClaimFilter === 'maturing' ? 'active' : ''}" onclick="setClaimFilter('maturing')">⏳ 관찰중 (${results.filter(r => r.is_maturing).length})</button>
+      <button class="filter-chip ${currentClaimFilter === 'refuted' ? 'active' : ''}" onclick="setClaimFilter('refuted')">❌ 반증 항목 (${results.filter(r => (r.raw_verdict || r.verdict || '').includes('❌')).length})</button>
+    </div>
+  `;
+  if (!filtered.length) {
+    html += `<div class="empty-state"><h3>해당 조건의 검증 결과 없음</h3><p>다른 필터를 선택해 보세요.</p></div>`;
   } else {
-    html += `<div class="claims-grid">${results.map(renderClaimCard).join('')}</div>`;
+    html += `<div class="claims-grid">${filtered.map(renderClaimCard).join('')}</div>`;
   }
   content.innerHTML = html;
 }
@@ -827,7 +980,7 @@ function showTheme(themeId, navEl) {
 function renderClaimCard(r) {
   const score = r.score || 0;
   const verdictClass = getVerdictClass(r.verdict);
-  const scoreColor = score >= 75 ? '#3fb950' : score >= 50 ? '#d29922' : '#f85149';
+  const scoreColor = r.is_maturing ? '#d2a8ff' : (score >= 75 ? '#3fb950' : score >= 50 ? '#d29922' : '#f85149');
 
   let basePill = '';
   if (r.baseline_change_pct != null) {
@@ -835,6 +988,9 @@ function renderClaimCard(r) {
     const sign = r.baseline_change_pct >= 0 ? '+' : '';
     basePill = `<span class="meta-pill ${cls}">강의일 대비 ${sign}${r.baseline_change_pct}%</span>`;
   }
+  const elapsedPill = r.days_elapsed != null
+    ? `<span class="meta-pill">D+${r.days_elapsed}일</span>`
+    : '';
 
   const evidence = (r.evidence || []).map(e =>
     `<div class="evidence-item"><span class="evidence-icon">📌</span><span>${escHtml(e)}</span></div>`
@@ -844,19 +1000,20 @@ function renderClaimCard(r) {
   ).join('');
 
   return `
-    <div class="claim-card">
+    <div class="claim-card" style="${r.is_maturing ? 'border-style:dashed;opacity:0.92;' : ''}">
       <div class="claim-header">
         <div class="claim-meta">
           <span class="claim-category">${escHtml(r.category || '')}</span>
           ${r.claim_date ? `<span class="meta-pill">📅 강의일 ${escHtml(r.claim_date)}</span>` : ''}
+          ${elapsedPill}
           ${r.horizon ? `<span class="meta-pill">⏳ ${escHtml(r.horizon)}</span>` : ''}
           ${basePill}
         </div>
-        <span class="claim-verdict ${verdictClass}">${r.verdict || '--'}</span>
+        <span class="claim-verdict ${verdictClass}">${escHtml(r.verdict || '--')}</span>
       </div>
       <div class="claim-text">${escHtml(r.claim_text || '')}</div>
       <div class="score-row">
-        <span class="score-label">신뢰도</span>
+        <span class="score-label">${r.is_maturing ? '참고점수' : '신뢰도'}</span>
         <div class="score-bar-track"><div class="score-bar-fill" style="width:${score}%;background:${scoreColor}"></div></div>
         <span class="score-value" style="color:${scoreColor}">${score}점</span>
       </div>
@@ -872,6 +1029,7 @@ function renderClaimCard(r) {
 
 function getVerdictClass(verdict) {
   if (!verdict) return 'verdict-pending';
+  if (verdict.includes('⏳')) return 'verdict-maturing';
   if (verdict.includes('✅')) return 'verdict-confirmed';
   if (verdict.includes('❌')) return 'verdict-refuted';
   if (verdict.includes('⚠️')) return 'verdict-warning';
@@ -889,6 +1047,88 @@ let investAmountManwon = 10000;
 
 const ACCOUNT_STORAGE_KEY = 'pjh_user_accounts_v1';
 const HOLDINGS_STORAGE_KEY = 'pjh_user_holdings_v1';
+const REALTY_STORAGE_KEY = 'pjh_user_realty_v1';
+
+const DEFAULT_REALTY = {
+  housing_type: 'rent',   // 'rent'(무주택/월세), 'jeonse'(전세), 'own'(자가)
+  realty_value: 0,        // 부동산 시세 또는 전세보증금 (만원)
+  debt_variable: 0,       // 변동금리 대출 잔액 (만원)
+  debt_var_rate: 4.5,     // 변동금리 대출 평균 금리 (%)
+  debt_fixed: 0,          // 고정금리 대출 잔액 (만원)
+};
+
+function loadUserRealty() {
+  try {
+    const raw = localStorage.getItem(REALTY_STORAGE_KEY);
+    if (raw) return { ...DEFAULT_REALTY, ...JSON.parse(raw) };
+  } catch (e) {}
+  return { ...DEFAULT_REALTY };
+}
+
+let userRealty = loadUserRealty();
+
+function saveUserRealty() {
+  try {
+    localStorage.setItem(REALTY_STORAGE_KEY, JSON.stringify(userRealty));
+    _updateSaveBadge(true);
+    return true;
+  } catch (e) {
+    _updateSaveBadge(false);
+    return false;
+  }
+}
+
+function onRealtyInput(field, val) {
+  if (field === 'housing_type') {
+    userRealty.housing_type = val;
+  } else {
+    userRealty[field] = Math.max(0, parseFloat(val) || 0);
+  }
+  saveUserRealty();
+  updateAllocationDynamicView();
+}
+
+function resolvePriceInfoForTicker(rawTicker) {
+  const snap = (globalData && globalData.market_snapshot) || {};
+  const usdKrw = snap.USD_KRW && snap.USD_KRW.current ? snap.USD_KRW.current : null;
+  const t = (rawTicker || '').trim().toUpperCase();
+  if (!t) return null;
+
+  // 한국 원화 상장 종목/ETF (스냅샷 직접 매핑)
+  const krMap = [
+    { key: 'SAMSUNG', test: () => t.includes('005930') || t.includes('삼성전자') },
+    { key: 'HYNIX', test: () => t.includes('000660') || t.includes('하이닉스') },
+    { key: 'KRX_GOLD_ETF', test: () => t.includes('411060') || t.includes('KRX금') || t.includes('금현물') },
+    { key: 'KODEX200', test: () => t.includes('069500') || t.includes('KODEX 200') || t.includes('KODEX200') },
+    { key: 'TIGER_SP500', test: () => t.includes('360750') || (t.includes('TIGER') && t.includes('S&P')) },
+    { key: 'TIGER_NDX', test: () => t.includes('133690') || (t.includes('TIGER') && t.includes('나스닥')) },
+  ];
+  for (const m of krMap) {
+    if (m.test() && snap[m.key] && snap[m.key].current != null) {
+      return { currency: 'KRW', unitPrice: snap[m.key].current, unitKrw: snap[m.key].current, snapKey: m.key };
+    }
+  }
+
+  // 미국 달러 상장 티커 (스냅샷 × 원/달러 환율)
+  const usKeys = ['NVDA', 'SOXX', 'QQQ', 'SPY', 'MAGS', 'RSP', 'KWEB', 'XLI', 'XLU', 'TLT', 'HYG', 'URA', 'LIT', 'REMX', 'SGOV', 'BTC'];
+  for (const k of usKeys) {
+    if ((t === k || t.includes(`(${k})`) || t.startsWith(k + ' ')) && snap[k] && snap[k].current != null && usdKrw) {
+      return { currency: 'USD', unitPrice: snap[k].current, unitKrw: snap[k].current * usdKrw, snapKey: k };
+    }
+  }
+  return null;
+}
+
+function getEffectiveHoldingAmount(h) {
+  const qty = parseFloat(h.qty) || 0;
+  if (qty > 0) {
+    const p = resolvePriceInfoForTicker(h.ticker);
+    if (p && p.unitKrw > 0) {
+      return Math.round((qty * p.unitKrw) / 10000);
+    }
+  }
+  return Math.max(0, parseFloat(h.amount) || 0);
+}
 
 const DEFAULT_ACCOUNTS = {
   stock_us: 0,
@@ -1097,7 +1337,7 @@ function saveUserHoldings() {
 
 function getAccountTotals(acc, holdings) {
   const list = holdings || [];
-  const sumH = (acctName) => list.filter(h => h.account === acctName).reduce((s, h) => s + (h.amount || 0), 0);
+  const sumH = (acctName) => list.filter(h => h.account === acctName).reduce((s, h) => s + getEffectiveHoldingAmount(h), 0);
 
   const stockHoldingsTotal = sumH('stock');
   const isaHoldingsTotal = sumH('isa');
@@ -1124,7 +1364,7 @@ function getAccountTotals(acc, holdings) {
   const krwIdleAmt = (acc.cma_krw || 0) + (acc.isa_cash || 0) + (acc.pension_safe || 0);
 
   for (const h of list) {
-    const amt = h.amount || 0;
+    const amt = getEffectiveHoldingAmount(h);
     const st = ASSET_STYLES[h.style] || ASSET_STYLES.other;
     buckets[st.bucket] = (buckets[st.bucket] || 0) + amt;
     if (st.align === 'match') matchAmt += amt;
@@ -1157,13 +1397,15 @@ function applySampleAccounts() {
 function resetAccounts() {
   userAccounts = { ...DEFAULT_ACCOUNTS };
   userHoldings = [];
+  userRealty = { ...DEFAULT_REALTY };
   saveUserAccounts();
   saveUserHoldings();
+  saveUserRealty();
   showAllocation();
 }
 
 function exportAccountsJson() {
-  const payload = { version: 2, accounts: userAccounts, holdings: userHoldings };
+  const payload = { version: 3, accounts: userAccounts, holdings: userHoldings, realty: userRealty };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1183,12 +1425,14 @@ function importAccountsJson(inputEl) {
       if (parsed && parsed.accounts) {
         userAccounts = { ...DEFAULT_ACCOUNTS, ...parsed.accounts };
         userHoldings = Array.isArray(parsed.holdings) ? parsed.holdings : [];
+        if (parsed.realty) userRealty = { ...DEFAULT_REALTY, ...parsed.realty };
       } else {
         userAccounts = { ...DEFAULT_ACCOUNTS, ...parsed };
         userHoldings = loadUserHoldings(userAccounts);
       }
       saveUserAccounts();
       saveUserHoldings();
+      saveUserRealty();
       showAllocation();
     } catch (e) {
       alert('올바른 JSON 백업 파일이 아닙니다.');
@@ -1201,13 +1445,26 @@ function addHoldingRow() {
   const acctEl = document.getElementById('newHoldingAccount');
   const tickerEl = document.getElementById('newHoldingTicker');
   const styleEl = document.getElementById('newHoldingStyle');
+  const qtyEl = document.getElementById('newHoldingQty');
   const amtEl = document.getElementById('newHoldingAmount');
   if (!tickerEl || !amtEl) return;
 
   const ticker = tickerEl.value.trim();
-  const amount = Math.max(0, parseFloat(amtEl.value) || 0);
+  const qty = qtyEl ? Math.max(0, parseFloat(qtyEl.value) || 0) : 0;
+  let amount = Math.max(0, parseFloat(amtEl.value) || 0);
   if (!ticker) { alert('티커 또는 종목명을 입력하세요. (예: NVDA, TLT, 삼성전자)'); tickerEl.focus(); return; }
-  if (amount <= 0) { alert('금액(만원)을 0보다 크게 입력하세요.'); amtEl.focus(); return; }
+
+  const pInfo = qty > 0 ? resolvePriceInfoForTicker(ticker) : null;
+  if (qty > 0 && pInfo && pInfo.unitKrw > 0) {
+    amount = Math.round((qty * pInfo.unitKrw) / 10000);
+  }
+  if (amount <= 0) {
+    alert(qty > 0
+      ? '이 티커는 스냅샷 자동 시세 미지원 종목입니다. 금액(만원)을 함께 입력해 주세요.'
+      : '수량(주) 또는 금액(만원)을 0보다 크게 입력하세요.');
+    amtEl.focus();
+    return;
+  }
 
   const style = (styleEl && styleEl.value !== 'auto') ? styleEl.value : detectStyleFromTicker(ticker);
   const account = acctEl ? acctEl.value : 'stock';
@@ -1216,10 +1473,12 @@ function addHoldingRow() {
     account,
     ticker,
     style,
+    qty: qty > 0 ? qty : 0,
     amount,
   });
   saveUserHoldings();
   tickerEl.value = '';
+  if (qtyEl) qtyEl.value = '';
   amtEl.value = '';
   if (styleEl) styleEl.value = 'auto';
   renderHoldingsTable();
@@ -1231,7 +1490,13 @@ function onNewTickerType(val) {
   if (!hint) return;
   const detected = detectStyleFromTicker(val);
   const st = ASSET_STYLES[detected];
-  hint.textContent = val.trim() ? `자동분류: ${st.label}` : '예: NVDA, TLT, SCHD, TQQQ, SGOV, 삼성전자, TIGER 미국S&P500';
+  const pInfo = resolvePriceInfoForTicker(val);
+  const priceTxt = pInfo
+    ? (pInfo.currency === 'USD'
+        ? ` · 📡 수량 자동평가 지원 ($${pInfo.unitPrice} ≈ ${Math.round(pInfo.unitKrw).toLocaleString('ko-KR')}원/주)`
+        : ` · 📡 수량 자동평가 지원 (${Math.round(pInfo.unitPrice).toLocaleString('ko-KR')}원/주)`)
+    : '';
+  hint.textContent = val.trim() ? `자동분류: ${st.label}${priceTxt}` : '예: NVDA, TLT, SCHD, TQQQ, SGOV, 삼성전자, TIGER 미국S&P500';
 }
 
 function updateHoldingField(id, key, val) {
@@ -1239,14 +1504,25 @@ function updateHoldingField(id, key, val) {
   if (!item) return;
   if (key === 'amount') {
     item.amount = Math.max(0, parseFloat(val) || 0);
+  } else if (key === 'qty') {
+    item.qty = Math.max(0, parseFloat(val) || 0);
+    const pInfo = item.qty > 0 ? resolvePriceInfoForTicker(item.ticker) : null;
+    if (pInfo && pInfo.unitKrw > 0) {
+      item.amount = Math.round((item.qty * pInfo.unitKrw) / 10000);
+    }
   } else if (key === 'ticker') {
     item.ticker = val.trim();
   } else {
     item[key] = val;
   }
   saveUserHoldings();
-  if (key !== 'amount') renderHoldingsTable();
-  else {
+  if (key !== 'amount' && key !== 'qty') {
+    renderHoldingsTable();
+  } else {
+    if (key === 'qty') {
+      const amtInput = document.getElementById('hAmt_' + id);
+      if (amtInput) amtInput.value = getEffectiveHoldingAmount(item);
+    }
     const rowBadge = document.getElementById('hBadge_' + id);
     if (rowBadge) {
       const st = ASSET_STYLES[item.style] || ASSET_STYLES.other;
@@ -1471,16 +1747,26 @@ function buildParkJongHoonCritique(acc, holdings, totals, prof, prop, gaps) {
   const divergePct = (totals.divergeAmt / total) * 100;
   const matchPct = (totals.matchAmt / total) * 100;
 
-  const krStockAmt = list.filter(h => ['kr_semi', 'kr_general', 'kr_power_infra'].includes(h.style)).reduce((s, h) => s + (h.amount || 0), 0);
+  const krStockAmt = list.filter(h => ['kr_semi', 'kr_general', 'kr_power_infra'].includes(h.style)).reduce((s, h) => s + getEffectiveHoldingAmount(h), 0);
   const krStockPct = (krStockAmt / total) * 100;
   const penItems = list.filter(h => h.account === 'pension');
   const penUninvested = totals.pensionTotal > 0 && penItems.length === 0;
   const idleKrwPct = (totals.krwIdleAmt / total) * 100;
 
+  // 부동산·전세·대출 실전 변수 반영
+  const rVal = userRealty.realty_value || 0;
+  const dVar = userRealty.debt_variable || 0;
+  const dFix = userRealty.debt_fixed || 0;
+  const dTotal = dVar + dFix;
+  const totalGrossAsset = total + rVal;
+  const netWorth = totalGrossAsset - dTotal;
+  const totalKrwAssetPct = totalGrossAsset > 0 ? ((totals.buckets.krw_assets + rVal) / totalGrossAsset) * 100 : krwPct;
+  const isNoRealty = (userRealty.housing_type === 'rent' && rVal === 0);
+
   const goalUsd = prof.buckets.find(b => b.id === 'usd_cash')?.pct || 45;
   const goalGold = prof.buckets.find(b => b.id === 'gold_silver')?.pct || 15;
   const goalUs = prof.buckets.find(b => b.id === 'us_stocks')?.pct || 32;
-  const goalKrw = prof.buckets.find(b => b.id === 'krw_assets')?.pct || 8;
+  const goalKrw = (prof.buckets.find(b => b.id === 'krw_assets')?.pct || 8) + (isNoRealty ? 5 : 0);
 
   // 4대 세부 점수
   const scoreDollar = Math.max(0, Math.min(100, Math.round(100 - Math.abs(usdPct - goalUsd) * 1.6 - (usdPct < 15 ? 18 : 0))));
@@ -1488,8 +1774,9 @@ function buildParkJongHoonCritique(acc, holdings, totals, prof, prop, gaps) {
     goldPct === 0 ? 15 : 100 - Math.abs(goldPct - goalGold) * 3.0 - (goldPct > usdPct ? 20 : 0)
   )));
   const scoreSail = Math.max(0, Math.min(100, Math.round(100 - Math.abs(usPct - goalUs) * 1.6 - divergePct * 0.9 - (krStockPct > 20 ? (krStockPct - 20) * 1.0 : 0))));
+  const varDebtPenalty = (dVar >= 5000 || (total > 0 && dVar / total >= 0.3)) ? 12 : 0;
   const scoreEff = Math.max(0, Math.min(100, Math.round(
-    100 - Math.max(0, krwPct - goalKrw) * 1.2 - (penUninvested ? 22 : 0) - (idleKrwPct > 20 ? (idleKrwPct - 20) * 0.8 : 0)
+    100 - Math.max(0, krwPct - goalKrw) * 1.2 - (penUninvested ? 22 : 0) - (idleKrwPct > 20 ? (idleKrwPct - 20) * 0.8 : 0) - varDebtPenalty
   )));
 
   const overallScore = Math.round((scoreDollar * 0.28) + (scoreGold * 0.18) + (scoreSail * 0.29) + (scoreEff * 0.25));
@@ -1529,10 +1816,22 @@ function buildParkJongHoonCritique(acc, holdings, totals, prof, prop, gaps) {
     strengths.push('보유 종목과 계좌 현황을 투명하게 정리하신 것 자체가 포트폴리오 재편의 출발점입니다.');
   }
 
+  // 부동산·대출 실전 진단 추가
+  if (dVar > 0) {
+    warnings.push(`[변동금리 대출 리스크] 변동금리 대출 ${fmtManwon(dVar)} (약 ${userRealty.debt_var_rate || 4.5}%) 보유 중 — 고금리 뉴노멀 시대에는 투자 수익보다 확정 이자 절감(일부 상환·고정금리 갈아타기)이 우선입니다.`);
+    actions.unshift(`최우선 (부채 관리): 변동금리 대출 ${fmtManwon(dVar)}의 고정금리 전환 또는 유휴 원화 자금으로 일부 상환 검토.`);
+  }
+  if (rVal > 0) {
+    const hLabel = userRealty.housing_type === 'own' ? '자가 부동산' : '전세보증금';
+    warnings.push(`[총자산 원화 편중] ${hLabel}(${fmtManwon(rVal)})을 합산한 총자산(${fmtManwon(totalGrossAsset)}, 순자산 ${fmtManwon(netWorth)}) 기준 원화 비중이 ${totalKrwAssetPct.toFixed(1)}%입니다. 금융자산만큼은 달러·실물 분산이 더욱 중요합니다.`);
+  } else if (isNoRealty) {
+    strengths.push(`무주택(월세) 기준 반영 — 향후 주거·전세 자금 마련을 고려해 원화 목표 한도를 표준 대비 +5%p 여유(${goalKrw}%) 있게 평가했습니다.`);
+  }
+
   // 소장님 시각과 다른 투자 종목 진단
   const divergedList = list.filter(h => (ASSET_STYLES[h.style] || ASSET_STYLES.other).align === 'diverge');
   if (divergedList.length) {
-    const desc = divergedList.map(d => `${d.ticker}(${fmtManwon(d.amount)})`).join(', ');
+    const desc = divergedList.map(d => `${d.ticker}(${fmtManwon(getEffectiveHoldingAmount(d))})`).join(', ');
     warnings.push(`[소장님 시각과 다른 투자 ${divergePct.toFixed(1)}%] ${desc} — 장기채(TLT: 금리 상승 시 방패 불가), 레버리지(음의복리), 중국(미중 패권 열위), 한국 일반주 등 소장님이 경계한 영역입니다. 본인의 확고한 별도 논리가 없다면 비중 축소를 검토하세요.`);
     actions.push(`1순위 (역행 포지션 점검): ${divergedList[0].ticker} 등 역행 자산(${fmtManwon(totals.divergeAmt)})을 미국 단기채(SGOV)나 AI/전력 인프라(돛)로 단계 교체 검토.`);
   }
@@ -1614,7 +1913,7 @@ function renderHoldingsTable() {
   if (!wrap) return;
 
   if (!userHoldings.length) {
-    wrap.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text2);padding:20px;">아직 등록된 주식·ETF 티커가 없습니다. 위 입력창에서 보유 종목을 추가해 보세요.</td></tr>`;
+    wrap.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text2);padding:20px;">아직 등록된 주식·ETF 티커가 없습니다. 위 입력창에서 보유 종목을 추가해 보세요.</td></tr>`;
     return;
   }
 
@@ -1625,6 +1924,9 @@ function renderHoldingsTable() {
     const st = ASSET_STYLES[h.style] || ASSET_STYLES.other;
     const alignCls = st.align === 'match' ? 'align-match' : st.align === 'caution' ? 'align-caution' : 'align-diverge';
     const mkt = matchMarketSnapshotForTicker(h.ticker);
+    const pInfo = resolvePriceInfoForTicker(h.ticker);
+    const effAmt = getEffectiveHoldingAmount(h);
+    const isAutoVal = (parseFloat(h.qty) || 0) > 0 && pInfo && pInfo.unitKrw > 0;
     const selAcct = ['stock', 'isa', 'pension'].map(a => `<option value="${a}" ${h.account === a ? 'selected' : ''}>${acctLabels[a]}</option>`).join('');
     const selStyle = styleOptions.replace(`value="${h.style}"`, `value="${h.style}" selected`);
 
@@ -1634,18 +1936,25 @@ function renderHoldingsTable() {
           <select class="h-select" style="padding:4px 6px;font-size:12px;" onchange="updateHoldingField('${h.id}', 'account', this.value)">${selAcct}</select>
         </td>
         <td>
-          <input type="text" class="h-input" style="width:155px;padding:4px 8px;font-size:12.5px;font-weight:600;" value="${escHtml(h.ticker)}" onchange="updateHoldingField('${h.id}', 'ticker', this.value)" />
+          <input type="text" class="h-input" style="width:150px;padding:4px 8px;font-size:12.5px;font-weight:600;" value="${escHtml(h.ticker)}" onchange="updateHoldingField('${h.id}', 'ticker', this.value)" />
           ${mkt ? `<div style="font-size:10.5px;color:var(--accent);margin-top:2px;">📡 ${escHtml(mkt)}</div>` : ''}
         </td>
         <td>
-          <select class="h-select" style="max-width:230px;padding:4px 6px;font-size:12px;" onchange="updateHoldingField('${h.id}', 'style', this.value)">${selStyle}</select>
-          <div style="font-size:11px;color:var(--text2);margin-top:3px;white-space:normal;max-width:260px;">${escHtml(st.comment)}</div>
+          <select class="h-select" style="max-width:220px;padding:4px 6px;font-size:12px;" onchange="updateHoldingField('${h.id}', 'style', this.value)">${selStyle}</select>
+          <div style="font-size:11px;color:var(--text2);margin-top:3px;white-space:normal;max-width:250px;">${escHtml(st.comment)}</div>
         </td>
         <td>
           <div class="acct-input-wrap">
-            <input type="number" class="acct-input" style="width:82px;padding:4px 6px;" min="0" step="50" value="${h.amount || 0}" oninput="updateHoldingField('${h.id}', 'amount', this.value)" />
+            <input type="number" class="acct-input" style="width:68px;padding:4px 6px;" min="0" step="1" placeholder="선택" value="${h.qty || ''}" oninput="updateHoldingField('${h.id}', 'qty', this.value)" />
+            <span style="font-size:11.5px;">주</span>
+          </div>
+        </td>
+        <td>
+          <div class="acct-input-wrap">
+            <input id="hAmt_${h.id}" type="number" class="acct-input" style="width:80px;padding:4px 6px;" min="0" step="50" value="${effAmt}" ${isAutoVal ? 'readonly title="수량×현재가 자동 계산 (수량을 0으로 비우면 수동 입력)"' : ''} oninput="updateHoldingField('${h.id}', 'amount', this.value)" />
             <span style="font-size:12px;">만</span>
           </div>
+          ${isAutoVal ? `<div style="font-size:10px;color:var(--green);margin-top:2px;">🔄 자동평가</div>` : ''}
         </td>
         <td><span id="hBadge_${h.id}" class="align-badge ${alignCls}">${escHtml(st.badge)}</span></td>
         <td><button class="btn btn-secondary" style="padding:4px 8px;font-size:11.5px;" onclick="removeHolding('${h.id}')">삭제</button></td>
@@ -1856,7 +2165,31 @@ function updateAllocationDynamicView() {
     `;
   }
 
+  const ctAlerts = (prop.counter_thesis_alerts || []);
+  let counterThesisHtml = '';
+  if (ctAlerts.length) {
+    const trustTxt = prop.lecture_trust_score != null ? `현재 강의 공정 신뢰도 ${prop.lecture_trust_score}점 · 성숙 반증 ${prop.refuted_mature_count ?? ctAlerts.length}건` : '';
+    const alertRows = ctAlerts.map(a => `
+      <div class="counter-thesis-item">
+        <strong style="color:#ffa198;">⚠️ ${escHtml(a.title)}</strong>
+        <span class="meta-pill" style="margin-left:6px;">관련 주장: ${escHtml((a.related_claims || []).join(', '))}</span>
+        <div style="color:var(--text);margin-top:4px;">${escHtml(a.message)}</div>
+      </div>
+    `).join('');
+    counterThesisHtml = `
+      <div class="counter-thesis-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:15px;font-weight:800;color:#ffa198;">⚖️ 균형 점검 · 현재 시장 데이터와 엇갈리는 강의 논리 (반대 시나리오 주의)</div>
+          <span class="meta-pill">${escHtml(trustTxt)}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px;">아래 배분 점수는 박종훈 소장 프레임워크 부합도 기준입니다. 현재 시장에서 반증 중인 항목을 참고해 맹신을 피하고 리밸런싱 속도를 조절하세요.</div>
+        ${alertRows}
+      </div>
+    `;
+  }
+
   outEl.innerHTML = `
+    ${counterThesisHtml}
     ${critiqueHtml}
     <div class="alloc-hero">
       <div class="donut-card">
@@ -1979,12 +2312,49 @@ function showAllocation(navEl) {
           ${fieldRow('원화 예수금(미투자)·안전자산', 'pension_safe')}
         </div>
       </div>
+
+      <div class="acct-card" style="margin-top:12px;border-color:rgba(188,140,255,0.35);">
+        <div class="acct-card-head">
+          <span class="acct-title">🏠 부동산 · 전세 · 대출 현황 (선택 · 총자산 원화 비중 및 변동금리 진단 연동)</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;">
+          <div class="acct-row">
+            <span>주거 형태</span>
+            <select class="h-select" style="padding:4px 8px;font-size:12.5px;" onchange="onRealtyInput('housing_type', this.value)">
+              <option value="rent" ${userRealty.housing_type === 'rent' ? 'selected' : ''}>무주택 · 월세</option>
+              <option value="jeonse" ${userRealty.housing_type === 'jeonse' ? 'selected' : ''}>전세 (보증금)</option>
+              <option value="own" ${userRealty.housing_type === 'own' ? 'selected' : ''}>자가 (부동산 보유)</option>
+            </select>
+          </div>
+          <div class="acct-row">
+            <span>부동산·전세 가치</span>
+            <div class="acct-input-wrap">
+              <input type="number" class="acct-input" min="0" step="1000" value="${userRealty.realty_value || 0}" oninput="onRealtyInput('realty_value', this.value)" />
+              <span>만원</span>
+            </div>
+          </div>
+          <div class="acct-row">
+            <span>변동금리 대출</span>
+            <div class="acct-input-wrap">
+              <input type="number" class="acct-input" min="0" step="500" value="${userRealty.debt_variable || 0}" oninput="onRealtyInput('debt_variable', this.value)" />
+              <span>만원</span>
+            </div>
+          </div>
+          <div class="acct-row">
+            <span>고정금리 대출</span>
+            <div class="acct-input-wrap">
+              <input type="number" class="acct-input" min="0" step="500" value="${userRealty.debt_fixed || 0}" oninput="onRealtyInput('debt_fixed', this.value)" />
+              <span>만원</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="holdings-panel">
       <div class="acct-panel-head">
         <div>
-          <strong style="font-size:15px;">📊 2단계 · 미국·한국 주식/ETF 티커별 입력 (소장님 시각 대조)</strong>
+          <strong style="font-size:15px;">📊 2단계 · 미국·한국 주식/ETF 티커별 입력 (수량 자동평가 & 소장님 시각 대조)</strong>
           <span class="meta-pill" id="holdingsSummaryPill" style="margin-left:8px;">등록 종목 0개</span>
         </div>
       </div>
@@ -1995,7 +2365,7 @@ function showAllocation(navEl) {
           <option value="isa">🛡️ ISA 계좌</option>
           <option value="pension">🏖️ 연금 계좌</option>
         </select>
-        <input id="newHoldingTicker" type="text" list="tickerPresets" class="h-input" style="width:200px;" placeholder="티커/종목명 (예: NVDA, TLT, 삼성전자)" oninput="onNewTickerType(this.value)" onkeydown="if(event.key==='Enter') addHoldingRow()" />
+        <input id="newHoldingTicker" type="text" list="tickerPresets" class="h-input" style="width:190px;" placeholder="티커/종목명 (예: NVDA, 삼성전자)" oninput="onNewTickerType(this.value)" onkeydown="if(event.key==='Enter') addHoldingRow()" />
         <datalist id="tickerPresets">
           <option value="NVDA">NVDA (미국 AI 반도체)</option>
           <option value="QQQ">QQQ (나스닥100)</option>
@@ -2013,17 +2383,19 @@ function showAllocation(navEl) {
           <option value="삼성전자 (005930)">삼성전자 (005930)</option>
           <option value="SK하이닉스 (000660)">SK하이닉스 (000660)</option>
           <option value="HD현대일렉트릭 (267260)">HD현대일렉트릭 (267260)</option>
+          <option value="ACE KRX금현물 (411060)">ACE KRX금현물 (411060)</option>
           <option value="TIGER 미국S&P500 (360750)">TIGER 미국S&P500 (360750)</option>
           <option value="TIGER 미국나스닥100 (133690)">TIGER 미국나스닥100 (133690)</option>
           <option value="KODEX 200 (069500)">KODEX 200 (069500)</option>
         </datalist>
-        <select id="newHoldingStyle" class="h-select" style="max-width:240px;">
+        <select id="newHoldingStyle" class="h-select" style="max-width:220px;">
           <option value="auto">🤖 티커로 자동 분류</option>
           ${styleAddOpts}
         </select>
-        <input id="newHoldingAmount" type="number" class="h-input" style="width:110px;text-align:right;" min="0" step="50" placeholder="금액(만원)" onkeydown="if(event.key==='Enter') addHoldingRow()" />
+        <input id="newHoldingQty" type="number" class="h-input" style="width:88px;text-align:right;" min="0" step="1" placeholder="수량(선택)" onkeydown="if(event.key==='Enter') addHoldingRow()" />
+        <input id="newHoldingAmount" type="number" class="h-input" style="width:105px;text-align:right;" min="0" step="50" placeholder="금액(만원)" onkeydown="if(event.key==='Enter') addHoldingRow()" />
         <button class="btn btn-primary" onclick="addHoldingRow()">+ 종목 추가</button>
-        <div id="newTickerHint" style="width:100%;font-size:11.5px;color:var(--text2);margin-top:2px;">예: NVDA, TLT, SCHD, TQQQ, SGOV, 삼성전자, TIGER 미국S&P500</div>
+        <div id="newTickerHint" style="width:100%;font-size:11.5px;color:var(--text2);margin-top:2px;">예: NVDA, SGOV, 삼성전자 등 스냅샷 지원 종목은 수량(주)만 넣어도 환율·시세로 자동 평가됩니다.</div>
       </div>
 
       <div class="history-table-wrap">
@@ -2033,7 +2405,8 @@ function showAllocation(navEl) {
               <th>계좌</th>
               <th>티커 / 종목명</th>
               <th>성격 분류 & 강의 시각 코멘트</th>
-              <th>보유 금액</th>
+              <th>수량(주)</th>
+              <th>평가 금액</th>
               <th>소장님 시각</th>
               <th>관리</th>
             </tr>
@@ -2080,31 +2453,51 @@ function showYoutube(navEl) {
     return;
   }
 
-  const okCnt = list.filter(x => x.verdict && x.verdict.includes('✅')).length;
-  const partCnt = list.filter(x => x.verdict && x.verdict.includes('🟡')).length;
-  const failCnt = list.filter(x => x.verdict && x.verdict.includes('❌')).length;
-  const avgYt = (list.reduce((s, x) => s + (x.score || 0), 0) / list.length).toFixed(1);
+  const matureYt = list.filter(x => !x.is_maturing);
+  const maturingYt = list.filter(x => x.is_maturing);
+  const okCnt = matureYt.filter(x => (x.raw_verdict || x.verdict || '').includes('✅')).length;
+  const partCnt = matureYt.filter(x => (x.raw_verdict || x.verdict || '').includes('🟡')).length;
+  const failCnt = matureYt.filter(x => (x.raw_verdict || x.verdict || '').includes('❌')).length;
+  const avgYt = matureYt.length
+    ? (matureYt.reduce((s, x) => s + (x.score || 0), 0) / matureYt.length).toFixed(1)
+    : (list.reduce((s, x) => s + (x.score || 0), 0) / list.length).toFixed(1);
+
+  const dirLabels = {
+    bullish: '상승 예측',
+    bearish: '하락·약세 경계',
+    caution: '조정·변동성 경계',
+    high_rate: '고금리 지속',
+    low_rate: '금리 하락',
+  };
 
   const cards = list.map(v => {
     const score = v.score || 0;
     const vCls = getVerdictClass(v.verdict);
-    const sColor = score >= 75 ? '#3fb950' : score >= 50 ? '#d29922' : '#f85149';
+    const sColor = v.is_maturing ? '#d2a8ff' : (score >= 75 ? '#3fb950' : score >= 50 ? '#d29922' : '#f85149');
     const pctBadge = v.pct_since_publish != null
       ? `<span class="meta-pill ${v.pct_since_publish >= 0 ? 'meta-pill-pos' : 'meta-pill-neg'}">업로드일 대비 ${v.pct_since_publish >= 0 ? '+' : ''}${v.pct_since_publish}%</span>`
       : '';
     const trBadge = v.transcript_extracted
       ? `<span class="meta-pill meta-pill-pos">🎙️ 자막 추출됨</span>`
       : `<span class="meta-pill">📝 제목 기준</span>`;
+    const dirBadge = v.direction
+      ? `<span class="meta-pill">🧭 ${escHtml(v.primary_key || '')} · ${escHtml(dirLabels[v.direction] || v.direction)}</span>`
+      : '';
+    const dayBadge = v.days_elapsed != null
+      ? `<span class="meta-pill">D+${v.days_elapsed}일</span>`
+      : '';
 
     const evRows = (v.evidence || []).map(e => `<div class="evidence-item"><span class="evidence-icon">📌</span><span>${escHtml(e)}</span></div>`).join('');
     const sumRows = (v.summary_sentences || []).map(s => `<div class="note-item" style="color:var(--text2);"><span>💬</span><span>${escHtml(s)}</span></div>`).join('');
 
     return `
-      <div class="claim-card">
+      <div class="claim-card" style="${v.is_maturing ? 'border-style:dashed;opacity:0.92;' : ''}">
         <div class="claim-header">
           <div class="claim-meta">
             <span class="claim-category">${escHtml(v.topic || '')}</span>
             <span class="meta-pill">📅 ${escHtml(v.published_date || '')}</span>
+            ${dayBadge}
+            ${dirBadge}
             ${trBadge}
             ${pctBadge}
           </div>
@@ -2117,7 +2510,7 @@ function showYoutube(navEl) {
         </div>
         <div style="font-size:12.5px;color:var(--accent);margin-bottom:10px;">🔎 검증 논지: ${escHtml(v.hypothesis || '')}</div>
         <div class="score-row">
-          <span class="score-label">부합도</span>
+          <span class="score-label">${v.is_maturing ? '참고점수' : '부합도'}</span>
           <div class="score-bar-track"><div class="score-bar-fill" style="width:${score}%;background:${sColor};"></div></div>
           <span class="score-value" style="color:${sColor};">${score}점</span>
         </div>
@@ -2129,7 +2522,7 @@ function showYoutube(navEl) {
 
   content.innerHTML = `
     <div class="content-title">📺 박종훈의 지식한방 유튜브(@kpunch) 자동 검증</div>
-    <div class="content-desc">채널 RSS 신규 영상 감지 · 한국어 자막 핵심 요약 · 업로드 날짜 대비 현재 시장 성과 자동 검증 (총 ${list.length}편 · 평균 ${avgYt}점 · ✅ ${okCnt} / 🟡 ${partCnt} / ❌ ${failCnt})</div>
+    <div class="content-desc">채널 RSS 신규 영상 감지 · 한국어 자막 핵심 요약 · 업로드 14일 이상 성숙 영상 기준 공정 검증 (총 ${list.length}편 · 성숙 ${matureYt.length}편 평균 ${avgYt}점 · ✅ ${okCnt} / 🟡 ${partCnt} / ❌ ${failCnt} · ⏳ 관찰중 ${maturingYt.length}편)</div>
     <div class="claims-grid">${cards}</div>
   `;
 }
@@ -2215,7 +2608,85 @@ function showMarket(navEl) {
     { key: 'HYG', name: '하이일드 채권 ETF', ticker: 'HYG', emoji: '💳' },
   ];
 
-  let html = `<div class="content-title">📈 시장 스냅샷</div><div class="content-desc">현재가 · 1년 수익률 · 최근 3개월 · 200일 이동평균선 괴리율</div><div class="market-grid">`;
+  let html = `<div class="content-title">📈 시장 스냅샷</div><div class="content-desc">한국 실전 지표(KRX 금 김프·한미 금리차) · 글로벌 주요 시장(1년/3개월/200일선) · FRED 거시지표</div>`;
+
+  // 🇰🇷 한국 실전 지표 & KRX 금 김치프리미엄 섹션
+  const kp = snap.KRX_GOLD_KP || {};
+  const kr10 = snap.FRED_IRLTLT01KRM156N;
+  const krShort = snap.FRED_IRSTCI01KRM156N;
+  const us10Val = snap.US10Y && snap.US10Y.current;
+  const spreadUsKr = (us10Val != null && kr10 && kr10.value != null) ? (us10Val - kr10.value).toFixed(2) : null;
+
+  html += `<div class="content-title" style="font-size:16px;margin-bottom:10px;">🇰🇷 한국 실전 지표 · KRX 금 김치프리미엄</div><div class="market-grid" style="margin-bottom:20px;">`;
+  if (kp.kimchi_premium_pct != null) {
+    const kpCls = kp.kimchi_premium_pct >= 5 ? 'negative' : kp.kimchi_premium_pct <= 2 ? 'positive' : 'neutral';
+    html += `
+      <div class="market-card" style="border-color:rgba(210,153,34,0.45);">
+        <div>
+          <div class="market-name">🥇 KRX 금 김치프리미엄</div>
+          <div class="market-ticker">국내 ${kp.krx_krw_per_g.toLocaleString('ko-KR')}원/g vs 국제 ${kp.intl_krw_per_g.toLocaleString('ko-KR')}원/g</div>
+          <div class="market-sub">${escHtml(kp.signal || '')} (${escHtml(kp.traded_at || '')})</div>
+        </div>
+        <div class="market-right">
+          <div class="market-price ${kpCls}">${kp.kimchi_premium_pct >= 0 ? '+' : ''}${kp.kimchi_premium_pct}%</div>
+        </div>
+      </div>
+    `;
+  }
+  if (kr10 && kr10.value != null) {
+    html += `
+      <div class="market-card">
+        <div>
+          <div class="market-name">🇰🇷 한국 10년 국채금리</div>
+          <div class="market-ticker">${escHtml(kr10.date || '')}</div>
+          <div class="market-sub">${spreadUsKr != null ? `한·미 10년차(미-한): ${spreadUsKr >= 0 ? '+' : ''}${spreadUsKr}%p` : escHtml(kr10.source || '')}</div>
+        </div>
+        <div class="market-right"><div class="market-price neutral">${kr10.value}%</div></div>
+      </div>
+    `;
+  }
+  if (krShort && krShort.value != null) {
+    html += `
+      <div class="market-card">
+        <div>
+          <div class="market-name">🏦 한국 단기금리</div>
+          <div class="market-ticker">${escHtml(krShort.date || '')}</div>
+          <div class="market-sub">${escHtml(krShort.source || '')}</div>
+        </div>
+        <div class="market-right"><div class="market-price neutral">${krShort.value}%</div></div>
+      </div>
+    `;
+  }
+  const krTickers = [
+    { key: 'SAMSUNG', name: '삼성전자', ticker: '005930.KS', emoji: '📱' },
+    { key: 'HYNIX', name: 'SK하이닉스', ticker: '000660.KS', emoji: '💾' },
+    { key: 'KRX_GOLD_ETF', name: 'ACE KRX금현물', ticker: '411060.KS', emoji: '🪙' },
+    { key: 'TIGER_SP500', name: 'TIGER 미국S&P500', ticker: '360750.KS', emoji: '🇺🇸' },
+    { key: 'TIGER_NDX', name: 'TIGER 나스닥100', ticker: '133690.KS', emoji: '💻' },
+    { key: 'SGOV', name: '미국 초단기채(SGOV)', ticker: 'SGOV', emoji: '💵' },
+  ];
+  for (const kt of krTickers) {
+    const d = snap[kt.key];
+    if (d && !d.error && d.current != null) {
+      const c1y = d.change_pct_1y;
+      const cls = c1y > 0 ? 'positive' : c1y < 0 ? 'negative' : 'neutral';
+      const ma = d.vs_ma200_pct != null ? `${d.vs_ma200_pct >= 0 ? '+' : ''}${d.vs_ma200_pct.toFixed(1)}%` : '--';
+      html += `
+        <div class="market-card">
+          <div>
+            <div class="market-name">${kt.emoji} ${kt.name}</div>
+            <div class="market-ticker">${kt.ticker}</div>
+            <div class="market-sub">200D ${ma} · 수량 자동평가 지원</div>
+          </div>
+          <div class="market-right">
+            <div class="market-price ${cls}">${formatNum(d.current)}</div>
+            <div class="market-change ${cls}">1Y ${c1y != null ? (c1y >= 0 ? '+' : '') + c1y.toFixed(1) + '%' : '--'}</div>
+          </div>
+        </div>
+      `;
+    }
+  }
+  html += `</div><div class="content-title" style="font-size:16px;margin-bottom:10px;">🌎 글로벌 핵심 시장 지표</div><div class="market-grid">`;
   for (const item of marketItems) {
     const d = snap[item.key];
     if (!d || d.error) {

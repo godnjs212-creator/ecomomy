@@ -1,0 +1,189 @@
+"""
+박종훈 지식한방 검증 엔진 자동화 테스트 (회귀 방지)
+실행: python -m unittest discover -s tests -v
+"""
+
+import datetime
+import os
+import sys
+import unittest
+from unittest.mock import patch
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+import verify_agent
+import youtube_tracker
+
+
+def _mk_snap_item(current, base_date, base_change_pct, vs_ma200=0.0, c3m=0.0):
+    return {
+        "current": current,
+        "vs_ma200_pct": vs_ma200,
+        "change_pct_3m": c3m,
+        "change_pct_1y": base_change_pct,
+        "baselines": {
+            base_date: {
+                "matched_date": base_date,
+                "price": current,
+                "change_pct": base_change_pct,
+            }
+        },
+    }
+
+
+class TestVerifyEngineFairness(unittest.TestCase):
+    """1단계 공정성 개편 및 핵심 지표 경계값 테스트"""
+
+    def test_gold_high_level_but_sharp_drop_is_refuted(self):
+        """금 가격이 $2,500을 넘더라도 강의일 대비 -15% 초과 하락 시 반증됨 판정"""
+        old_date = "2026-01-30"
+        snap = {"GOLD": _mk_snap_item(3700.0, old_date, -21.0, vs_ma200=-13.0)}
+        claim = {"id": "c1_3", "category": "금", "claim": "금 상승", "claim_date": old_date, "horizon": "중장기(2026~2028)"}
+        res = verify_agent.evaluate_claim(claim, snap, old_date)
+        self.assertIn("❌", res["raw_verdict"])
+        self.assertLessEqual(res["score"], 35)
+
+    def test_krw_high_level_but_strengthening_is_partial(self):
+        """환율이 1,300원대라도 강의일 대비 -3% 초과 하락(원화 강세) 시 확인됨이 아닌 부분확인"""
+        old_date = "2026-02-27"
+        snap = {"USD_KRW": _mk_snap_item(1320.0, old_date, -6.5, vs_ma200=-3.0)}
+        claim = {"id": "c2_2", "category": "환율", "claim": "원화 약세", "claim_date": old_date, "horizon": "중장기(2026~2028)"}
+        res = verify_agent.evaluate_claim(claim, snap, old_date)
+        self.assertIn("🟡", res["raw_verdict"])
+        self.assertLess(res["score"], 70)
+
+    def test_copper_unit_conversion_usd_per_lb(self):
+        """구리 선물(HG=F) USD/lb(5.39) -> 톤당 환산($11,883/t) 회귀 방지"""
+        old_date = "2026-10-02"
+        snap = {"COPPER": _mk_snap_item(5.39, old_date, 4.0, vs_ma200=2.0)}
+        claim = {"id": "c6_2", "category": "구리", "claim": "구리 수요 급증", "claim_date": old_date, "horizon": "중장기(2026~2028)"}
+        res = verify_agent.evaluate_claim(claim, snap, old_date)
+        self.assertIn("✅", res["raw_verdict"])
+        self.assertTrue(any("$11," in ev for ev in res["evidence"]), f"톤당 환산 근거 누락: {res['evidence']}")
+
+    def test_maturity_separation_under_14_days(self):
+        """작성 후 14일 미만 주장은 관찰중(is_maturing=True)으로 분리"""
+        recent_date = (datetime.date.today() - datetime.timedelta(days=3)).strftime("%Y-%m-%d")
+        snap = {"GOLD": _mk_snap_item(3800.0, recent_date, 6.0)}
+        claim = {"id": "c1_3", "category": "금", "claim": "금 상승", "claim_date": recent_date, "horizon": "중장기(2026~2028)"}
+        res = verify_agent.evaluate_claim(claim, snap, recent_date)
+        self.assertTrue(res["is_maturing"])
+        self.assertIn("⏳ 관찰중", res["verdict"])
+
+    def test_data_health_detects_fallback_and_yf_error(self):
+        """FRED 폴백 또는 yfinance 오류 발생 시 data_health.is_healthy == False"""
+        snap = {
+            "SPY": {"current": 700.0},
+            "NVDA": {"error": "timeout"},
+            "FRED_FEDFUNDS": {"name": "미 기준금리", "value": 3.88, "is_fallback": False, "source": "FRED 실시간 CSV"},
+            "FRED_CPIAUCSL": {"name": "미국 CPI", "value": 3.0, "is_fallback": True, "source": "기준값 폴백"},
+            "KRX_GOLD_KP": {"krx_krw_per_g": 156960, "kimchi_premium_pct": -1.48},
+        }
+        dh = verify_agent.build_data_health(snap)
+        self.assertFalse(dh["is_healthy"])
+        self.assertEqual(len(dh["yfinance_failed"]), 1)
+        self.assertEqual(len(dh["fred_fallback"]), 1)
+        self.assertIn("폴백", dh["warning_message"])
+
+    def test_allocation_invariants_across_extreme_regimes(self):
+        """모든 성향과 극단적 시장 국면에서 버킷 합계=100%, 원화>=3%, 단기채>금 불변식 검증"""
+        extreme_snaps = [
+            # 극단적 공포 + 반도체 급락 + 금 조정
+            {
+                "USD_KRW": {"current": 1450.0, "vs_ma200_pct": 8.0},
+                "FRED_FEDFUNDS": {"value": 4.5},
+                "US10Y": {"current": 5.2},
+                "VIX": {"current": 35.0},
+                "FRED_BAMLH0A0HYM2": {"value": 5.1},
+                "GOLD": {"current": 3000.0, "vs_ma200_pct": -12.0},
+                "SOXX": {"vs_ma200_pct": -18.0},
+                "NVDA": {"vs_ma200_pct": -20.0},
+                "XLU": {"vs_ma200_pct": 3.0},
+                "QQQ": {"vs_ma200_pct": -10.0},
+                "KOSPI": {"vs_ma200_pct": -8.0},
+                "FRED_M2SL": {"yoy_pct": 5.5},
+                "FRED_UNRATE": {"diff_1y": 0.6},
+            },
+            # 극단적 안도(공격 모드)
+            {
+                "USD_KRW": {"current": 1250.0, "vs_ma200_pct": -6.0},
+                "FRED_FEDFUNDS": {"value": 3.0},
+                "US10Y": {"current": 3.8},
+                "VIX": {"current": 13.0},
+                "FRED_BAMLH0A0HYM2": {"value": 2.9},
+                "GOLD": {"current": 3500.0, "vs_ma200_pct": 12.0},
+                "SOXX": {"vs_ma200_pct": 15.0},
+                "NVDA": {"vs_ma200_pct": 20.0},
+                "XLU": {"vs_ma200_pct": 4.0},
+                "QQQ": {"vs_ma200_pct": 12.0},
+                "KOSPI": {"vs_ma200_pct": 5.0},
+                "FRED_M2SL": {"yoy_pct": 4.0},
+                "FRED_UNRATE": {"diff_1y": -0.1},
+            },
+        ]
+        for snap in extreme_snaps:
+            prop = verify_agent.build_allocation_proposal(snap, [])
+            for pname, prof in prop["profiles"].items():
+                total_pct = sum(b["pct"] for b in prof["buckets"])
+                bmap = {b["id"]: b["pct"] for b in prof["buckets"]}
+                self.assertEqual(total_pct, 100, f"{pname} 합계 오류: {total_pct}")
+                self.assertEqual(prof["anchor_pct"] + prof["sail_pct"], 100)
+                self.assertGreaterEqual(bmap["krw_assets"], 3, f"{pname} 원화 최소 3% 위반")
+                self.assertGreater(bmap["usd_cash"], bmap["gold_silver"], f"{pname} 단기채>금 원칙 위반")
+
+    def test_counter_thesis_excludes_maturing_claims(self):
+        """관찰중(is_maturing=True) 반증은 반대 시나리오 경고에서 제외하고 성숙 반증만 반영"""
+        claims = [
+            {"claim_id": "c7_1", "is_maturing": False, "raw_verdict": "❌ 반증됨", "score": 28},
+            {"claim_id": "c1_2", "is_maturing": True, "raw_verdict": "❌ 반증됨", "score": 28},
+        ]
+        alerts = verify_agent.build_counter_thesis_alerts(claims)
+        ids = [a["id"] for a in alerts]
+        self.assertIn("ct_korea_vs_us", ids)
+        self.assertNotIn("ct_dollar_strong", ids)
+
+
+class TestYoutubeTrackerFairness(unittest.TestCase):
+    """유튜브 검증 로직 반증 가능성 및 한국어 부정어 보정 테스트"""
+
+    def test_caution_is_falsifiable_on_rally(self):
+        """caution 방향 영상이 +6% 상승 시 '변동성 경계 부합'이 아닌 '엇갈림'으로 반증되어야 함"""
+        old_pub = "2026-10-01"
+        fake_videos = [{
+            "video_id": "v_rally",
+            "title": "AI 주식 거품 경고",
+            "url": "https://youtu.be/v_rally",
+            "published_date": old_pub,
+            "topic": "AI",
+            "primary_key": "QQQ",
+            "secondary_key": "SOXX",
+            "direction": "caution",
+            "hypothesis": "단기 조정 경계",
+            "summary_sentences": [],
+            "transcript_extracted": True,
+        }]
+        snap = {
+            "QQQ": _mk_snap_item(680.0, old_pub, 6.5, vs_ma200=8.0),
+            "SOXX": _mk_snap_item(150.0, old_pub, 5.0, vs_ma200=4.0),
+            "VIX": {"current": 16.0},
+        }
+        with patch.object(youtube_tracker, "load_youtube_db", return_value=fake_videos):
+            res = youtube_tracker.evaluate_youtube_videos(snap)
+        self.assertEqual(len(res), 1)
+        self.assertIn("❌", res[0]["raw_verdict"])
+        self.assertLessEqual(res[0]["score"], 40)
+
+    def test_korean_negation_adjustment(self):
+        """'폭락 아니다', '거품 아니다' 부정 표현이 있을 때 무작정 bearish로 오분류되지 않는지 확인"""
+        analysis = youtube_tracker.infer_topic_and_direction(
+            "AI 거품 아니다, 지금이 기회인가?",
+            "많은 사람들이 폭락하지 않을까 걱정하지만 이번 조정은 폭락 아닙니다. 거품은 아니다라고 볼 수 있으며 상승 기회가 열려 있습니다."
+        )
+        self.assertEqual(analysis["topic"], "AI · 반도체 · 미국주식")
+        self.assertNotEqual(analysis["direction"], "bearish")
+
+
+if __name__ == "__main__":
+    unittest.main()

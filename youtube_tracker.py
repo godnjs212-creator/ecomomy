@@ -87,8 +87,21 @@ def infer_topic_and_direction(title: str, transcript: str) -> dict:
     bearish_words = ["폭락", "하락", "데드캣", "반토막", "악재", "거품", "경고", "위험", "끝낼까", "여기까지", "고금리", "인상", "몰락", "약세"]
     bullish_words = ["상승", "급등", "호재", "기회", "바닥", "매수", "부자", "반등", "돌파", "수혜", "독점"]
 
+    # 한국어 부정 표현(예: '폭락 아니다', '거품 아니다')에 의한 오카운트 보정
+    neg_bear_patterns = ["폭락 아니", "폭락은 아니", "폭락하지 않", "거품 아니", "거품은 아니", "하락하지 않", "무너지지 않", "끝나지 않"]
+    neg_bull_patterns = ["상승 아니", "반등 아니", "기회 아니", "바닥 아니", "바닥은 아니", "매수하지 마", "사지 마"]
+
     bear_cnt = sum(1 for w in bearish_words if w in t_title) * 2 + sum(1 for w in bearish_words if w in text[:2000])
     bull_cnt = sum(1 for w in bullish_words if w in t_title) * 2 + sum(1 for w in bullish_words if w in text[:2000])
+
+    for pat in neg_bear_patterns:
+        if pat in text[:2000]:
+            bear_cnt = max(0, bear_cnt - 2)
+            bull_cnt += 1
+    for pat in neg_bull_patterns:
+        if pat in text[:2000]:
+            bull_cnt = max(0, bull_cnt - 2)
+            bear_cnt += 1
 
     # 주제 매핑 (우선순위 순)
     if any(k in t_title for k in ["코스피", "증시", "증안펀드", "데드캣", "국장", "삼성전자", "하이닉스"]) or ("코스피" in text[:1500] and "반등" in t_title):
@@ -200,7 +213,7 @@ def sync_youtube_videos(max_videos: int = 15) -> list:
         title = title_el.text.strip()
         pub_date = pub_el.text.strip()[:10]
 
-        if vid in by_id and by_id[vid].get("transcript_extracted"):
+        if vid in by_id and (by_id[vid].get("manual_override") or by_id[vid].get("transcript_extracted")):
             continue
 
         transcript = fetch_transcript_text(vid)
@@ -229,10 +242,25 @@ def sync_youtube_videos(max_videos: int = 15) -> list:
     return merged
 
 
+MATURITY_MIN_DAYS = 14
+
+
+def _yt_days_elapsed(date_str: str, ref_date: datetime.date = None):
+    if not date_str:
+        return None
+    try:
+        dt = datetime.datetime.strptime(date_str[:10], "%Y-%m-%d").date()
+        ref = ref_date or datetime.date.today()
+        return (ref - dt).days
+    except Exception:
+        return None
+
+
 def evaluate_youtube_videos(snapshot: dict) -> list:
-    """저장된 유튜브 영상 주장들을 업로드일(Baseline) 대비 현재 시장 데이터로 검증"""
+    """저장된 유튜브 영상 주장들을 업로드일(Baseline) 대비 현재 시장 데이터로 검증 (caution 반증 가능화 + 숙성 분리)"""
     videos = load_youtube_db()
     results = []
+    vix_cur = (snapshot.get("VIX") or {}).get("current")
 
     for v in videos:
         pub = v.get("published_date", "")
@@ -268,20 +296,33 @@ def evaluate_youtube_videos(snapshot: dict) -> list:
                 else:
                     verdict, score = "❌ 엇갈림", 32
             elif direction == "high_rate":
-                if current_val >= 4.3 or pct_since >= 0:
+                if current_val >= 4.5 or (current_val >= 4.2 and pct_since >= 0):
                     verdict, score = "✅ 예측 부합", 84
+                elif current_val >= 4.0:
+                    verdict, score = "🟡 주시·혼조", 58
                 else:
                     verdict, score = "❌ 엇갈림", 35
             elif direction == "low_rate":
                 if current_val < 4.0 or pct_since < -3.0:
                     verdict, score = "✅ 예측 부합", 84
-                else:
+                elif current_val <= 4.3:
                     verdict, score = "🟡 주시·혼조", 55
-            elif direction == "caution":
-                if abs(pct_since) >= 3.0 or (ma200_gap is not None and ma200_gap < -3.0):
-                    verdict, score = "✅ 변동성 경계 부합", 80
                 else:
-                    verdict, score = "🟡 주시·혼조", 60
+                    verdict, score = "❌ 엇갈림", 34
+            elif direction == "caution":
+                # 반증 가능화: 경계 논지는 실제 하락·200일선 이탈·고변동성 약세일 때만 부합, 뚜렷한 상승(+4%↑)은 엇갈림 처리
+                if pct_since <= -3.0 or (ma200_gap is not None and ma200_gap < -5.0) or (vix_cur is not None and vix_cur >= 25 and pct_since <= 0):
+                    verdict, score = "✅ 조정·변동성 경계 부합", 82
+                elif pct_since < 4.0:
+                    verdict, score = "🟡 주시·혼조", 58
+                else:
+                    verdict, score = "❌ 엇갈림 (경계 대비 상승)", 34
+
+        days_elapsed = _yt_days_elapsed(pub)
+        is_maturing = (days_elapsed is not None and days_elapsed < MATURITY_MIN_DAYS)
+        raw_verdict = verdict
+        if is_maturing:
+            verdict = f"⏳ 관찰중 ({raw_verdict})"
 
         evidence = []
         if current_val is not None:
@@ -298,11 +339,15 @@ def evaluate_youtube_videos(snapshot: dict) -> list:
             "title": v["title"],
             "url": v["url"],
             "published_date": pub,
+            "days_elapsed": days_elapsed,
+            "is_maturing": is_maturing,
             "topic": v["topic"],
+            "direction": direction,
             "hypothesis": v["hypothesis"],
             "primary_key": pkey,
             "pct_since_publish": pct_since,
             "verdict": verdict,
+            "raw_verdict": raw_verdict,
             "score": score,
             "evidence": evidence,
             "summary_sentences": v.get("summary_sentences", []),

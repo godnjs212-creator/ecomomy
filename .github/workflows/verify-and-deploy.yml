@@ -28,6 +28,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: 핵심 검증 로직 단위 테스트 실행
+        run: |
+          python -m unittest discover -s tests -v
+
       - name: 검증 에이전트 실행 (실시간 시장 데이터 + 동적 자산배분)
         env:
           TZ: Asia/Seoul
