@@ -17,6 +17,10 @@
       "verdict": "✅ 확인됨",
       "raw_verdict": "✅ 확인됨",
       "score": 88,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 239일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "미국 연방부채/GDP = 121.19% (2026-04-01)",
         "TLT(미 20년+ 국채 ETF) 현재 81.78 (강의일(2026-04-17) 대비 -3.1% · 최근 3개월 +2.6% · 200일선 대비 -0.2%)"
@@ -27,7 +31,7 @@
       "predicted_direction": "부채불안",
       "threshold_bullish": "부채/GDP > 120% 및 TLT 약세(금리 상승)",
       "threshold_bearish": "재정 안정화 및 장기채 강세 전환",
-      "verified_at": "2026-12-12T20:30:01.439059"
+      "verified_at": "2026-12-12T21:21:32.612374"
     },
     {
       "claim_id": "c4_2",
@@ -42,6 +46,10 @@
       "verdict": "✅ 확인됨",
       "raw_verdict": "✅ 확인됨",
       "score": 80,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 218일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "미 10년 국채금리(^TNX) 현재 4.88 (강의일(2026-05-08) 대비 +11.9% · 최근 3개월 -2.3% · 200일선 대비 +4.7%)"
       ],
@@ -51,7 +59,7 @@
       "predicted_direction": "금리상승",
       "threshold_bullish": "10년 금리 > 4.5% (5% 돌파 시 강력 확인)",
       "threshold_bearish": "10년 금리 < 3.5% (하향 안정)",
-      "verified_at": "2026-12-12T20:30:01.439059"
+      "verified_at": "2026-12-12T21:21:32.612374"
     },
     {
       "claim_id": "c4_3",
@@ -66,6 +74,10 @@
       "verdict": "🟡 부분확인",
       "raw_verdict": "🟡 부분확인",
       "score": 52,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 211일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "USD/JPY 환율 현재 161.56 (강의일(2026-05-15) 대비 +2.0% · 최근 3개월 +4.0% · 200일선 대비 +1.5%)"
       ],
@@ -75,7 +87,7 @@
       "predicted_direction": "엔화변동성",
       "threshold_bullish": "USD/JPY < 140 (엔 강세/캐리 청산 가시화)",
       "threshold_bearish": "USD/JPY > 155 (엔 약세 고착)",
-      "verified_at": "2026-12-12T20:30:01.439059"
+      "verified_at": "2026-12-12T21:21:32.613374"
     }
   ]
 }

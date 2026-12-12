@@ -1,19 +1,19 @@
 [
   {
     "video_id": "K1tGT9FFGlQ",
-    "title": "본전 기다리는 사이 주도주가 바뀝니다 (박종훈의 지식한방)",
+    "title": "폭락한 주식, 팔아야 하나? 버터야 하나? (박종훈의 지식한방)",
     "url": "https://www.youtube.com/watch?v=K1tGT9FFGlQ",
     "published_date": "2026-12-12",
     "transcript_extracted": false,
     "summary_sentences": [
       "자막 미추출(제목 기준 분류 적용)"
     ],
-    "topic": "거시경제 종합",
-    "primary_key": "SPY",
-    "secondary_key": "US10Y",
+    "topic": "AI · 반도체 · 미국주식",
+    "primary_key": "QQQ",
+    "secondary_key": "SOXX",
     "direction": "caution",
-    "hypothesis": "거시 지표(미국 증시·금리) 동향 모니터링",
-    "synced_at": "2026-12-12 20:42"
+    "hypothesis": "단기 변동성·조정 경계(바닥 확인 후 분할 대응)",
+    "synced_at": "2026-12-12 21:19"
   },
   {
     "video_id": "6VNVFXXpGe8",

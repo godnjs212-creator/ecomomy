@@ -17,6 +17,10 @@
       "verdict": "✅ 확인됨",
       "raw_verdict": "✅ 확인됨",
       "score": 84,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 302일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "미 기준금리(FEDFUNDS) = 3.88% (2026-11-01, 1년 전 대비 +0.0%p)",
         "미 10년 국채금리 현재 4.88 (강의일(2026-02-13) 대비 +20.4% · 최근 3개월 -2.3% · 200일선 대비 +4.7%)"
@@ -27,7 +31,7 @@
       "predicted_direction": "고금리지속",
       "threshold_bullish": "기준금리 >= 4.0% 유지",
       "threshold_bearish": "기준금리 < 3.0% 급격 인하",
-      "verified_at": "2026-12-12T20:30:01.433061"
+      "verified_at": "2026-12-12T21:21:32.585966"
     },
     {
       "claim_id": "c2_2",
@@ -42,6 +46,10 @@
       "verdict": "🟡 부분확인",
       "raw_verdict": "🟡 부분확인",
       "score": 56,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 288일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "USD/KRW 환율 현재 1,323.7 (강의일(2026-02-27) 대비 -7.6% · 최근 3개월 -3.8% · 200일선 대비 -7.4%)"
       ],
@@ -51,7 +59,7 @@
       "predicted_direction": "원화약세",
       "threshold_bullish": "USD/KRW > 1,300원 (고환율 고착)",
       "threshold_bearish": "USD/KRW < 1,220원 (원화 강세 복귀)",
-      "verified_at": "2026-12-12T20:30:01.433061"
+      "verified_at": "2026-12-12T21:21:32.591987"
     },
     {
       "claim_id": "c2_3",
@@ -66,6 +74,10 @@
       "verdict": "✅ 확인됨",
       "raw_verdict": "✅ 확인됨",
       "score": 85,
+      "timing_type": "phase_shift",
+      "timing_badge": "🔗 후속 보완(c7_5)",
+      "timing_note": "후속 강의(c7_5, 12/11)에서 단순 국가 비교를 넘어 '설비투자 사이클(반도체) vs 복리 플랫폼' 분리 대응으로 정교화되었습니다.",
+      "superseded_by": "c7_5",
       "evidence": [
         "SPY(미국 S&P500) 현재 705.29 (강의일(2026-02-27) 대비 +3.6% · 최근 3개월 -6.7% · 200일선 대비 -3.8%)",
         "KOSPI 현재 5,064.32 (강의일(2026-02-27) 대비 -18.9% · 최근 3개월 -28.0% · 200일선 대비 -22.2%)",
@@ -75,7 +87,7 @@
       "predicted_direction": "달러자산우위",
       "threshold_bullish": "SPY 수익률 > KOSPI 수익률",
       "threshold_bearish": "KOSPI 초과 수익 지속",
-      "verified_at": "2026-12-12T20:30:01.433061"
+      "verified_at": "2026-12-12T21:21:32.592988"
     }
   ]
 }

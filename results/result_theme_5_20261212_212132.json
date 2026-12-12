@@ -17,6 +17,10 @@
       "verdict": "❌ 반증됨",
       "raw_verdict": "❌ 반증됨",
       "score": 30,
+      "timing_type": "phase_shift",
+      "timing_badge": "🔄 후속 강의로 국면 전환",
+      "timing_note": "강의일(2026-06-26) 이후 기준으로는 조정 구간이나 (SOXX 1년 누적 +28.0%로 선행 상승 후 조정), 후속 칼럼(c8_2, 12/7)에서 'AI 곡괭이 가격 하락 시 이익이 플랫폼·희소성 기업으로 이동'하는 다음 국면이 제시되었습니다.",
+      "superseded_by": "c8_2",
       "evidence": [
         "NVDA 현재 127.53 (강의일(2026-06-26) 대비 -33.6% · 최근 3개월 -39.8% · 200일선 대비 -36.1%)",
         "SOXX(반도체 ETF) 현재 133.75 (강의일(2026-06-26) 대비 -31.9% · 최근 3개월 -19.6% · 200일선 대비 -17.5%)",
@@ -28,7 +32,7 @@
       "predicted_direction": "인프라우위",
       "threshold_bullish": "SOXX/NVDA 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "NVDA·SOXX 동반 하락 및 추세 이탈",
-      "verified_at": "2026-12-12T20:30:01.442062"
+      "verified_at": "2026-12-12T21:21:32.627054"
     },
     {
       "claim_id": "c5_2",
@@ -43,6 +47,10 @@
       "verdict": "🟡 부분확인",
       "raw_verdict": "🟡 부분확인",
       "score": 65,
+      "timing_type": "normal",
+      "timing_badge": "",
+      "timing_note": "",
+      "superseded_by": null,
       "evidence": [
         "QQQ(미국 나스닥100) 현재 640.57 (강의일(2026-07-24) 대비 -6.3% · 최근 3개월 -9.0% · 200일선 대비 -6.5%)",
         "KWEB(중국 테크 ETF) 현재 22.39 (강의일(2026-07-24) 대비 -14.8% · 최근 3개월 -8.5% · 200일선 대비 -14.8%)",
@@ -52,7 +60,7 @@
       "predicted_direction": "미국우위",
       "threshold_bullish": "미국 테크(QQQ/SOXX) 수익률 > 중국 테크(KWEB)",
       "threshold_bearish": "중국 테크(KWEB)의 급격한 초과 수익",
-      "verified_at": "2026-12-12T20:30:01.442062"
+      "verified_at": "2026-12-12T21:21:32.628072"
     },
     {
       "claim_id": "c5_3",
@@ -67,6 +75,10 @@
       "verdict": "🟡 부분확인",
       "raw_verdict": "🟡 부분확인",
       "score": 54,
+      "timing_type": "normal",
+      "timing_badge": "",
+      "timing_note": "",
+      "superseded_by": null,
       "evidence": [
         "미국 실업률 = 4.0% (1년 변화: -0.50%p)",
         "MAGS(빅테크7 ETF) 현재 62.9 (강의일(2026-08-21) 대비 -6.5% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)"
@@ -77,7 +89,7 @@
       "predicted_direction": "양극화심화",
       "threshold_bullish": "실업률 상승세 전환(+0.5%p 이상) + 빅테크 고수익",
       "threshold_bearish": "실업률 하락 및 광범위 고용 호황",
-      "verified_at": "2026-12-12T20:30:01.442062"
+      "verified_at": "2026-12-12T21:21:32.628072"
     },
     {
       "claim_id": "c5_4",
@@ -92,6 +104,10 @@
       "verdict": "❌ 반증됨",
       "raw_verdict": "❌ 반증됨",
       "score": 32,
+      "timing_type": "trend_miss",
+      "timing_badge": "📉 추세 자체 엇갈림",
+      "timing_note": "강의일 이후뿐 아니라 중기 추세 (MAGS 1년 -4.3%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
+      "superseded_by": null,
       "evidence": [
         "MAGS(빅테크7) 현재 62.9 (강의일(2026-08-07) 대비 -9.0% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)",
         "RSP(동일가중 S&P500) 현재 211.91 (강의일(2026-08-07) 대비 -3.4% · 최근 3개월 -0.6% · 200일선 대비 +1.3%)",
@@ -103,7 +119,7 @@
       "predicted_direction": "독점심화",
       "threshold_bullish": "MAGS 수익률 > RSP (초대형 기술주 쏠림 지속)",
       "threshold_bearish": "RSP > MAGS (독점 완화·시장 확산)",
-      "verified_at": "2026-12-12T20:30:01.442062"
+      "verified_at": "2026-12-12T21:21:32.631344"
     }
   ]
 }
