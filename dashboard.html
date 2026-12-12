@@ -328,39 +328,121 @@
   }
   .collapsible-toggle:hover { border-color: var(--accent); }
 
-  /* 플로팅 퀵 독 (우측 하단 — 마우스 멀리 이동 불필요) */
-  .quick-dock {
-    position: fixed;
-    right: 22px;
-    bottom: 22px;
-    z-index: 80;
-    display: flex;
+  /* 서브탭 바 (각 메인 메뉴 내부 2~3개 섹션 전환) */
+  .subtab-bar {
+    display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 6px;
-    border-radius: 999px;
-    background: var(--header-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border-strong);
-    box-shadow: var(--shadow-md);
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
   }
-  .dock-btn {
+  .subtab-btn {
     border: none;
     background: transparent;
     color: var(--text2);
-    padding: 7px 10px;
-    border-radius: 999px;
-    font-size: 12px;
+    padding: 8px 15px;
+    border-radius: 9px;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    white-space: nowrap;
+    gap: 6px;
   }
-  .dock-btn:hover { background: var(--accent-soft); color: var(--accent); }
+  .subtab-btn:hover { color: var(--text); background: var(--bg3); }
+  .subtab-btn.active { background: var(--accent); color: #ffffff; }
+
+  /* 홈 브리핑 대시보드 카드 */
+  .brief-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .brief-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .brief-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .brief-label { font-size: 12px; font-weight: 700; color: var(--text2); display: flex; justify-content: space-between; align-items: center; }
+  .brief-val { font-size: 22px; font-weight: 800; line-height: 1.2; }
+  .brief-sub { font-size: 12px; color: var(--text2); line-height: 1.45; }
+  .brief-two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .brief-panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .brief-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .brief-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .brief-link:hover { text-decoration: underline; }
+
+  /* 스크롤 시에만 나타나는 조용한 맨 위로 버튼 */
+  .scroll-top-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 80;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .scroll-top-btn.visible { display: flex; }
+  .scroll-top-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* 주장 검증 탭 전용 인라인 KPI 바 */
+  .verify-kpi-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
 
   /* 빠른 검색 & 이동 커맨드 팔레트 (Ctrl+K / /) */
   .cmd-overlay {
@@ -1029,107 +1111,51 @@
     </div>
     <button class="btn btn-secondary" id="themeToggleBtn" onclick="toggleTheme()" title="눈 보호 다크/라이트 전환 (단축키 T)">🌙 다크</button>
     <span class="last-run" id="lastRunBadge">🕐 --</span>
-    <button class="btn btn-secondary" onclick="loadLatestResults()" title="최신 결과 새로고침">🔄</button>
-    <button class="btn btn-primary" onclick="showRunInstructions()">▶ 재검증</button>
+    <button class="btn btn-secondary" onclick="loadLatestResults()" title="저장된 최신 결과 파일 다시 읽기">🔄</button>
+    <button class="btn btn-secondary" onclick="showRunInstructions()" title="최신 시세·유튜브 데이터 수집 방법 안내">❓ 갱신 안내</button>
   </div>
 </div>
 
 <div id="dataHealthBanner" style="display:none;"></div>
 
-<div class="summary-bar" id="summaryBar">
-  <div class="stat-card stat-total" onclick="jumpToClaimsFilter('all')" title="클릭: 전체 주장 보기"><div class="stat-value" id="totalCount">--</div><div class="stat-label">전체</div></div>
-  <div class="stat-card stat-confirmed" onclick="jumpToClaimsFilter('confirmed')" title="클릭: 확인된 주장만 보기"><div class="stat-value" id="confirmedCount">--</div><div class="stat-label">✅ 확인</div></div>
-  <div class="stat-card stat-partial" onclick="jumpToClaimsFilter('partial')" title="클릭: 부분확인 주장만 보기"><div class="stat-value" id="partialCount">--</div><div class="stat-label">🟡 부분</div></div>
-  <div class="stat-card stat-warning" onclick="jumpToClaimsFilter('warning')" title="클릭: 경고 진행중만 보기"><div class="stat-value" id="warningCount">--</div><div class="stat-label">⚠️ 경고</div></div>
-  <div class="stat-card stat-refuted" onclick="jumpToClaimsFilter('refuted')" title="클릭: 반증 항목만 보기"><div class="stat-value" id="refutedCount">--</div><div class="stat-label">❌ 반증</div></div>
-  <div class="stat-card" onclick="jumpToClaimsFilter('maturing')" title="클릭: 14일 미만 관찰중 보기"><div class="stat-value" id="maturingCount" style="color:var(--purple);">--</div><div class="stat-label">⏳ 관찰</div></div>
-  <div class="stat-card stat-avg" onclick="navigateView('history')" title="클릭: 백테스트·신뢰도 추이 보기"><div class="stat-value" id="avgScore">--</div><div class="stat-label" id="avgScoreLabel">📊 공정점수</div></div>
-</div>
-
 <div class="main">
   <nav class="sidebar" id="mainSidebar">
-    <div class="sidebar-title">핵심 전략 · 단축키 1~6</div>
-    <div class="nav-item" data-view="allocation" onclick="showAllocation(this)">
-      <span class="nav-icon">💼</span>
-      <span>자산배분 종합제안</span>
+    <div class="sidebar-title">메인 메뉴 · 단축키 1~5</div>
+    <div class="nav-item active" data-view="home" onclick="navigateView('home')">
+      <span class="nav-icon">🏠</span>
+      <span>오늘의 브리핑</span>
       <span class="nav-key">1</span>
-      <span class="nav-badge">닻·돛</span>
     </div>
-    <div class="nav-item" data-view="screener" onclick="showScreener(this)">
-      <span class="nav-icon">🔎</span>
-      <span>기업 발굴 (아마존)</span>
+    <div class="nav-item" data-view="allocation" onclick="navigateView('allocation')">
+      <span class="nav-icon">💼</span>
+      <span>내 자산 · 처방</span>
       <span class="nav-key">2</span>
+      <span class="nav-badge" id="navAllocBadge">닻·돛</span>
+    </div>
+    <div class="nav-item" data-view="screener" onclick="navigateView('screener')">
+      <span class="nav-icon">🔎</span>
+      <span>기업 발굴</span>
+      <span class="nav-key">3</span>
       <span class="nav-badge" id="screenerTopBadge">-</span>
     </div>
-    <div class="nav-item" data-view="outlook" onclick="showOutlook(this)">
-      <span class="nav-icon">🧭</span>
-      <span>27~28년 방향성</span>
-      <span class="nav-key">3</span>
-    </div>
-    <div class="nav-item" data-view="youtube" onclick="showYoutube(this)">
-      <span class="nav-icon">📺</span>
-      <span>유튜브 강의 검증</span>
+    <div class="nav-item" data-view="verify" onclick="navigateView('verify')">
+      <span class="nav-icon">📚</span>
+      <span>강의 · 유튜브 검증</span>
       <span class="nav-key">4</span>
-      <span class="nav-badge" id="ytCountBadge">-</span>
+      <span class="nav-badge" id="navVerifyBadge">32</span>
     </div>
-    <div class="nav-item" data-view="history" onclick="showHistory(this)">
-      <span class="nav-icon">📅</span>
-      <span>히스토리 · 백테스트</span>
+    <div class="nav-item" data-view="markets" onclick="navigateView('markets')">
+      <span class="nav-icon">📊</span>
+      <span>백테스트 · 시장</span>
       <span class="nav-key">5</span>
       <span class="nav-badge" id="historyCountBadge">-</span>
     </div>
-    <div class="nav-item" data-view="market" onclick="showMarket(this)">
-      <span class="nav-icon">📈</span>
-      <span>시장 스냅샷</span>
-      <span class="nav-key">6</span>
-    </div>
 
-    <div class="sidebar-title" style="margin-top:14px;">강의 대주제별 · 단축키 0</div>
-    <div class="nav-item active" data-view="all" onclick="showTheme('all', this)">
-      <span class="nav-icon">🏠</span>
-      <span>전체 주장 보기</span>
-      <span class="nav-key">0</span>
-      <span class="nav-badge">32</span>
-    </div>
-    <div class="nav-item" data-view="theme_1" onclick="showTheme('theme_1', this)">
-      <span class="nav-icon">💵</span>
-      <span>화폐·달러 패권</span>
-      <span class="nav-badge">1월</span>
-    </div>
-    <div class="nav-item" data-view="theme_2" onclick="showTheme('theme_2', this)">
-      <span class="nav-icon">📊</span>
-      <span>금리·달러·물가</span>
-      <span class="nav-badge">2월</span>
-    </div>
-    <div class="nav-item" data-view="theme_3" onclick="showTheme('theme_3', this)">
-      <span class="nav-icon">🌊</span>
-      <span>경제 사이클·위기</span>
-      <span class="nav-badge">3~4월</span>
-    </div>
-    <div class="nav-item" data-view="theme_4" onclick="showTheme('theme_4', this)">
-      <span class="nav-icon">💣</span>
-      <span>부채·금리 반란</span>
-      <span class="nav-badge">4~5월</span>
-    </div>
-    <div class="nav-item" data-view="theme_5" onclick="showTheme('theme_5', this)">
-      <span class="nav-icon">🤖</span>
-      <span>AI 혁명·투자</span>
-      <span class="nav-badge">6~8월</span>
-    </div>
-    <div class="nav-item" data-view="theme_6" onclick="showTheme('theme_6', this)">
-      <span class="nav-icon">⚡</span>
-      <span>에너지·원자재</span>
-      <span class="nav-badge">9~10월</span>
-    </div>
-    <div class="nav-item" data-view="theme_7" onclick="showTheme('theme_7', this)">
-      <span class="nav-icon">🇰🇷</span>
-      <span>종합·한국·부동산</span>
-      <span class="nav-badge">10~12월</span>
-    </div>
-    <div class="nav-item" data-view="theme_8" onclick="showTheme('theme_8', this)">
-      <span class="nav-icon">🔥</span>
-      <span>27 실전 워밍업</span>
-      <span class="nav-badge">12월</span>
+    <div style="margin:18px 10px 0;padding:12px;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border);font-size:11.5px;color:var(--text2);line-height:1.6;">
+      <div style="font-weight:700;color:var(--text);margin-bottom:4px;">⌨️ 빠른 단축키</div>
+      <div>• <strong>1 ~ 5</strong> : 메인 탭 이동</div>
+      <div>• <strong>/</strong> 또는 <strong>Ctrl+K</strong> : 통합 검색</div>
+      <div>• <strong>T</strong> : 다크 / 라이트 전환</div>
     </div>
   </nav>
 
@@ -1138,15 +1164,8 @@
   </div>
 </div>
 
-<!-- 우측 하단 초경량 플로팅 퀵 독 (마우스 동선 최소화) -->
-<div class="quick-dock" aria-label="빠른 이동 도구모음">
-  <button class="dock-btn" onclick="openCmdPalette()" title="빠른 검색 (/)">🔍</button>
-  <button class="dock-btn" onclick="navigateView('allocation')" title="자산배분 (1)">💼 자산</button>
-  <button class="dock-btn" onclick="navigateView('screener')" title="기업발굴 (2)">🔎 기업</button>
-  <button class="dock-btn" onclick="navigateView('history')" title="백테스트 (5)">📊 백테스트</button>
-  <button class="dock-btn" onclick="toggleTheme()" id="dockThemeBtn" title="다크/라이트 전환 (T)">☀️</button>
-  <button class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">⬆️</button>
-</div>
+<!-- 스크롤 시에만 나타나는 조용한 맨 위로 버튼 -->
+<button id="scrollTopBtn" class="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">⬆️</button>
 
 <!-- 빠른 검색 & 이동 커맨드 팔레트 (Ctrl+K 또는 /) -->
 <div class="cmd-overlay" id="cmdOverlay" onclick="if(event.target===this) closeCmdPalette()">
@@ -1158,7 +1177,7 @@
     </div>
     <div class="cmd-list" id="cmdList"></div>
     <div class="cmd-foot">
-      <span>⌨️ 단축키: <strong>1~6, 0</strong> 탭 이동 · <strong>/</strong> 검색 · <strong>T</strong> 다크/라이트</span>
+      <span>⌨️ 단축키: <strong>1~5</strong> 탭 이동 · <strong>/</strong> 검색 · <strong>T</strong> 다크/라이트</span>
       <span>↑↓ 이동 · Enter 실행</span>
     </div>
   </div>
@@ -1169,7 +1188,11 @@
 <script>
 let globalData = null;
 let historyData = [];
-let currentView = 'all';
+let currentView = 'home';
+let allocSubTab = 'analysis';     // 'analysis' | 'edit'
+let verifySubTab = 'lectures';    // 'lectures' | 'youtube' | 'outlook'
+let verifyThemePart = 'all';      // 'all' | 'theme_1'..'theme_8'
+let marketSubTab = 'backtest';    // 'backtest' | 'snapshot' | 'history'
 
 function loadScriptFile(id, src, getter) {
   return new Promise((resolve) => {
@@ -1201,31 +1224,38 @@ async function loadLatestResults() {
     historyData = await loadScriptFile('historyDataScript', 'results/history_data.js', () => window.__HISTORY_DATA__ || []);
   }
 
-  document.getElementById('historyCountBadge').textContent = historyData.length || 0;
-  const ytBadge = document.getElementById('ytCountBadge');
-  if (ytBadge) ytBadge.textContent = (globalData && globalData.youtube_claims) ? globalData.youtube_claims.length : 0;
+  const histBadge = document.getElementById('historyCountBadge');
+  if (histBadge) histBadge.textContent = historyData.length || 0;
   const scBadge = document.getElementById('screenerTopBadge');
   if (scBadge) {
     const sc = globalData && globalData.amazon_screener;
-    scBadge.textContent = sc ? `🏆${sc.top_pick_count || 0}` : '-';
+    scBadge.textContent = sc ? `${sc.top_pick_count || 0}` : '-';
+  }
+  const vBadge = document.getElementById('navVerifyBadge');
+  if (vBadge && globalData) {
+    vBadge.textContent = globalData.average_score != null ? `${globalData.average_score}점` : (globalData.total_claims || 32);
   }
 
   if (globalData) {
-    renderSummary(globalData);
-    document.getElementById('lastRunText').textContent = `마지막 검증: ${globalData.run_date} · 강의 작성일 Baseline + 200일선 추세 반영`;
+    renderDataHealthBanner(globalData);
+    document.getElementById('lastRunText').textContent = `마지막 검증: ${globalData.run_date} · 강의 기준일 + 200일선 + 실시간 재무 반영`;
     document.getElementById('lastRunBadge').textContent = `🕐 ${globalData.run_date}`;
 
-    if (currentView === 'allocation') showAllocation();
-    else if (currentView === 'screener') showScreener();
-    else if (currentView === 'outlook') showOutlook();
-    else if (currentView === 'youtube') showYoutube();
-    else if (currentView === 'history') showHistory();
-    else if (currentView === 'market') showMarket();
-    else showTheme(currentView);
+    renderCurrentView();
   } else {
     document.getElementById('lastRunText').textContent = '아직 검증을 실행하지 않았습니다. 강의검증_및_대시보드_실행.bat 을 실행하세요.';
     showWelcomeScreen();
   }
+}
+
+function renderCurrentView() {
+  setActiveNavByView(currentView);
+  if (currentView === 'home') showHome();
+  else if (currentView === 'allocation') showAllocation();
+  else if (currentView === 'screener') showScreener();
+  else if (currentView === 'verify') showVerify();
+  else if (currentView === 'markets') showMarketsHub();
+  else showHome();
 }
 
 function renderDataHealthBanner(data) {
@@ -1256,20 +1286,6 @@ function renderDataHealthBanner(data) {
 
 function renderSummary(data) {
   renderDataHealthBanner(data);
-  document.getElementById('totalCount').textContent = data.total_claims ?? '--';
-  document.getElementById('confirmedCount').textContent = data.confirmed ?? 0;
-  document.getElementById('partialCount').textContent = data.partial ?? 0;
-  document.getElementById('warningCount').textContent = data.warning ?? 0;
-  document.getElementById('refutedCount').textContent = data.refuted ?? 0;
-  const matEl = document.getElementById('maturingCount');
-  if (matEl) matEl.textContent = data.maturing ?? 0;
-  document.getElementById('avgScore').textContent = data.average_score != null ? data.average_score + '점' : '--';
-  const lbl = document.getElementById('avgScoreLabel');
-  if (lbl) {
-    lbl.textContent = data.maturing > 0
-      ? `📊 공정 신뢰도 (단순 ${data.raw_average_score ?? '--'}점)`
-      : '📊 공정 신뢰도';
-  }
 }
 
 function setActiveNav(navEl) {
@@ -1289,23 +1305,215 @@ function setActiveNavByView(viewKey) {
   } catch (e) {}
 }
 
-function navigateView(viewKey) {
-  setActiveNavByView(viewKey);
-  if (viewKey === 'allocation') showAllocation();
-  else if (viewKey === 'screener') showScreener();
-  else if (viewKey === 'outlook') showOutlook();
-  else if (viewKey === 'youtube') showYoutube();
-  else if (viewKey === 'history') showHistory();
-  else if (viewKey === 'market') showMarket();
-  else showTheme(viewKey);
+function navigateView(viewKey, subTab) {
+  currentView = viewKey;
+  if (viewKey === 'allocation' && subTab) allocSubTab = subTab;
+  if (viewKey === 'verify' && subTab) verifySubTab = subTab;
+  if (viewKey === 'markets' && subTab) marketSubTab = subTab;
+  renderCurrentView();
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
 }
 
-function jumpToClaimsFilter(filterKey) {
-  currentClaimFilter = filterKey;
-  setActiveNavByView('all');
-  showTheme('all');
+function jumpToClaimsFilter(filterKey, partKey) {
+  currentView = 'verify';
+  verifySubTab = 'lectures';
+  if (partKey) verifyThemePart = partKey;
+  currentClaimFilter = filterKey || 'all';
+  renderCurrentView();
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+}
+
+function jumpToClaimById(claimId) {
+  const m = String(claimId || '').match(/^c(\d+)_/);
+  verifyThemePart = m ? `theme_${m[1]}` : 'all';
+  currentClaimFilter = 'all';
+  currentView = 'verify';
+  verifySubTab = 'lectures';
+  renderCurrentView();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+}
+
+function setAllocSubTab(tab) {
+  allocSubTab = tab;
+  showAllocation();
+}
+
+function setVerifySubTab(tab) {
+  verifySubTab = tab;
+  showVerify();
+}
+
+function setVerifyThemePart(partKey) {
+  verifyThemePart = partKey;
+  showVerify();
+}
+
+function setMarketSubTab(tab) {
+  marketSubTab = tab;
+  showMarketsHub();
+}
+
+// ═══════════════════════════════════════════
+// 0. 오늘의 브리핑 (기본 홈 화면 — 5초 안에 핵심 결론 파악)
+// ═══════════════════════════════════════════
+function showHome() {
+  currentView = 'home';
+  setActiveNavByView('home');
+  const content = document.getElementById('mainContent');
+  if (!globalData) { showWelcomeScreen(); return; }
+
+  const snap = globalData.market_snapshot || {};
+  const sc = globalData.amazon_screener || {};
+  const mg = sc.macro_gate || {};
+  const kp = snap.KRX_GOLD_KP || {};
+  const prop = globalData.allocation_proposal || {};
+  const bt = globalData.portfolio_backtest || {};
+  const axes = globalData.outlook_2027_2028 || [];
+
+  // 내 포트폴리오 요약 점수
+  const totals = getAccountTotals(userAccounts, userHoldings);
+  let myPortfolioVal = '계좌 미입력';
+  let myPortfolioSub = '클릭해 내 계좌·티커를 입력하면 박종훈 시각 진단을 제공합니다 →';
+  let myPortfolioColor = 'var(--text2)';
+  if (totals.grandTotal > 0 && prop.profiles) {
+    const prof = prop.profiles[selectedProfile] || prop.profiles.balanced;
+    const { gaps } = buildAccountAdvice(userAccounts, userHoldings, totals, prof, prop);
+    const crit = buildParkJongHoonCritique(userAccounts, userHoldings, totals, prof, prop, gaps);
+    if (crit) {
+      myPortfolioVal = `${crit.overallScore}점 (${crit.grade.split(' ')[0]})`;
+      myPortfolioSub = `금융자산 ${fmtManwon(totals.grandTotal)} · 강의 일치 ${crit.matchPct}% · 클릭해 처방 보기 →`;
+      myPortfolioColor = crit.gradeColor;
+    }
+  }
+
+  const us10 = snap.US10Y && snap.US10Y.current;
+  const vix = snap.VIX && snap.VIX.current;
+  const krw = snap.USD_KRW && snap.USD_KRW.current;
+  const kpTxt = kp.kimchi_premium_pct != null ? `KRX 금 김프 ${kp.kimchi_premium_pct >= 0 ? '+' : ''}${kp.kimchi_premium_pct}%` : 'KRX 김프 --';
+
+  // 27~28 4대 선행 축 요약
+  const axesCards = axes.map(ax => `
+    <div class="brief-card" style="padding:14px 16px;" onclick="navigateView('verify', 'outlook')">
+      <div class="brief-label"><span>${escHtml(ax.title.replace(/^\d+\.\s*/, ''))}</span></div>
+      <div style="font-size:14px;font-weight:800;color:var(--text);">${escHtml(ax.status)}</div>
+      <div class="brief-sub">${escHtml(ax.direction_27_28)}</div>
+    </div>
+  `).join('');
+
+  // 반대 시나리오(반증) 경고 요약
+  const ctAlerts = prop.counter_thesis_alerts || [];
+  const ctHtml = ctAlerts.length
+    ? ctAlerts.map(a => {
+        const links = (a.related_claims || []).map(cid =>
+          `<button class="filter-chip" style="padding:2px 8px;font-size:11px;" onclick="event.stopPropagation();jumpToClaimById('${cid}')">${escHtml(cid)} ↗</button>`
+        ).join(' ');
+        return `
+          <div style="padding:10px 12px;border-radius:10px;background:var(--surface-inset);border:1px solid var(--border);margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:13px;color:var(--red);">⚠️ ${escHtml(a.title)}</strong>
+              <div>${links}</div>
+            </div>
+            <div style="font-size:12px;color:var(--text2);margin-top:4px;">${escHtml(a.message)}</div>
+          </div>
+        `;
+      }).join('')
+    : `<div style="font-size:13px;color:var(--green);padding:12px;">✅ 현재 성숙 주장 중 자산배분과 충돌하는 주요 반증 경고가 없습니다.</div>`;
+
+  // 기업 발굴 상위 워치리스트 (고평가 제외 우선 Top 5)
+  const scValid = (sc.companies || []).filter(c => !c.error && c.tier === 'top_pick');
+  const scClean = [...scValid].sort((a, b) => {
+    const oa = a.valuation_status === 'overvalued' ? 1 : 0;
+    const ob = b.valuation_status === 'overvalued' ? 1 : 0;
+    return oa !== ob ? oa - ob : (b.total_score || 0) - (a.total_score || 0);
+  }).slice(0, 5);
+
+  const scRows = scClean.length
+    ? scClean.map(c => {
+        const m = c.metrics || {};
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;background:var(--surface-inset);border:1px solid var(--border);margin-bottom:6px;cursor:pointer;" onclick="navigateView('screener')">
+            <div>
+              <strong>${escHtml(c.ticker)}</strong> <span style="font-size:12.5px;color:var(--accent);">${escHtml(c.name)}</span>
+              <span class="meta-pill" style="margin-left:4px;">${escHtml(c.valuation_badge || '')}</span>
+            </div>
+            <div style="text-align:right;font-size:12px;">
+              <strong style="color:var(--green);">${c.total_score}점</strong>
+              <span style="color:var(--orange);margin-left:6px;">고점 ${m.drawdown_52w_pct ?? '--'}%</span>
+            </div>
+          </div>
+        `;
+      }).join('')
+    : `<div style="font-size:12.5px;color:var(--text2);">워치리스트 1순위 후보가 없습니다.</div>`;
+
+  // 백테스트 한 줄 요약
+  const btBal = (bt.strategies || []).find(s => s.id === 'babel_balanced');
+  const btSpy = (bt.strategies || []).find(s => s.id === 'spy_krw');
+  const btKos = (bt.strategies || []).find(s => s.id === 'kospi');
+  const btStrip = btBal ? `
+    <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--border);font-size:12px;cursor:pointer;" onclick="navigateView('markets', 'backtest')">
+      <strong>📊 실제 백테스트 (${escHtml(bt.start_date)}~현재 · 원화):</strong>
+      균형 바벨 <strong>${btBal.total_return_pct >= 0 ? '+' : ''}${btBal.total_return_pct}%</strong> (MDD ${btBal.mdd_pct}%) ·
+      SPY ${btSpy ? `${btSpy.total_return_pct >= 0 ? '+' : ''}${btSpy.total_return_pct}%` : '--'} ·
+      KOSPI ${btKos ? `${btKos.total_return_pct >= 0 ? '+' : ''}${btKos.total_return_pct}% (MDD ${btKos.mdd_pct}%)` : '--'}
+      <span style="color:var(--accent);font-weight:700;margin-left:6px;">차트 보기 →</span>
+    </div>
+  ` : '';
+
+  content.innerHTML = `
+    <div class="content-title">🏠 오늘의 경제 브리핑</div>
+    <div class="content-desc">핵심 신호등 · 내 계좌 상태 · 강의 신뢰도 · 유망 워치리스트를 한눈에 확인하고 클릭해 바로 이동하세요</div>
+
+    <div class="brief-grid-4">
+      <div class="brief-card" style="border-top:3px solid ${mg.color || 'var(--yellow)'};" onclick="navigateView('screener')">
+        <div class="brief-label"><span>🚦 거시 진입 신호등</span><span>기업발굴 →</span></div>
+        <div class="brief-val" style="font-size:16px;color:${mg.color || 'var(--yellow)'};">${escHtml(mg.signal || '확인 중')}</div>
+        <div class="brief-sub">미 10년 금리 <strong>${us10 ?? '--'}%</strong> · VIX <strong>${vix ?? '--'}</strong> · 1순위 워치 ${sc.top_pick_count ?? 0}종</div>
+      </div>
+
+      <div class="brief-card" style="border-top:3px solid var(--accent);" onclick="navigateView('markets', 'snapshot')">
+        <div class="brief-label"><span>💱 환율 · KRX 금 김프</span><span>시장스냅샷 →</span></div>
+        <div class="brief-val" style="color:var(--text);">${krw ? Math.round(krw).toLocaleString('ko-KR') + '원' : '--'}</div>
+        <div class="brief-sub">${escHtml(prop.fx_signal || '')} · <strong>${escHtml(kpTxt)}</strong></div>
+      </div>
+
+      <div class="brief-card" style="border-top:3px solid var(--green);" onclick="navigateView('allocation', ${totals.grandTotal > 0 ? "'analysis'" : "'edit'"})">
+        <div class="brief-label"><span>💼 내 포트폴리오 진단</span><span>자산·처방 →</span></div>
+        <div class="brief-val" style="color:${myPortfolioColor};">${escHtml(myPortfolioVal)}</div>
+        <div class="brief-sub">${escHtml(myPortfolioSub)}</div>
+      </div>
+
+      <div class="brief-card" style="border-top:3px solid var(--purple);" onclick="navigateView('verify', 'lectures')">
+        <div class="brief-label"><span>📚 강의 공정 신뢰도</span><span>검증 상세 →</span></div>
+        <div class="brief-val" style="color:var(--accent);">${globalData.average_score ?? '--'}점</div>
+        <div class="brief-sub">성숙 ${globalData.mature_claims ?? '--'}건 (✅${globalData.confirmed ?? 0} · 🟡${globalData.partial ?? 0} · ❌${globalData.refuted ?? 0}) · ⏳관찰 ${globalData.maturing ?? 0}건</div>
+      </div>
+    </div>
+
+    <div style="font-size:14.5px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+      <span>🧭 2027~2028년 4대 거시 선행 축</span>
+      <button class="brief-link" onclick="navigateView('verify', 'outlook')">선행지표 상세 보기 →</button>
+    </div>
+    <div class="brief-grid-4">${axesCards}</div>
+
+    <div class="brief-two-col">
+      <div class="brief-panel">
+        <div class="brief-panel-head">
+          <strong style="font-size:14.5px;">⚖️ 지금 반증 중인 강의 논리 (주의)</strong>
+          <button class="brief-link" onclick="jumpToClaimsFilter('refuted', 'all')">반증 전체 보기 →</button>
+        </div>
+        ${ctHtml}
+      </div>
+
+      <div class="brief-panel">
+        <div class="brief-panel-head">
+          <strong style="font-size:14.5px;">🔎 아마존 3기준 1순위 워치리스트 (상위 5종)</strong>
+          <button class="brief-link" onclick="navigateView('screener')">20종 전체 보기 →</button>
+        </div>
+        ${scRows}
+        ${btStrip}
+      </div>
+    </div>
+  `;
 }
 
 // ── 아이케어 테마(다크/라이트) & 글자 크기 & 컴팩트 보기 설정 ──
@@ -1346,7 +1554,7 @@ let isCompactClaims = (() => {
 function toggleCompactClaims() {
   isCompactClaims = !isCompactClaims;
   try { localStorage.setItem('pjh_ui_compact_v1', isCompactClaims ? '1' : '0'); } catch (e) {}
-  showTheme(currentView);
+  showVerify();
 }
 
 let isAllocInputsCollapsed = (() => {
@@ -1388,14 +1596,17 @@ function renderCmdResults(query) {
   const q = (query || '').trim().toLowerCase();
 
   const items = [
-    { label: '💼 자산배분 종합제안 (닻과 돛 · 내 계좌)', sub: '단축키 1', run: () => navigateView('allocation') },
-    { label: '🔎 기업 발굴 (아마존 3대 기준 · 20개 기업)', sub: '단축키 2', run: () => navigateView('screener') },
-    { label: '🧭 27~28년 중기 방향성 & 선행지표', sub: '단축키 3', run: () => navigateView('outlook') },
-    { label: '📺 유튜브(@kpunch) 강의 검증', sub: '단축키 4', run: () => navigateView('youtube') },
-    { label: '📅 검증 히스토리 · 실제 포트폴리오 백테스트', sub: '단축키 5', run: () => navigateView('history') },
-    { label: '📈 시장 스냅샷 (KRX 금 김프 · 한국/미국 지표)', sub: '단축키 6', run: () => navigateView('market') },
-    { label: '🏠 전체 강의 주장 보기 (32개)', sub: '단축키 0', run: () => jumpToClaimsFilter('all') },
-    { label: '❌ 반증된 주장만 모아보기', sub: '필터', run: () => jumpToClaimsFilter('refuted') },
+    { label: '🏠 오늘의 경제 브리핑 (홈)', sub: '단축키 1', run: () => navigateView('home') },
+    { label: '💼 내 자산 · 처방 (분석 · 계좌 편집)', sub: '단축키 2', run: () => navigateView('allocation', 'analysis') },
+    { label: '✏️ 내 계좌 · 부동산 · 티커 편집 바로가기', sub: '내 자산', run: () => navigateView('allocation', 'edit') },
+    { label: '🔎 기업 발굴 (아마존 3대 기준 · 20개 기업)', sub: '단축키 3', run: () => navigateView('screener') },
+    { label: '📚 정규강의 검증 (Part 1~8 · 32개 주장)', sub: '단축키 4', run: () => navigateView('verify', 'lectures') },
+    { label: '📺 유튜브(@kpunch) 강의 검증', sub: '강의 검증', run: () => navigateView('verify', 'youtube') },
+    { label: '🧭 27~28년 중기 방향성 & 선행지표', sub: '강의 검증', run: () => navigateView('verify', 'outlook') },
+    { label: '📈 실제 포트폴리오 백테스트 (수익률 · MDD)', sub: '단축키 5', run: () => navigateView('markets', 'backtest') },
+    { label: '🇰🇷 시장 스냅샷 (KRX 금 김프 · 한국/미국 지표)', sub: '백테스트·시장', run: () => navigateView('markets', 'snapshot') },
+    { label: '📅 검증 신뢰도 히스토리 추이', sub: '백테스트·시장', run: () => navigateView('markets', 'history') },
+    { label: '❌ 반증된 주장만 모아보기', sub: '필터', run: () => jumpToClaimsFilter('refuted', 'all') },
     { label: '☀️/🌙 다크 · 라이트 눈 보호 테마 전환', sub: '단축키 T', run: () => toggleTheme() },
   ];
 
@@ -1418,11 +1629,7 @@ function renderCmdResults(query) {
       label: `📌 [${r.category}] ${(r.claim_text || '').slice(0, 46)}`,
       sub: `${r.verdict} ${r.score}점`,
       searchKey: `${r.claim_id} ${r.category} ${r.claim_text} ${r.timing_badge || ''}`.toLowerCase(),
-      run: () => {
-        const partNum = (r.claim_id || '').match(/^c(\d+)_/);
-        currentClaimFilter = 'all';
-        navigateView(partNum ? `theme_${partNum[1]}` : 'all');
-      },
+      run: () => jumpToClaimById(r.claim_id),
     });
   }
 
@@ -1474,7 +1681,28 @@ let currentClaimFilter = 'all';
 
 function setClaimFilter(f) {
   currentClaimFilter = f;
-  showTheme(currentView);
+  showVerify();
+}
+
+function renderVerifySubtabs() {
+  const ytCnt = (globalData && globalData.youtube_claims) ? globalData.youtube_claims.length : 0;
+  const totalC = (globalData && globalData.total_claims) || 32;
+  return `
+    <div class="subtab-bar">
+      <button class="subtab-btn ${verifySubTab === 'lectures' ? 'active' : ''}" onclick="setVerifySubTab('lectures')">📖 정규강의 검증 (${totalC})</button>
+      <button class="subtab-btn ${verifySubTab === 'youtube' ? 'active' : ''}" onclick="setVerifySubTab('youtube')">📺 유튜브 @kpunch (${ytCnt})</button>
+      <button class="subtab-btn ${verifySubTab === 'outlook' ? 'active' : ''}" onclick="setVerifySubTab('outlook')">🧭 27~28 선행지표 (4축)</button>
+    </div>
+  `;
+}
+
+function showVerify() {
+  currentView = 'verify';
+  setActiveNavByView('verify');
+  if (!globalData) { showWelcomeScreen(); return; }
+  if (verifySubTab === 'youtube') { showYoutube(); return; }
+  if (verifySubTab === 'outlook') { showOutlook(); return; }
+  showTheme(verifyThemePart);
 }
 
 function renderHorizonPanel(hb) {
@@ -1484,7 +1712,7 @@ function renderHorizonPanel(hb) {
     const item = hb[k];
     if (!item) return '';
     const avg = item.average_score;
-    const color = avg == null ? 'var(--text2)' : avg >= 75 ? '#3fb950' : avg >= 55 ? '#d29922' : '#f85149';
+    const color = avg == null ? 'var(--text2)' : avg >= 75 ? 'var(--green)' : avg >= 55 ? 'var(--yellow)' : 'var(--red)';
     return `
       <div class="horizon-card">
         <div class="horizon-title">⏳ ${escHtml(item.label)}</div>
@@ -1496,29 +1724,43 @@ function renderHorizonPanel(hb) {
   return `<div class="horizon-grid">${cards}</div>`;
 }
 
-function showTheme(themeId, navEl) {
-  currentView = themeId;
-  setActiveNav(navEl);
+function renderVerifyKpiBar(data) {
+  if (!data) return '';
+  return `
+    <div class="verify-kpi-bar">
+      <div class="stat-card stat-total" onclick="setClaimFilter('all')"><div class="stat-value">${data.total_claims ?? '--'}</div><div class="stat-label">전체</div></div>
+      <div class="stat-card stat-confirmed" onclick="setClaimFilter('confirmed')"><div class="stat-value">${data.confirmed ?? 0}</div><div class="stat-label">✅ 확인</div></div>
+      <div class="stat-card stat-partial" onclick="setClaimFilter('partial')"><div class="stat-value">${data.partial ?? 0}</div><div class="stat-label">🟡 부분</div></div>
+      <div class="stat-card stat-warning" onclick="setClaimFilter('warning')"><div class="stat-value">${data.warning ?? 0}</div><div class="stat-label">⚠️ 경고</div></div>
+      <div class="stat-card stat-refuted" onclick="setClaimFilter('refuted')"><div class="stat-value">${data.refuted ?? 0}</div><div class="stat-label">❌ 반증</div></div>
+      <div class="stat-card" onclick="setClaimFilter('maturing')"><div class="stat-value" style="color:var(--purple);">${data.maturing ?? 0}</div><div class="stat-label">⏳ 관찰</div></div>
+      <div class="stat-card stat-avg" onclick="navigateView('markets', 'history')"><div class="stat-value">${data.average_score != null ? data.average_score + '점' : '--'}</div><div class="stat-label">📊 공정점수</div></div>
+    </div>
+  `;
+}
+
+function showTheme(themeId) {
+  verifyThemePart = themeId || 'all';
   if (!globalData) { showWelcomeScreen(); return; }
 
   let results = globalData.results || [];
-  let title = '전체 검증 결과';
-  let desc = 'Part 1~8 (2026년 1월~12월 작성 기준일 대비 현재 성과 · 방향성+레벨 균형 검증)';
-  let icon = '🏠';
+  let title = '강의 · 유튜브 검증';
+  let desc = 'Part 1~8 (2026년 1월~12월 작성 기준일 대비 성과 · 방향성+레벨 균형 검증)';
+  let icon = '📚';
 
   const themeMap = {
-    'theme_1': { prefix: 'c1_', title: '화폐의 미래와 달러 패권', desc: '강의기간: 2026-01-09 ~ 01-30 · 역사 속 화폐 몰락, 고물가 뉴노멀, 금과 달러', icon: '💵' },
-    'theme_2': { prefix: 'c2_', title: '금리·달러·물가 메커니즘', desc: '강의기간: 2026-02-06 ~ 02-27 · 금리의 역할, 달러 가치, 원화 대응', icon: '📊' },
-    'theme_3': { prefix: 'c3_', title: '경제 사이클과 위기 독해', desc: '강의기간: 2026-03-06 ~ 04-10 · 진짜 신호 찾기, J커브, 위기를 보는 눈', icon: '🌊' },
-    'theme_4': { prefix: 'c4_', title: '글로벌 부채 위기와 금리 반란', desc: '강의기간: 2026-04-17 ~ 05-22 · 부채 팽창, 금리 반란, 엔화 충격', icon: '💣' },
-    'theme_5': { prefix: 'c5_', title: 'AI 혁명과 투자 전략', desc: '강의기간: 2026-06-12 ~ 08-28 · AI 인프라 곡괭이, 미중 패권, 빅테크 독점', icon: '🤖' },
-    'theme_6': { prefix: 'c6_', title: '에너지·원자재·귀금속', desc: '강의기간: 2026-09-04 ~ 10-16 · 광물 무기화, 구리·우라늄·은·에너지 비용', icon: '⚡' },
-    'theme_7': { prefix: 'c7_', title: '2026 종합 전망 · 한국 · 부동산', desc: '강의기간: 2026-10-30 ~ 12-11 · 반도체 설비투자 사이클 vs 복리 기업, 연준 유동성, 부동산 재건축 청구서', icon: '🇰🇷' },
-    'theme_8': { prefix: 'c8_', title: '2027 실전 워밍업 · 12월 칼럼·레터', desc: '작성기간: 2026-12-01 ~ 12-12 · 급등의 영수증(MSCI·자사주), 코스피 데드캣 점검, AI 곡괭이→플랫폼 이동, 아마존 3대 점검법', icon: '🔥' },
+    'theme_1': { prefix: 'c1_', short: '1. 화폐·달러', title: '화폐의 미래와 달러 패권', desc: '강의기간: 2026-01-09 ~ 01-30 · 역사 속 화폐 몰락, 고물가 뉴노멀, 금과 달러', icon: '💵' },
+    'theme_2': { prefix: 'c2_', short: '2. 금리·환율', title: '금리·달러·물가 메커니즘', desc: '강의기간: 2026-02-06 ~ 02-27 · 금리의 역할, 달러 가치, 원화 대응', icon: '📊' },
+    'theme_3': { prefix: 'c3_', short: '3. 경기사이클', title: '경제 사이클과 위기 독해', desc: '강의기간: 2026-03-06 ~ 04-10 · 진짜 신호 찾기, J커브, 위기를 보는 눈', icon: '🌊' },
+    'theme_4': { prefix: 'c4_', short: '4. 부채·금리반란', title: '글로벌 부채 위기와 금리 반란', desc: '강의기간: 2026-04-17 ~ 05-22 · 부채 팽창, 금리 반란, 엔화 충격', icon: '💣' },
+    'theme_5': { prefix: 'c5_', short: '5. AI혁명', title: 'AI 혁명과 투자 전략', desc: '강의기간: 2026-06-12 ~ 08-28 · AI 인프라 곡괭이, 미중 패권, 빅테크 독점', icon: '🤖' },
+    'theme_6': { prefix: 'c6_', short: '6. 에너지·원자재', title: '에너지·원자재·귀금속', desc: '강의기간: 2026-09-04 ~ 10-16 · 광물 무기화, 구리·우라늄·은·에너지 비용', icon: '⚡' },
+    'theme_7': { prefix: 'c7_', short: '7. 한국·부동산', title: '2026 종합 전망 · 한국 · 부동산', desc: '강의기간: 2026-10-30 ~ 12-11 · 반도체 설비투자 사이클 vs 복리 기업, 연준 유동성, 부동산 재건축', icon: '🇰🇷' },
+    'theme_8': { prefix: 'c8_', short: '8. 27워밍업', title: '2027 실전 워밍업 · 12월 칼럼·레터', desc: '작성기간: 2026-12-01 ~ 12-12 · 급등의 영수증, 코스피 데드캣, AI 플랫폼 이동, 아마존 3대 기준', icon: '🔥' },
   };
 
-  if (themeId !== 'all' && themeMap[themeId]) {
-    const cfg = themeMap[themeId];
+  if (verifyThemePart !== 'all' && themeMap[verifyThemePart]) {
+    const cfg = themeMap[verifyThemePart];
     results = results.filter(r => r.claim_id && r.claim_id.startsWith(cfg.prefix));
     title = cfg.title; desc = cfg.desc; icon = cfg.icon;
   }
@@ -1535,28 +1777,35 @@ function showTheme(themeId, navEl) {
     return true;
   });
 
+  const partChips = `<button class="filter-chip ${verifyThemePart === 'all' ? 'active' : ''}" onclick="setVerifyThemePart('all')">전체 Part (32)</button>` +
+    Object.entries(themeMap).map(([k, v]) =>
+      `<button class="filter-chip ${verifyThemePart === k ? 'active' : ''}" onclick="setVerifyThemePart('${k}')">${v.icon} ${v.short}</button>`
+    ).join('');
+
   const content = document.getElementById('mainContent');
-  let html = `<div class="content-title">${icon} ${title}</div><div class="content-desc">${desc} · 총 ${totalInTheme}개 항목 (표시 ${filtered.length}개)</div>`;
-  if (themeId === 'all' && globalData.horizon_breakdown) {
+  let html = `${renderVerifySubtabs()}<div class="content-title">${icon} ${title}</div><div class="content-desc">${desc} · 총 ${totalInTheme}개 항목 (표시 ${filtered.length}개)</div>`;
+  html += renderVerifyKpiBar(globalData);
+  html += `<div class="filter-chips" style="margin-bottom:10px;">${partChips}</div>`;
+  if (verifyThemePart === 'all' && globalData.horizon_breakdown) {
     html += renderHorizonPanel(globalData.horizon_breakdown);
   }
   html += `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
       <div class="filter-chips" style="margin-bottom:0;">
         <button class="filter-chip ${currentClaimFilter === 'all' ? 'active' : ''}" onclick="setClaimFilter('all')">전체 (${totalInTheme})</button>
-        <button class="filter-chip ${currentClaimFilter === 'mature' ? 'active' : ''}" onclick="setClaimFilter('mature')">성숙 완료만 (${results.filter(r => !r.is_maturing).length})</button>
+        <button class="filter-chip ${currentClaimFilter === 'mature' ? 'active' : ''}" onclick="setClaimFilter('mature')">성숙 완료 (${results.filter(r => !r.is_maturing).length})</button>
         <button class="filter-chip ${currentClaimFilter === 'confirmed' ? 'active' : ''}" onclick="setClaimFilter('confirmed')">✅ 확인 (${results.filter(r => !r.is_maturing && (r.raw_verdict || r.verdict || '').includes('✅')).length})</button>
         <button class="filter-chip ${currentClaimFilter === 'partial' ? 'active' : ''}" onclick="setClaimFilter('partial')">🟡 부분 (${results.filter(r => !r.is_maturing && (r.raw_verdict || r.verdict || '').includes('🟡')).length})</button>
         <button class="filter-chip ${currentClaimFilter === 'refuted' ? 'active' : ''}" onclick="setClaimFilter('refuted')">❌ 반증 (${results.filter(r => (r.raw_verdict || r.verdict || '').includes('❌')).length})</button>
         <button class="filter-chip ${currentClaimFilter === 'maturing' ? 'active' : ''}" onclick="setClaimFilter('maturing')">⏳ 관찰중 (${results.filter(r => r.is_maturing).length})</button>
       </div>
-      <button class="btn btn-secondary" style="padding:5px 11px;font-size:12px;" onclick="toggleCompactClaims()" title="한눈에 보기 / 상세 근거 펼치기 전환">
-        ${isCompactClaims ? '📖 상세 근거 모두 펼치기' : '📋 간략 보기 (눈 편하게)'}
+      <button class="btn btn-secondary" style="padding:5px 11px;font-size:12px;" onclick="toggleCompactClaims()">
+        ${isCompactClaims ? '📖 상세 근거 모두 펼치기' : '📋 간략 보기'}
       </button>
     </div>
   `;
   if (!filtered.length) {
-    html += `<div class="empty-state"><h3>해당 조건의 검증 결과 없음</h3><p>다른 필터를 선택해 보세요.</p></div>`;
+    html += `<div class="empty-state"><h3>해당 조건의 검증 결과 없음</h3><p>다른 Part 또는 상태 필터를 선택해 보세요.</p></div>`;
   } else {
     html += `<div class="claims-grid">${filtered.map(renderClaimCard).join('')}</div>`;
   }
@@ -2776,13 +3025,20 @@ function updateAllocationDynamicView() {
   let counterThesisHtml = '';
   if (ctAlerts.length) {
     const trustTxt = prop.lecture_trust_score != null ? `현재 강의 공정 신뢰도 ${prop.lecture_trust_score}점 · 성숙 반증 ${prop.refuted_mature_count ?? ctAlerts.length}건` : '';
-    const alertRows = ctAlerts.map(a => `
-      <div class="counter-thesis-item">
-        <strong style="color:#ffa198;">⚠️ ${escHtml(a.title)}</strong>
-        <span class="meta-pill" style="margin-left:6px;">관련 주장: ${escHtml((a.related_claims || []).join(', '))}</span>
-        <div style="color:var(--text);margin-top:4px;">${escHtml(a.message)}</div>
-      </div>
-    `).join('');
+    const alertRows = ctAlerts.map(a => {
+      const claimBtns = (a.related_claims || []).map(cid =>
+        `<button class="filter-chip" style="padding:2px 8px;font-size:11px;margin-left:4px;" onclick="jumpToClaimById('${cid}')" title="해당 주장 상세로 이동">${escHtml(cid)} ↗</button>`
+      ).join('');
+      return `
+        <div class="counter-thesis-item">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <strong style="color:var(--red);">⚠️ ${escHtml(a.title)}</strong>
+            <div>${claimBtns}</div>
+          </div>
+          <div style="color:var(--text);margin-top:4px;">${escHtml(a.message)}</div>
+        </div>
+      `;
+    }).join('');
     counterThesisHtml = `
       <div class="counter-thesis-box">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -2874,19 +3130,19 @@ function showAllocation(navEl) {
 
   const initTotals = getAccountTotals(userAccounts, userHoldings);
   const collapseSummary = initTotals.grandTotal > 0
-    ? `현재 입력됨: ${fmtManwon(initTotals.grandTotal)} · 등록 종목 ${userHoldings.length}개`
-    : '계좌·보유 티커를 입력하면 피드백과 자동 연동됩니다';
+    ? `${fmtManwon(initTotals.grandTotal)} · ${userHoldings.length}종목`
+    : '미입력';
 
   content.innerHTML = `
-    <div class="content-title">💼 계좌 · 티커 연동 달러 · 현금 · 주식 배분 종합 제안</div>
-    <div class="content-desc">현금·금현물 계좌 금액과 보유 주식/ETF 티커를 입력하면 박종훈 소장 시각과 일치/역행 여부를 분석하고 목표 배분(${escHtml(prop.generated_at)})과 연동합니다</div>
+    <div class="subtab-bar">
+      <button class="subtab-btn ${allocSubTab === 'analysis' ? 'active' : ''}" onclick="setAllocSubTab('analysis')">📊 분석 · 배분 처방</button>
+      <button class="subtab-btn ${allocSubTab === 'edit' ? 'active' : ''}" onclick="setAllocSubTab('edit')">✏️ 내 계좌 · 부동산 · 티커 편집 (${escHtml(collapseSummary)})</button>
+    </div>
 
-    <button class="collapsible-toggle" onclick="toggleAllocInputs()">
-      <span>📥 내 계좌 · 부동산/대출 · 보유 티커 입력창 <span class="meta-pill" style="margin-left:8px;">${escHtml(collapseSummary)}</span></span>
-      <span style="color:var(--accent);font-size:13px;">${isAllocInputsCollapsed ? '펼쳐서 수정 ▾' : '접어두고 분석만 보기 ▴'}</span>
-    </button>
+    <div class="content-title">💼 내 자산 · 배분 처방 (${allocSubTab === 'edit' ? '계좌·티커 입력' : '분석 · 리밸런싱 제안'})</div>
+    <div class="content-desc">박종훈 소장의 '닻과 돛' 바벨 원칙과 실시간 시장 지표(${escHtml(prop.generated_at)})를 내 계좌와 대조합니다</div>
 
-    <div style="display:${isAllocInputsCollapsed ? 'none' : 'block'};">
+    <div style="display:${allocSubTab === 'edit' ? 'block' : 'none'};">
     <div class="acct-panel">
       <div class="acct-panel-head">
         <div>
@@ -3047,8 +3303,12 @@ function showAllocation(navEl) {
         </table>
       </div>
     </div>
+    <div style="text-align:right;margin-bottom:18px;">
+      <button class="btn btn-primary" onclick="setAllocSubTab('analysis')">📊 입력 완료 · 분석 및 처방 보러가기 →</button>
+    </div>
     </div>
 
+    <div style="display:${allocSubTab === 'analysis' ? 'block' : 'none'};">
     <div class="alloc-controls">
       <div class="profile-tabs">
         <button class="profile-btn ${selectedProfile === 'conservative' ? 'active' : ''}" data-profile="conservative" onclick="setAllocProfile('conservative')">🛡️ 안정형 (70:30)</button>
@@ -3063,6 +3323,7 @@ function showAllocation(navEl) {
     </div>
 
     <div id="allocDynamicOutput"></div>
+    </div>
   `;
 
   renderHoldingsTable();
@@ -3085,9 +3346,28 @@ function setScreenerSort(s) {
   showScreener();
 }
 
+function addScreenerCompanyToPortfolio(ticker, name) {
+  const input = prompt(`[${ticker} · ${name}] 보유 금액(만원)을 입력하면 내 주식 계좌에 추가됩니다.\n(예: 500 입력 시 500만원 등록, 취소하면 추가 안 함)`, '500');
+  if (input === null) return;
+  const amt = Math.max(0, parseFloat(input) || 0);
+  if (amt <= 0) { alert('0보다 큰 금액(만원)을 입력해 주세요.'); return; }
+  userHoldings.push({
+    id: 'h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    account: 'stock',
+    ticker,
+    style: detectStyleFromTicker(ticker),
+    qty: 0,
+    amount: amt,
+  });
+  saveUserHoldings();
+  if (confirm(`✅ ${ticker}(${fmtManwon(amt)})이 내 주식 계좌에 추가되었습니다.\n지금 '내 자산 · 처방' 탭으로 이동해 확인하시겠습니까?`)) {
+    navigateView('allocation', 'edit');
+  }
+}
+
 function showScreener(navEl) {
   currentView = 'screener';
-  setActiveNav(navEl);
+  setActiveNavByView('screener');
   const content = document.getElementById('mainContent');
 
   const sc = globalData && globalData.amazon_screener;
@@ -3220,6 +3500,9 @@ function showScreener(navEl) {
           💡 ${escHtml(c.action_note || '')}
           ${flagNotesHtml}
         </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:2px;">
+          <button class="btn btn-secondary" style="padding:4px 10px;font-size:11.5px;" onclick="addScreenerCompanyToPortfolio('${escHtml(c.ticker)}', '${escHtml(c.name)}')">+ 내 계좌에 추가</button>
+        </div>
       </div>
     `;
   }).join('');
@@ -3287,14 +3570,16 @@ function showScreener(navEl) {
 // ═══════════════════════════════════════════
 // 유튜브(@kpunch) 채널 검증 뷰
 // ═══════════════════════════════════════════
-function showYoutube(navEl) {
-  currentView = 'youtube';
-  setActiveNav(navEl);
+function showYoutube() {
+  currentView = 'verify';
+  verifySubTab = 'youtube';
+  setActiveNavByView('verify');
   const content = document.getElementById('mainContent');
 
   const list = (globalData && globalData.youtube_claims) || [];
   if (!list.length) {
     content.innerHTML = `
+      ${renderVerifySubtabs()}
       <div class="content-title">📺 박종훈의 지식한방 유튜브(@kpunch) 검증</div>
       <div class="empty-state"><h3>아직 유튜브 검증 데이터가 없습니다</h3><p>강의검증_및_대시보드_실행.bat 또는 클라우드 업데이트를 실행하면 최신 영상과 자막을 자동 분석합니다.</p></div>
     `;
@@ -3369,6 +3654,7 @@ function showYoutube(navEl) {
   }).join('');
 
   content.innerHTML = `
+    ${renderVerifySubtabs()}
     <div class="content-title">📺 박종훈의 지식한방 유튜브(@kpunch) 자동 검증</div>
     <div class="content-desc">채널 RSS 신규 영상 감지 · 한국어 자막 핵심 요약 · 업로드 14일 이상 성숙 영상 기준 공정 검증 (총 ${list.length}편 · 성숙 ${matureYt.length}편 평균 ${avgYt}점 · ✅ ${okCnt} / 🟡 ${partCnt} / ❌ ${failCnt} · ⏳ 관찰중 ${maturingYt.length}편)</div>
     <div class="claims-grid">${cards}</div>
@@ -3378,14 +3664,16 @@ function showYoutube(navEl) {
 // ═══════════════════════════════════════════
 // 3. 2027~2028년 방향성 & 선행지표 뷰
 // ═══════════════════════════════════════════
-function showOutlook(navEl) {
-  currentView = 'outlook';
-  setActiveNav(navEl);
+function showOutlook() {
+  currentView = 'verify';
+  verifySubTab = 'outlook';
+  setActiveNavByView('verify');
   const content = document.getElementById('mainContent');
 
   const axes = globalData && globalData.outlook_2027_2028;
   if (!axes || !axes.length) {
     content.innerHTML = `
+      ${renderVerifySubtabs()}
       <div class="content-title">🧭 2027~2028년 중기 방향성 & 선행지표</div>
       <div class="empty-state"><h3>아직 방향성 데이터가 없습니다</h3><p>강의검증_및_대시보드_실행.bat 을 실행해 최신 선행지표를 수집하세요.</p></div>
     `;
@@ -3393,6 +3681,7 @@ function showOutlook(navEl) {
   }
 
   let html = `
+    ${renderVerifySubtabs()}
     <div class="content-title">🧭 2027~2028년 중기 방향성 & 선행지표</div>
     <div class="content-desc">실시간 거시 선행지표(장단기 금리차·실업률 추이·기대인플레·하이일드 스프레드·M2·200일선)로 추적하는 향후 시나리오</div>
     <div class="outlook-grid">
@@ -3414,15 +3703,42 @@ function showOutlook(navEl) {
   content.innerHTML = html;
 }
 
+function renderMarketSubtabs() {
+  return `
+    <div class="subtab-bar">
+      <button class="subtab-btn ${marketSubTab === 'backtest' ? 'active' : ''}" onclick="setMarketSubTab('backtest')">📈 실제 전략 백테스트</button>
+      <button class="subtab-btn ${marketSubTab === 'snapshot' ? 'active' : ''}" onclick="setMarketSubTab('snapshot')">🇰🇷 시장 스냅샷 (한·미·FRED)</button>
+      <button class="subtab-btn ${marketSubTab === 'history' ? 'active' : ''}" onclick="setMarketSubTab('history')">📅 신뢰도 히스토리 (${historyData.length || 0})</button>
+    </div>
+  `;
+}
+
+function showMarketsHub() {
+  currentView = 'markets';
+  setActiveNavByView('markets');
+  if (!globalData) { showWelcomeScreen(); return; }
+  if (marketSubTab === 'snapshot') { showMarket(); return; }
+  if (marketSubTab === 'history') { showHistory(); return; }
+  const content = document.getElementById('mainContent');
+  const btHtml = renderBacktestSection();
+  content.innerHTML = `
+    ${renderMarketSubtabs()}
+    <div class="content-title">📈 실제 포트폴리오 전략 백테스트</div>
+    <div class="content-desc">강의 바벨 포트폴리오 vs S&P500 vs 코스피 vs 원화 예금의 실제 누적수익률 · 최대낙폭(MDD) · 변동성 검증</div>
+    ${btHtml || '<div class="empty-state"><h3>아직 백테스트 데이터가 없습니다</h3><p>강의검증_및_대시보드_실행.bat 을 실행하세요.</p></div>'}
+  `;
+}
+
 // ═══════════════════════════════════════════
 // 3. 시장 스냅샷 뷰
 // ═══════════════════════════════════════════
-function showMarket(navEl) {
-  currentView = 'market';
-  setActiveNav(navEl);
+function showMarket() {
+  currentView = 'markets';
+  marketSubTab = 'snapshot';
+  setActiveNavByView('markets');
   const content = document.getElementById('mainContent');
   if (!globalData || !globalData.market_snapshot) {
-    content.innerHTML = `<div class="content-title">📈 시장 스냅샷</div><div class="empty-state"><h3>데이터 없음</h3></div>`;
+    content.innerHTML = `${renderMarketSubtabs()}<div class="content-title">📈 시장 스냅샷</div><div class="empty-state"><h3>데이터 없음</h3></div>`;
     return;
   }
 
@@ -3456,7 +3772,7 @@ function showMarket(navEl) {
     { key: 'HYG', name: '하이일드 채권 ETF', ticker: 'HYG', emoji: '💳' },
   ];
 
-  let html = `<div class="content-title">📈 시장 스냅샷</div><div class="content-desc">한국 실전 지표(KRX 금 김프·한미 금리차) · 글로벌 주요 시장(1년/3개월/200일선) · FRED 거시지표</div>`;
+  let html = `${renderMarketSubtabs()}<div class="content-title">📈 시장 스냅샷</div><div class="content-desc">한국 실전 지표(KRX 금 김프·한미 금리차) · 글로벌 주요 시장(1년/3개월/200일선) · FRED 거시지표</div>`;
 
   // 🇰🇷 한국 실전 지표 & KRX 금 김치프리미엄 섹션
   const kp = snap.KRX_GOLD_KP || {};
@@ -3688,26 +4004,25 @@ function renderBacktestSection() {
   `;
 }
 
-function showHistory(navEl) {
-  currentView = 'history';
-  setActiveNav(navEl);
+function showHistory() {
+  currentView = 'markets';
+  marketSubTab = 'history';
+  setActiveNavByView('markets');
   const content = document.getElementById('mainContent');
-
-  const btHtml = renderBacktestSection();
 
   if (!historyData || !historyData.length) {
     content.innerHTML = `
-      <div class="content-title">📅 검증 히스토리 · 실제 전략 백테스트</div>
-      ${btHtml}
+      ${renderMarketSubtabs()}
+      <div class="content-title">📅 검증 신뢰도 히스토리</div>
       <div class="empty-state"><h3>누적된 히스토리가 없습니다</h3><p>검증을 여러 번 실행하면 시간 경과에 따른 점수 변화가 그래프로 표시됩니다.</p></div>
     `;
     return;
   }
 
   let html = `
-    <div class="content-title">📅 검증 히스토리 · 실제 전략 백테스트 (${historyData.length}회 누적)</div>
-    <div class="content-desc">강의 바벨 전략의 실제 원화 수익률·최대낙폭(MDD) 검증과 시점별 평균 신뢰도 추이</div>
-    ${btHtml}
+    ${renderMarketSubtabs()}
+    <div class="content-title">📅 검증 신뢰도 히스토리 (${historyData.length}회 누적)</div>
+    <div class="content-desc">시간이 흐르면서 강의 핵심 논리의 공정 신뢰도 점수가 어떻게 변하는지 추적합니다</div>
     <div class="chart-box">
       <div class="chart-title">📈 실행 시점별 평균 신뢰도 점수 추이 (0~100점)</div>
       ${renderHistorySvg(historyData)}
@@ -3849,21 +4164,25 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (e.key.toLowerCase() === 't') {
       toggleTheme();
     } else if (e.key === '1') {
-      navigateView('allocation');
+      navigateView('home');
     } else if (e.key === '2') {
-      navigateView('screener');
+      navigateView('allocation');
     } else if (e.key === '3') {
-      navigateView('outlook');
+      navigateView('screener');
     } else if (e.key === '4') {
-      navigateView('youtube');
+      navigateView('verify');
     } else if (e.key === '5') {
-      navigateView('history');
-    } else if (e.key === '6') {
-      navigateView('market');
-    } else if (e.key === '0') {
-      navigateView('all');
+      navigateView('markets');
     }
   });
+
+  // 스크롤 시에만 조용한 맨 위로 버튼 표시
+  try {
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollTopBtn');
+      if (btn) btn.classList.toggle('visible', window.scrollY > 260);
+    }, { passive: true });
+  } catch (e) {}
 });
 </script>
 </body>
