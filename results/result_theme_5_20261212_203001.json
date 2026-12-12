@@ -9,9 +9,13 @@
       "claim_text": "AI 인프라(반도체, 데이터센터, 전력)가 AI 서비스보다 먼저 수혜를 받는다(곡괭이 전략)",
       "category": "AI투자",
       "claim_date": "2026-06-26",
+      "days_elapsed": 169,
+      "is_maturing": false,
       "horizon": "중기(2026~2027)",
+      "horizon_bucket": "mid",
       "baseline_change_pct": -33.58,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 30,
       "evidence": [
         "NVDA 현재 127.53 (강의일(2026-06-26) 대비 -33.6% · 최근 3개월 -39.8% · 200일선 대비 -36.1%)",
@@ -24,16 +28,20 @@
       "predicted_direction": "인프라우위",
       "threshold_bullish": "SOXX/NVDA 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "NVDA·SOXX 동반 하락 및 추세 이탈",
-      "verified_at": "2026-12-12T19:45:19.726578"
+      "verified_at": "2026-12-12T20:30:01.442062"
     },
     {
       "claim_id": "c5_2",
       "claim_text": "미국이 AI·반도체 패권을 유지하고 중국 테크는 규제 압박을 받는다",
       "category": "미중AI패권",
       "claim_date": "2026-07-24",
+      "days_elapsed": 141,
+      "is_maturing": false,
       "horizon": "장기(2026~2028+)",
+      "horizon_bucket": "long",
       "baseline_change_pct": 8.55,
       "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
       "score": 65,
       "evidence": [
         "QQQ(미국 나스닥100) 현재 640.57 (강의일(2026-07-24) 대비 -6.3% · 최근 3개월 -9.0% · 200일선 대비 -6.5%)",
@@ -44,37 +52,45 @@
       "predicted_direction": "미국우위",
       "threshold_bullish": "미국 테크(QQQ/SOXX) 수익률 > 중국 테크(KWEB)",
       "threshold_bearish": "중국 테크(KWEB)의 급격한 초과 수익",
-      "verified_at": "2026-12-12T19:45:19.726578"
+      "verified_at": "2026-12-12T20:30:01.442062"
     },
     {
       "claim_id": "c5_3",
       "claim_text": "AI 확산에 따라 고용 구조 재편 및 일자리 양극화가 심화된다",
       "category": "고용/양극화",
       "claim_date": "2026-08-21",
+      "days_elapsed": 113,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": null,
       "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
       "score": 54,
       "evidence": [
         "미국 실업률 = 4.0% (1년 변화: -0.50%p)",
         "MAGS(빅테크7 ETF) 현재 62.9 (강의일(2026-08-21) 대비 -6.5% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)"
       ],
       "notes": [
-        "전체 실업률(4.1%)은 안정적이나 직무별 양극화는 추가 추적 필요"
+        "전체 실업률(4.0%)은 안정적이나 직무별 양극화는 추가 추적 필요"
       ],
       "predicted_direction": "양극화심화",
       "threshold_bullish": "실업률 상승세 전환(+0.5%p 이상) + 빅테크 고수익",
       "threshold_bearish": "실업률 하락 및 광범위 고용 호황",
-      "verified_at": "2026-12-12T19:45:19.726578"
+      "verified_at": "2026-12-12T20:30:01.442062"
     },
     {
       "claim_id": "c5_4",
       "claim_text": "AI 한계비용 하락으로 소수 빅테크 플랫폼의 시장 독점이 심화된다",
       "category": "AI독점",
       "claim_date": "2026-08-07",
+      "days_elapsed": 127,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -5.68,
       "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
       "score": 32,
       "evidence": [
         "MAGS(빅테크7) 현재 62.9 (강의일(2026-08-07) 대비 -9.0% · 최근 3개월 -9.6% · 200일선 대비 -5.8%)",
@@ -87,7 +103,7 @@
       "predicted_direction": "독점심화",
       "threshold_bullish": "MAGS 수익률 > RSP (초대형 기술주 쏠림 지속)",
       "threshold_bearish": "RSP > MAGS (독점 완화·시장 확산)",
-      "verified_at": "2026-12-12T19:45:19.727581"
+      "verified_at": "2026-12-12T20:30:01.442062"
     }
   ]
 }

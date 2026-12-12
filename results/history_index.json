@@ -458,5 +458,25 @@
       "SPY": 705.29,
       "KOSPI": 5064.32
     }
+  },
+  {
+    "run_timestamp": "20261212_203001",
+    "run_date": "2026-12-12 20:30:01",
+    "total_claims": 32,
+    "confirmed": 7,
+    "partial": 7,
+    "warning": 1,
+    "refuted": 10,
+    "maturing": 7,
+    "average_score": 54.6,
+    "key_markets": {
+      "DXY": 105.51,
+      "GOLD": 3743.7,
+      "US10Y": 4.88,
+      "USD_KRW": 1323.7,
+      "NVDA": 127.53,
+      "SPY": 705.29,
+      "KOSPI": 5064.32
+    }
   }
 ]

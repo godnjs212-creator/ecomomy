@@ -144,6 +144,42 @@ class TestVerifyEngineFairness(unittest.TestCase):
         self.assertIn("ct_korea_vs_us", ids)
         self.assertNotIn("ct_dollar_strong", ids)
 
+    def test_c7_1_structural_weakness_not_refuted_by_short_bounce(self):
+        """c7_1: 15일 단기 반등이 있어도 3개월·200일선에서 KOSPI가 SPY보다 크게 급락 중이면 취약성 확인됨"""
+        d = "2026-11-27"
+        snap = {
+            "KOSPI": _mk_snap_item(5064.0, d, 3.0, vs_ma200=-22.2, c3m=-28.0),
+            "SPY": _mk_snap_item(705.0, d, -3.2, vs_ma200=-3.8, c3m=-6.7),
+            "SOXX": _mk_snap_item(133.0, d, -0.2, vs_ma200=-17.5, c3m=-19.6),
+        }
+        claim = {"id": "c7_1", "category": "한국경제", "claim": "한국 증시 취약성", "claim_date": d, "horizon": "중기(2026~2028)"}
+        res = verify_agent.evaluate_claim(claim, snap, d)
+        self.assertIn("✅", res["raw_verdict"])
+        self.assertGreaterEqual(res["score"], 78)
+
+    def test_c6_5_mixed_oil_drop_and_gas_rally_is_partial(self):
+        """c6_5: WTI 원유는 급락(-22%)하고 천연가스만 강세일 때 확인됨이 아닌 부분확인"""
+        d = "2026-09-11"
+        snap = {
+            "CL": _mk_snap_item(77.2, d, -22.8, vs_ma200=-13.8, c3m=-27.1),
+            "NG": _mk_snap_item(3.97, d, 40.3, vs_ma200=32.4, c3m=36.0),
+            "XLU": _mk_snap_item(41.8, d, -0.6, vs_ma200=-4.6, c3m=1.9),
+        }
+        claim = {"id": "c6_5", "category": "에너지", "claim": "에너지 비용 상승", "claim_date": d, "horizon": "중장기(2026~2028)"}
+        res = verify_agent.evaluate_claim(claim, snap, d)
+        self.assertIn("🟡", res["raw_verdict"])
+
+    def test_c6_4_silver_sharp_drop_is_refuted(self):
+        """c6_4: 은 가격이 $35 이상이라도 강의일 대비 -27% 급락 + 200일선 이탈 시 반증됨"""
+        d = "2026-10-02"
+        snap = {
+            "SILVER": _mk_snap_item(43.29, d, -27.8, vs_ma200=-33.3, c3m=-31.5),
+            "GOLD": _mk_snap_item(3743.7, d, -20.0, vs_ma200=-13.9, c3m=-13.6),
+        }
+        claim = {"id": "c6_4", "category": "은", "claim": "은 강세", "claim_date": d, "horizon": "중장기(2026~2028)"}
+        res = verify_agent.evaluate_claim(claim, snap, d)
+        self.assertIn("❌", res["raw_verdict"])
+
 
 class TestYoutubeTrackerFairness(unittest.TestCase):
     """유튜브 검증 로직 반증 가능성 및 한국어 부정어 보정 테스트"""

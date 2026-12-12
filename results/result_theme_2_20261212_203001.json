@@ -9,9 +9,13 @@
       "claim_text": "연준의 금리 인하가 쉽게 이루어지지 않는다(끈적한 물가와 고금리 지속)",
       "category": "금리/연준",
       "claim_date": "2026-02-13",
+      "days_elapsed": 302,
+      "is_maturing": false,
       "horizon": "단기~중기(2026~2027)",
+      "horizon_bucket": "short_mid",
       "baseline_change_pct": null,
       "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
       "score": 84,
       "evidence": [
         "미 기준금리(FEDFUNDS) = 3.88% (2026-11-01, 1년 전 대비 +0.0%p)",
@@ -23,36 +27,44 @@
       "predicted_direction": "고금리지속",
       "threshold_bullish": "기준금리 >= 4.0% 유지",
       "threshold_bearish": "기준금리 < 3.0% 급격 인하",
-      "verified_at": "2026-12-12T19:45:19.721577"
+      "verified_at": "2026-12-12T20:30:01.433061"
     },
     {
       "claim_id": "c2_2",
       "claim_text": "원화는 구조적으로 약세 흐름을 보인다(1,300원 이상 상시화)",
       "category": "원화/환율",
       "claim_date": "2026-02-27",
+      "days_elapsed": 288,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": -7.58,
-      "verdict": "✅ 확인됨",
-      "score": 78,
+      "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
+      "score": 56,
       "evidence": [
         "USD/KRW 환율 현재 1,323.7 (강의일(2026-02-27) 대비 -7.6% · 최근 3개월 -3.8% · 200일선 대비 -7.4%)"
       ],
       "notes": [
-        "1,300원대 이상 고환율 고착화 확인"
+        "절대 환율은 1,300원대이나 강의일 대비 원화 강세(환율 하락) 진행 중"
       ],
       "predicted_direction": "원화약세",
       "threshold_bullish": "USD/KRW > 1,300원 (고환율 고착)",
       "threshold_bearish": "USD/KRW < 1,220원 (원화 강세 복귀)",
-      "verified_at": "2026-12-12T19:45:19.721577"
+      "verified_at": "2026-12-12T20:30:01.433061"
     },
     {
       "claim_id": "c2_3",
       "claim_text": "달러 자산(미국 주식)이 원화 자산보다 우월한 성과를 낸다",
       "category": "투자전략",
       "claim_date": "2026-02-27",
+      "days_elapsed": 288,
+      "is_maturing": false,
       "horizon": "중장기(2026~2028)",
+      "horizon_bucket": "long",
       "baseline_change_pct": 22.51,
       "verdict": "✅ 확인됨",
+      "raw_verdict": "✅ 확인됨",
       "score": 85,
       "evidence": [
         "SPY(미국 S&P500) 현재 705.29 (강의일(2026-02-27) 대비 +3.6% · 최근 3개월 -6.7% · 200일선 대비 -3.8%)",
@@ -63,7 +75,7 @@
       "predicted_direction": "달러자산우위",
       "threshold_bullish": "SPY 수익률 > KOSPI 수익률",
       "threshold_bearish": "KOSPI 초과 수익 지속",
-      "verified_at": "2026-12-12T19:45:19.721577"
+      "verified_at": "2026-12-12T20:30:01.433061"
     }
   ]
 }

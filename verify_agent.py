@@ -762,7 +762,7 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             notes.append("빅테크 성장 속 실업률 상승 — 고용 양극화 가시화")
         elif val is not None:
             verdict, score = "🟡 부분확인", 54
-            notes.append("전체 실업률(4.1%)은 안정적이나 직무별 양극화는 추가 추적 필요")
+            notes.append(f"전체 실업률({val}%)은 안정적이나 직무별 양극화는 추가 추적 필요")
 
     elif cid == "c5_4":  # AI 독점 심화 (MAGS vs RSP)
         mags = snapshot.get("MAGS", {})
@@ -815,17 +815,21 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             c_ton = c_usd_lb * 2204.62
             evidence.append(_fmt_trend("구리 선물(HG=F)", copper, claim_date))
             evidence.append(f"톤당 환산 가격 ≈ ${c_ton:,.0f}/t (기준 $10,000/t)")
+            cop_ma = copper.get("vs_ma200_pct") or 0
             if c_ton > 10000 and (baseline_change_pct is None or baseline_change_pct >= 0):
                 verdict, score = "✅ 확인됨", 88
                 notes.append("톤당 $10,000 돌파 및 강의일 대비 상승세 유지")
             elif c_ton > 10000 and baseline_change_pct >= -5:
                 verdict, score = "✅ 확인됨", 78
                 notes.append("톤당 $10,000 상회 유지 (강의일 대비 소폭 숨고르기)")
+            elif baseline_change_pct is not None and baseline_change_pct < -15 and cop_ma < -10:
+                verdict, score = "❌ 반증됨", 34
+                notes.append("절대 가격은 $10,000/t 부근이나 강의일 대비 -15% 초과 급락 및 200일선 이탈")
             elif c_ton > 10000:
-                verdict, score = "🟡 부분확인", 62
+                verdict, score = "🟡 부분확인", 58
                 notes.append("톤당 $10,000 이상이나 강의일 대비 -5% 초과 조정")
             elif c_ton > 8500:
-                verdict, score = "🟡 부분확인", 60
+                verdict, score = "🟡 부분확인", 55
             else:
                 verdict, score = "❌ 반증됨", 30
 
@@ -851,16 +855,20 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             b = _base_info(silver, claim_date)
             baseline_change_pct = b["change_pct"] if b else None
             evidence.append(_fmt_trend("은 선물(SI=F)", silver, claim_date))
+            sil_ma = silver.get("vs_ma200_pct") or 0
             if silver["current"] > 35 and (baseline_change_pct is None or baseline_change_pct >= 0):
                 verdict, score = "✅ 확인됨", 88
             elif silver["current"] > 35 and baseline_change_pct >= -5:
                 verdict, score = "✅ 확인됨", 76
                 notes.append("은 $35 이상 유지 중 (강의일 대비 소폭 조정)")
+            elif baseline_change_pct is not None and baseline_change_pct < -15 and sil_ma < -10:
+                verdict, score = "❌ 반증됨", 32
+                notes.append("은 절대 가격은 $35 이상이나 강의일 대비 -15% 초과 급락 및 200일선 크게 이탈")
             elif silver["current"] > 35:
-                verdict, score = "🟡 부분확인", 58
+                verdict, score = "🟡 부분확인", 56
                 notes.append("은 절대 가격은 $35 이상이나 강의일 대비 -5% 초과 하락")
             elif silver["current"] > 25:
-                verdict, score = "🟡 부분확인", 56
+                verdict, score = "🟡 부분확인", 54
             else:
                 verdict, score = "❌ 반증됨", 30
         if "current" in silver and "current" in gold and silver["current"] > 0:
@@ -885,16 +893,24 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             evidence.append(_fmt_trend("XLU(전력 ETF)", xlu, claim_date))
         wti = cl.get("current", 0)
         ng_p = ng.get("current", 0)
-        if wti >= 78 or (baseline_change_pct is not None and baseline_change_pct > 10) or ng_p >= 3.5:
-            verdict, score = "✅ 확인됨", 82
-            notes.append("WTI·천연가스 등 에너지 가격 하방 경직성 유지")
+        wti_strong = (wti >= 78 and (baseline_change_pct is None or baseline_change_pct >= -5)) or (baseline_change_pct is not None and baseline_change_pct > 10)
+        ng_base = _base_info(ng, claim_date)["change_pct"] if _base_info(ng, claim_date) else None
+        ng_strong = (ng_p >= 3.5 and (ng_base is None or ng_base >= 0))
+        if wti_strong and ng_strong:
+            verdict, score = "✅ 확인됨", 84
+            notes.append("WTI 원유·천연가스 동반 강세 — 에너지 비용 바닥 상승 확인")
+        elif wti_strong or ng_strong:
+            verdict, score = "🟡 부분확인", 62
+            notes.append("천연가스와 WTI 원유의 방향성이 엇갈리는 혼조 구간 (에너지 품목별 차별화)")
         elif wti >= 65:
-            verdict, score = "🟡 부분확인", 58
+            verdict, score = "🟡 부분확인", 54
+            notes.append("원유는 중립 박스권, 에너지 인플레 압력 제한적")
         else:
             verdict, score = "❌ 반증됨", 30
+            notes.append("WTI 원유·천연가스 동반 약세")
 
     # ── Part 7: 종합 전망 ─────────────────────────
-    elif cid == "c7_1":  # 한국 반도체 취약성
+    elif cid == "c7_1":  # 한국 반도체 취약성 (단기 반등 + 3개월/200일선 하방 리스크 종합 평가)
         kospi = snapshot.get("KOSPI", {})
         spy = snapshot.get("SPY", {})
         soxx = snapshot.get("SOXX", {})
@@ -903,41 +919,72 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
             bs = _base_info(spy, claim_date)
             pk = bk["change_pct"] if bk else kospi.get("change_pct_1y")
             ps = bs["change_pct"] if bs else spy.get("change_pct_1y")
+            k_3m = kospi.get("change_pct_3m")
+            s_3m = spy.get("change_pct_3m")
+            k_ma = kospi.get("vs_ma200_pct")
+            s_ma = spy.get("vs_ma200_pct")
+            soxx_ma = soxx.get("vs_ma200_pct")
+
             evidence.append(_fmt_trend("KOSPI", kospi, claim_date))
             evidence.append(_fmt_trend("SPY(미국 S&P500)", spy, claim_date))
             if "current" in soxx:
                 evidence.append(_fmt_trend("SOXX(반도체 ETF)", soxx, claim_date))
-            if pk is not None and ps is not None:
-                gap = ps - pk
-                baseline_change_pct = round(-gap, 2)  # KOSPI 초과성과 기준
-                evidence.append(f"강의일({claim_date}) 이후 SPY - KOSPI 격차: {gap:+.1f}%p")
-                if gap > 10:
-                    verdict, score = "✅ 확인됨", 85
-                elif gap > -5:
-                    verdict, score = "🟡 부분확인", 55
-                else:
-                    verdict, score = "❌ 반증됨", 28
-                    notes.append("강의일·1년 모두 한국 증시가 강세(반도체 호황 지속 또는 내수 반등 확인)")
 
-    elif cid == "c7_2":  # 돈 풀기(QE) 재개 → 인플레 반격
+            gap_base = (ps - pk) if (pk is not None and ps is not None) else None
+            gap_3m = (s_3m - k_3m) if (k_3m is not None and s_3m is not None) else None
+            gap_ma = (s_ma - k_ma) if (k_ma is not None and s_ma is not None) else None
+
+            if gap_base is not None:
+                baseline_change_pct = round(-gap_base, 2)
+                evidence.append(f"강의일({claim_date}) 이후 SPY - KOSPI 격차: {gap_base:+.1f}%p")
+            if gap_3m is not None and gap_ma is not None:
+                evidence.append(f"중기 하방 방어 격차(SPY - KOSPI): 최근 3개월 {gap_3m:+.1f}%p · 200일선 {gap_ma:+.1f}%p")
+
+            structural_weak = (
+                (gap_ma is not None and gap_ma >= 10 and k_ma is not None and k_ma < -10)
+                or (gap_3m is not None and gap_3m >= 10 and k_3m is not None and k_3m < -10)
+            )
+            if structural_weak and (gap_base is None or gap_base >= 0):
+                verdict, score = "✅ 확인됨", 88
+                notes.append("반도체 조정 속 코스피가 미국(SPY) 대비 강의일·3개월·200일선 모두 크게 부진 — 구조적 취약성 확인")
+            elif structural_weak:
+                verdict, score = "✅ 확인됨", 80
+                notes.append("강의일 이후 단기 반등이 있으나 3개월·200일선 기준 반도체(SOXX)와 동반 급락하며 미국 대비 하방 취약성 뚜렷")
+            elif gap_base is not None and gap_base > 8:
+                verdict, score = "✅ 확인됨", 82
+                notes.append("강의일 이후 미국(SPY)이 한국(KOSPI)을 뚜렷하게 아웃퍼폼")
+            elif (gap_base is not None and gap_base < -5) and (gap_3m is None or gap_3m < 0) and (gap_ma is None or gap_ma < 0):
+                verdict, score = "❌ 반증됨", 28
+                notes.append("강의일·최근 3개월·200일선 모두 한국 증시가 미국 증시를 상회 (취약성 논리 반증)")
+            else:
+                verdict, score = "🟡 부분확인", 58
+                notes.append("단기 반등과 중기 추세가 혼조 — 반도체 사이클과 코스피 상대 강도 추가 관찰 필요")
+
+    elif cid == "c7_2":  # 돈 풀기(QE) 재개 → 인플레·실물자산 반격
         walcl = snapshot.get("FRED_WALCL", {})
         m2 = snapshot.get("FRED_M2SL", {})
         t5 = snapshot.get("FRED_T5YIFR", {})
+        cpi_val = snapshot.get("FRED_CPIAUCSL", {}).get("value")
         m2_yoy = m2.get("yoy_pct")
         walcl_yoy = walcl.get("yoy_pct")
+        t5_val = t5.get("value")
         if "value" in walcl:
             evidence.append(f"연준 대차대조표(WALCL) = ${walcl['value']:,.1f}십억 (1년 변화: {walcl_yoy:+.2f}%)" if walcl_yoy is not None else f"연준 대차대조표 = ${walcl['value']:,.1f}십억")
         if "value" in m2:
             evidence.append(f"M2 통화량 = ${m2['value']:,.1f}십억 (1년 증가율 YoY: {m2_yoy:+.2f}%)" if m2_yoy is not None else f"M2 = ${m2['value']:,.1f}십억")
         if "value" in t5:
-            evidence.append(f"기대인플레(T5YIFR) = {t5['value']}%")
+            evidence.append(f"기대인플레(T5YIFR) = {t5_val}%")
+        if cpi_val is not None:
+            evidence.append(f"미국 CPI YoY = {cpi_val}%")
 
-        if m2_yoy is not None and m2_yoy >= 5.0 and (walcl_yoy is not None and walcl_yoy > 0):
-            verdict, score = "✅ 확인됨", 85
-            notes.append("유동성(M2+연준 자산) 동반 팽창 전환")
-        elif m2_yoy is not None and m2_yoy >= 3.0:
-            verdict, score = "🟡 부분확인", 62
-            notes.append("연준 자산은 축소(QT) 기조이나 시중 M2 통화량은 증가 전환")
+        liq_expanding = (m2_yoy is not None and m2_yoy >= 5.0) and (walcl_yoy is not None and walcl_yoy > 0)
+        inf_rebound = (cpi_val is not None and cpi_val >= 3.0) or (t5_val is not None and t5_val >= 2.4)
+        if liq_expanding and inf_rebound:
+            verdict, score = "✅ 확인됨", 84
+            notes.append("유동성(M2+연준 자산) 동반 팽창 속 고물가(CPI 3%+) 지속 — 다만 기대인플레·실물 반등 강도는 추가 점검")
+        elif liq_expanding or (m2_yoy is not None and m2_yoy >= 3.0):
+            verdict, score = "🟡 부분확인", 64
+            notes.append("유동성 증가 조짐은 있으나 본격적인 기대인플레·실물자산 반격은 아직 제한적")
         else:
             verdict, score = "🟡 판단유보", 48
             notes.append("아직 본격 QE 재개 전 단계 — 연준 대차대조표 방향 주시")
