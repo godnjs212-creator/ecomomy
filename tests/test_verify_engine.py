@@ -170,7 +170,7 @@ class TestVerifyEngineFairness(unittest.TestCase):
         self.assertIn("🟡", res["raw_verdict"])
 
     def test_c6_4_silver_sharp_drop_is_refuted(self):
-        """c6_4: 은 가격이 $35 이상이라도 강의일 대비 -27% 급락 + 200일선 이탈 시 반증됨"""
+        """c6_4: 은 가격이 $35 이상이라도 강의일 대비 -27% 급락 + 200일선 이탈 시 반증됨 + 선반영 조정 맥락"""
         d = "2026-10-02"
         snap = {
             "SILVER": _mk_snap_item(43.29, d, -27.8, vs_ma200=-33.3, c3m=-31.5),
@@ -179,6 +179,30 @@ class TestVerifyEngineFairness(unittest.TestCase):
         claim = {"id": "c6_4", "category": "은", "claim": "은 강세", "claim_date": d, "horizon": "중장기(2026~2028)"}
         res = verify_agent.evaluate_claim(claim, snap, d)
         self.assertIn("❌", res["raw_verdict"])
+        self.assertEqual(res["timing_type"], "priced_in")
+
+    def test_timing_context_distinguishes_phase_shift_vs_trend_miss(self):
+        """시점 경과·국면 전환(c5_1) vs 순수 추세 엇갈림(c1_4) 구분 검증"""
+        d_ai = "2026-06-26"
+        snap_ai = {
+            "NVDA": _mk_snap_item(127.5, d_ai, -33.6, vs_ma200=-36.1),
+            "SOXX": {**_mk_snap_item(133.7, d_ai, -31.9, vs_ma200=-17.5), "change_pct_1y": 28.0},
+            "XLU": _mk_snap_item(41.8, d_ai, -8.8, vs_ma200=-4.6),
+        }
+        res_ai = verify_agent.evaluate_claim(
+            {"id": "c5_1", "category": "AI투자", "claim": "AI 인프라 곡괭이", "claim_date": d_ai, "horizon": "중기(2026~2027)"},
+            snap_ai, d_ai
+        )
+        self.assertEqual(res_ai["timing_type"], "phase_shift")
+        self.assertEqual(res_ai["superseded_by"], "c8_2")
+
+        d_btc = "2026-01-30"
+        snap_btc = {"BTC": {**_mk_snap_item(47700.0, d_btc, -43.2, vs_ma200=-31.6), "change_pct_1y": -30.8}}
+        res_btc = verify_agent.evaluate_claim(
+            {"id": "c1_4", "category": "디지털화폐", "claim": "디지털 화폐 성장", "claim_date": d_btc, "horizon": "중장기(2026~2028)"},
+            snap_btc, d_btc
+        )
+        self.assertEqual(res_btc["timing_type"], "trend_miss")
 
 
 class TestYoutubeTrackerFairness(unittest.TestCase):

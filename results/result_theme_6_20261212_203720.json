@@ -17,6 +17,10 @@
       "verdict": "❌ 반증됨",
       "raw_verdict": "❌ 반증됨",
       "score": 32,
+      "timing_type": "trend_miss",
+      "timing_badge": "📉 추세 자체 엇갈림",
+      "timing_note": "강의일 이후뿐 아니라 중기 추세 (REMX 1년 -39.8%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
+      "superseded_by": null,
       "evidence": [
         "REMX(희토류/전략광물) 현재 44.32 (강의일(2026-09-25) 대비 -33.5% · 최근 3개월 -35.1% · 200일선 대비 -42.7%)",
         "LIT(리튬/배터리) 현재 54.34 (강의일(2026-09-25) 대비 -21.3% · 최근 3개월 -22.4% · 200일선 대비 -24.8%)"
@@ -25,7 +29,7 @@
       "predicted_direction": "공급불안",
       "threshold_bullish": "REMX·LIT 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "공급 과잉으로 동반 하락",
-      "verified_at": "2026-12-12T19:55:16.548062"
+      "verified_at": "2026-12-12T20:37:20.853148"
     },
     {
       "claim_id": "c6_2",
@@ -37,20 +41,24 @@
       "horizon": "중장기(2026~2028)",
       "horizon_bucket": "long",
       "baseline_change_pct": -16.99,
-      "verdict": "🟡 부분확인",
-      "raw_verdict": "🟡 부분확인",
-      "score": 62,
+      "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
+      "score": 34,
+      "timing_type": "priced_in",
+      "timing_badge": "⏳ 선반영 후 조정",
+      "timing_note": "강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 하락(반증)했으나 (1년 누적 -0.7%), 절대 레벨 자체는 고가격대를 유지 중입니다. 이론 오류보다 진입 시점·차익실현 조정으로 해석할 여지가 있습니다.",
+      "superseded_by": null,
       "evidence": [
         "구리 선물(HG=F) 현재 5.39 (강의일(2026-10-02) 대비 -17.0% · 최근 3개월 -15.4% · 200일선 대비 -13.1%)",
         "톤당 환산 가격 ≈ $11,883/t (기준 $10,000/t)"
       ],
       "notes": [
-        "톤당 $10,000 이상이나 강의일 대비 -5% 초과 조정"
+        "절대 가격은 $10,000/t 부근이나 강의일 대비 -15% 초과 급락 및 200일선 이탈"
       ],
       "predicted_direction": "상승",
       "threshold_bullish": "구리 > $10,000/t",
       "threshold_bearish": "구리 < $8,000/t",
-      "verified_at": "2026-12-12T19:55:16.548062"
+      "verified_at": "2026-12-12T20:37:20.853148"
     },
     {
       "claim_id": "c6_3",
@@ -65,6 +73,10 @@
       "verdict": "❌ 반증됨",
       "raw_verdict": "❌ 반증됨",
       "score": 30,
+      "timing_type": "trend_miss",
+      "timing_badge": "📉 추세 자체 엇갈림",
+      "timing_note": "강의일 이후뿐 아니라 중기 추세 (URA 1년 -38.7%)에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다.",
+      "superseded_by": null,
       "evidence": [
         "우라늄 ETF(URA) 현재 28.67 (강의일(2026-10-02) 대비 -27.9% · 최근 3개월 -31.4% · 200일선 대비 -34.3%)"
       ],
@@ -72,7 +84,7 @@
       "predicted_direction": "상승",
       "threshold_bullish": "URA 강의일 대비 상승 또는 200일선 상회",
       "threshold_bearish": "URA 지속 하락 및 추세 이탈",
-      "verified_at": "2026-12-12T19:55:16.548062"
+      "verified_at": "2026-12-12T20:37:20.853148"
     },
     {
       "claim_id": "c6_4",
@@ -84,21 +96,25 @@
       "horizon": "중장기(2026~2028)",
       "horizon_bucket": "long",
       "baseline_change_pct": -27.82,
-      "verdict": "🟡 부분확인",
-      "raw_verdict": "🟡 부분확인",
-      "score": 58,
+      "verdict": "❌ 반증됨",
+      "raw_verdict": "❌ 반증됨",
+      "score": 32,
+      "timing_type": "priced_in",
+      "timing_badge": "⏳ 선반영 후 조정",
+      "timing_note": "강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 하락(반증)했으나 (1년 누적 -32.3%), 절대 레벨 자체는 고가격대를 유지 중입니다. 이론 오류보다 진입 시점·차익실현 조정으로 해석할 여지가 있습니다.",
+      "superseded_by": null,
       "evidence": [
         "은 선물(SI=F) 현재 43.29 (강의일(2026-10-02) 대비 -27.8% · 최근 3개월 -31.5% · 200일선 대비 -33.3%)",
         "금은비 = 86.5 (Gold $3743.7 / Silver $43.29)"
       ],
       "notes": [
-        "은 절대 가격은 $35 이상이나 강의일 대비 -5% 초과 하락",
+        "은 절대 가격은 $35 이상이나 강의일 대비 -15% 초과 급락 및 200일선 크게 이탈",
         "금은비 85 이상 → 금 대비 은 저평가 구간"
       ],
       "predicted_direction": "상승",
       "threshold_bullish": "은 > $35/oz 및 금은비 하락 추세",
       "threshold_bearish": "은 < $22/oz",
-      "verified_at": "2026-12-12T19:55:16.548062"
+      "verified_at": "2026-12-12T20:37:20.853148"
     },
     {
       "claim_id": "c6_5",
@@ -110,21 +126,25 @@
       "horizon": "중장기(2026~2028)",
       "horizon_bucket": "long",
       "baseline_change_pct": -22.84,
-      "verdict": "✅ 확인됨",
-      "raw_verdict": "✅ 확인됨",
-      "score": 82,
+      "verdict": "🟡 부분확인",
+      "raw_verdict": "🟡 부분확인",
+      "score": 62,
+      "timing_type": "normal",
+      "timing_badge": "",
+      "timing_note": "",
+      "superseded_by": null,
       "evidence": [
         "WTI 원유(CL=F) 현재 77.2 (강의일(2026-09-11) 대비 -22.8% · 최근 3개월 -27.1% · 200일선 대비 -13.8%)",
         "천연가스(NG=F) 현재 3.97 (강의일(2026-09-11) 대비 +40.3% · 최근 3개월 +36.0% · 200일선 대비 +32.4%)",
         "XLU(전력 ETF) 현재 41.81 (강의일(2026-09-11) 대비 -0.6% · 최근 3개월 +1.9% · 200일선 대비 -4.6%)"
       ],
       "notes": [
-        "WTI·천연가스 등 에너지 가격 하방 경직성 유지"
+        "천연가스와 WTI 원유의 방향성이 엇갈리는 혼조 구간 (에너지 품목별 차별화)"
       ],
       "predicted_direction": "상승",
       "threshold_bullish": "WTI > $75 또는 천연가스/전력 상승",
       "threshold_bearish": "WTI < $60 및 에너지 전반 디플레",
-      "verified_at": "2026-12-12T19:55:16.548062"
+      "verified_at": "2026-12-12T20:37:20.853148"
     }
   ]
 }

@@ -394,6 +394,118 @@ def build_data_health(snapshot: dict) -> dict:
     }
 
 
+# ─────────────────────────────────────────
+# 시점 경과 · 선반영 · 후속 국면 전환 자동 해석
+# ─────────────────────────────────────────
+
+CLAIM_PRIMARY_TICKER = {
+    "c1_2": "DXY",
+    "c1_3": "GOLD",
+    "c1_4": "BTC",
+    "c2_2": "USD_KRW",
+    "c2_3": "SPY",
+    "c3_2": "XLI",
+    "c4_1": "TLT",
+    "c4_2": "US10Y",
+    "c4_3": "USD_JPY",
+    "c5_1": "SOXX",
+    "c5_2": "QQQ",
+    "c5_4": "MAGS",
+    "c6_1": "REMX",
+    "c6_2": "COPPER",
+    "c6_3": "URA",
+    "c6_4": "SILVER",
+    "c6_5": "CL",
+    "c7_1": "KOSPI",
+    "c7_3": "SOXX",
+    "c7_5": "SOXX",
+    "c8_1": "KOSPI",
+    "c8_2": "MAGS",
+    "c8_3": "US10Y",
+    "c8_4": "KOSPI",
+    "c8_5": "MAGS",
+}
+
+# 초기 강의 이후 후속 칼럼·레터에서 국면 전환/보완이 제시된 주장 매핑
+SUPERSEDED_BY_MAP = {
+    "c5_1": {
+        "ref_id": "c8_2",
+        "ref_date": "2026-12-07",
+        "note": "후속 칼럼(c8_2, 12/7)에서 'AI 곡괭이 가격 하락 시 이익이 플랫폼·희소성 기업으로 이동'하는 다음 국면이 제시되었습니다.",
+    },
+    "c2_3": {
+        "ref_id": "c7_5",
+        "ref_date": "2026-12-11",
+        "note": "후속 강의(c7_5, 12/11)에서 단순 국가 비교를 넘어 '설비투자 사이클(반도체) vs 복리 플랫폼' 분리 대응으로 정교화되었습니다.",
+    },
+    "c8_1": {
+        "ref_id": "c8_4",
+        "ref_date": "2026-12-01",
+        "note": "후속 레터(c8_4)의 2월 MSCI 정기변경·자사주 소진 이후 '와야 할 돈(금리 하락)' 유입 여부와 함께 추적해야 합니다.",
+    },
+}
+
+
+def _build_timing_context(cid: str, claim_date: str, days_elapsed, raw_verdict: str, snapshot: dict) -> dict:
+    """모든 주장에 대해 시점 경과·선반영 후 조정·후속 국면 전환 맥락을 자동 산출"""
+    is_refuted = "❌" in (raw_verdict or "")
+    is_partial = "🟡" in (raw_verdict or "")
+    sup = SUPERSEDED_BY_MAP.get(cid)
+
+    pkey = CLAIM_PRIMARY_TICKER.get(cid)
+    p_snap = snapshot.get(pkey, {}) if pkey else {}
+    c1y = p_snap.get("change_pct_1y") if isinstance(p_snap, dict) else None
+    cur = p_snap.get("current") if isinstance(p_snap, dict) else None
+
+    # 구조적 고점대(선반영) 여부 판별
+    high_level_priced_in = False
+    if cid == "c1_3" and cur is not None and cur > 2500:
+        high_level_priced_in = True
+    elif cid == "c6_2" and cur is not None:
+        c_ton = (cur / 100.0 if cur >= 100 else cur) * 2204.62
+        if c_ton > 10000:
+            high_level_priced_in = True
+    elif cid == "c6_4" and cur is not None and cur > 35:
+        high_level_priced_in = True
+    elif c1y is not None and c1y >= 15.0:
+        high_level_priced_in = True
+
+    timing_badge = ""
+    timing_type = "normal"
+    timing_note = ""
+
+    if sup and (is_refuted or is_partial):
+        timing_type = "phase_shift"
+        timing_badge = "🔄 후속 강의로 국면 전환"
+        y1_txt = f" ({pkey} 1년 누적 {c1y:+.1f}%로 선행 상승 후 조정)" if c1y is not None else ""
+        timing_note = f"강의일({claim_date}) 이후 기준으로는 조정 구간이나{y1_txt}, {sup['note']}"
+    elif is_refuted and high_level_priced_in:
+        timing_type = "priced_in"
+        timing_badge = "⏳ 선반영 후 조정"
+        y1_txt = f" (1년 누적 {c1y:+.1f}%)" if c1y is not None else ""
+        timing_note = f"강의 시점에 이미 구조적 고점대에 진입해 있어 강의일 이후 기준으로는 하락(반증)했으나{y1_txt}, 절대 레벨 자체는 고가격대를 유지 중입니다. 이론 오류보다 진입 시점·차익실현 조정으로 해석할 여지가 있습니다."
+    elif is_refuted:
+        timing_type = "trend_miss"
+        timing_badge = "📉 추세 자체 엇갈림"
+        y1_txt = f" ({pkey} 1년 {c1y:+.1f}%)" if c1y is not None else ""
+        timing_note = f"강의일 이후뿐 아니라 중기 추세{y1_txt}에서도 주장 방향과 엇갈리고 있습니다. 반대 시나리오 점검이 필요합니다."
+    elif sup:
+        timing_type = "phase_shift"
+        timing_badge = f"🔗 후속 보완({sup['ref_id']})"
+        timing_note = sup["note"]
+    elif days_elapsed is not None and days_elapsed >= 180:
+        timing_type = "aged"
+        timing_badge = "🕒 6개월+ 경과"
+        timing_note = f"작성 후 {days_elapsed}일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요."
+
+    return {
+        "timing_type": timing_type,
+        "timing_badge": timing_badge,
+        "timing_note": timing_note,
+        "superseded_by": sup["ref_id"] if sup else None,
+    }
+
+
 def _base_info(snap_item: dict, claim_date: str):
     """특정 자산의 강의 기준일 대비 수익률 반환"""
     if not snap_item or "baselines" not in snap_item:
@@ -1215,6 +1327,7 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
     horizon_str = claim.get("horizon", "중기(2026~2028)")
     horizon_bucket = _classify_horizon(horizon_str)
     raw_verdict = verdict
+    timing_ctx = _build_timing_context(cid, claim_date, days_elapsed, raw_verdict, snapshot)
     if is_maturing:
         verdict = f"⏳ 관찰중 ({raw_verdict})"
         notes.append(f"작성 후 {days_elapsed}일 경과({MATURITY_MIN_DAYS}일 미만) — 단기 노이즈 배제를 위해 성숙 신뢰도 집계에서 분리")
@@ -1232,6 +1345,10 @@ def evaluate_claim(claim: dict, snapshot: dict, part_baseline: str) -> dict:
         "verdict": verdict,
         "raw_verdict": raw_verdict,
         "score": score,
+        "timing_type": timing_ctx["timing_type"],
+        "timing_badge": timing_ctx["timing_badge"],
+        "timing_note": timing_ctx["timing_note"],
+        "superseded_by": timing_ctx["superseded_by"],
         "evidence": evidence if evidence else ["해당 지표 수집 실패"],
         "notes": notes,
         "predicted_direction": claim.get("predicted_direction", ""),

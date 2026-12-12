@@ -17,6 +17,10 @@
       "verdict": "🟡 부분확인",
       "raw_verdict": "🟡 부분확인",
       "score": 58,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 267일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "10년-2년 금리 스프레드 = +0.14% (2026-12-11)",
         "미국 실업률 = 4.0% (1년 변화: -0.50%p)"
@@ -27,7 +31,7 @@
       "predicted_direction": "침체경고",
       "threshold_bullish": "금리차 정상화 후 실업률 상승(+0.5%p 이상)",
       "threshold_bearish": "실업률 안정 + 확장 유지(연착륙)",
-      "verified_at": "2026-12-12T19:55:16.544060"
+      "verified_at": "2026-12-12T20:37:20.845078"
     },
     {
       "claim_id": "c3_2",
@@ -42,6 +46,10 @@
       "verdict": "⚠️ 경고 진행중",
       "raw_verdict": "⚠️ 경고 진행중",
       "score": 68,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 274일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "XLI(미국 산업재) 현재 163.53 (강의일(2026-03-13) 대비 +0.1% · 최근 3개월 -2.9% · 200일선 대비 -5.0%)",
         "SPY(S&P500) 현재 705.29 (강의일(2026-03-13) 대비 +7.3% · 최근 3개월 -6.7% · 200일선 대비 -3.8%)"
@@ -52,7 +60,7 @@
       "predicted_direction": "비선형변동",
       "threshold_bullish": "XLI 200일선 상회 및 경기 확장 지속",
       "threshold_bearish": "XLI 200일선 하회(실물 경기 둔화)",
-      "verified_at": "2026-12-12T19:55:16.544060"
+      "verified_at": "2026-12-12T20:37:20.845078"
     },
     {
       "claim_id": "c3_3",
@@ -67,6 +75,10 @@
       "verdict": "🟡 부분확인",
       "raw_verdict": "🟡 부분확인",
       "score": 58,
+      "timing_type": "aged",
+      "timing_badge": "🕒 6개월+ 경과",
+      "timing_note": "작성 후 246일이 경과한 초기 강의입니다. 시장 국면 변화 여부를 최신 Part 7~8 및 유튜브 검증과 함께 확인하세요.",
+      "superseded_by": null,
       "evidence": [
         "VIX 공포지수 = 23.25 (200일선 대비 23.0%)",
         "미국 하이일드 신용스프레드 = 3.76% (2026-12-10)",
@@ -78,7 +90,7 @@
       "predicted_direction": "위험주시",
       "threshold_bullish": "VIX > 25 또는 하이일드 스프레드 > 4.5%",
       "threshold_bearish": "VIX < 16 및 스프레드 < 3.2% (안정)",
-      "verified_at": "2026-12-12T19:55:16.544060"
+      "verified_at": "2026-12-12T20:37:20.845078"
     }
   ]
 }
